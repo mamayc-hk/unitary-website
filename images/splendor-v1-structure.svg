@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240.0mm" height="150.0mm" viewBox="0 0 240.0 150.0">
+<rect x="0" y="0" width="240.0" height="150.0" fill="#FFFFFF"/>
+<text x="10.00" y="10.00" font-family="sans-serif" font-size="6.4" font-weight="bold" fill="#111827">Splendor 收納盒 V1（松木 ＋ 3D 打印）</text>
+<text x="10.00" y="15.50" font-family="sans-serif" font-size="3.0" font-weight="normal" fill="#6B7280">分 3 件打印｜上下 5mm 松木板（雷射切）｜側框做書脊標籤窗</text>
+<line x1="10.00" y1="17.50" x2="230.00" y2="17.50" stroke="#111827" stroke-width="0.5"/>
+<rect x="10.00" y="22.00" width="116.00" height="120.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="0.4"/>
+<rect x="10.00" y="22.00" width="116.00" height="7.00" fill="#EEF2F6" stroke="#D1D5DB" stroke-width="0.4"/>
+<text x="12.60" y="27.00" font-family="sans-serif" font-size="4.0" font-weight="bold" fill="#111827">① 側面剖視（總高 45mm）</text>
+<rect x="35.00" y="42.00" width="72.00" height="5.00" fill="#E8B84B" stroke="#946200" stroke-width="0.8"/>
+<text x="71.00" y="45.60" font-family="sans-serif" font-size="2.8" font-weight="bold" fill="#946200" text-anchor="middle">木頂 松木 5mm</text>
+<rect x="30.00" y="42.00" width="5.00" height="45.00" fill="#2F6FA8" stroke="#2F6FA8" stroke-width="0.6"/>
+<rect x="107.00" y="42.00" width="5.00" height="45.00" fill="#2F6FA8" stroke="#2F6FA8" stroke-width="0.6"/>
+<text x="71.00" y="51.00" font-family="sans-serif" font-size="2.8" font-weight="bold" fill="#2F6FA8" text-anchor="middle">側框 BOX-S（書脊標籤窗）</text>
+<rect x="38.00" y="57.00" width="66.00" height="5.00" fill="#CFE3F5" stroke="#2F6FA8" stroke-width="0.6"/>
+<text x="71.00" y="60.60" font-family="sans-serif" font-size="2.8" font-weight="normal" fill="#2F6FA8" text-anchor="middle">蓋 BOX-T 5mm</text>
+<rect x="35.00" y="62.00" width="72.00" height="15.00" fill="#FFFFFF" stroke="#6B7280" stroke-width="0.5"/>
+<text x="71.00" y="70.00" font-family="sans-serif" font-size="3.0" font-weight="normal" fill="#6B7280" text-anchor="middle">內腔</text>
+<rect x="35.00" y="77.00" width="72.00" height="10.00" fill="#2F6FA8" stroke="#2F6FA8" stroke-width="0.6"/>
+<text x="71.00" y="83.00" font-family="sans-serif" font-size="2.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">盒身 BOX-B 35mm</text>
+<rect x="35.00" y="87.00" width="72.00" height="5.00" fill="#E8B84B" stroke="#946200" stroke-width="0.8"/>
+<text x="71.00" y="90.60" font-family="sans-serif" font-size="2.8" font-weight="bold" fill="#946200" text-anchor="middle">木底 松木 5mm</text>
+<line x1="115.00" y1="42.00" x2="115.00" y2="92.00" stroke="#DC2626" stroke-width="0.7"/>
+<line x1="113.00" y1="42.00" x2="117.00" y2="42.00" stroke="#DC2626" stroke-width="0.7"/>
+<line x1="113.00" y1="92.00" x2="117.00" y2="92.00" stroke="#DC2626" stroke-width="0.7"/>
+<text x="118.00" y="68.00" font-family="sans-serif" font-size="3.2" font-weight="bold" fill="#DC2626">45mm</text>
+<text x="13.00" y="130.00" font-family="sans-serif" font-size="2.9" font-weight="bold" fill="#15803D">組裝：木底 → 盒身 → 蓋 → 木頂 → 側框（螺絲固定）</text>
+<text x="13.00" y="135.00" font-family="sans-serif" font-size="2.9" font-weight="normal" fill="#6B7280">上下木板用 5mm 松木，laser cut 約 2 分鐘</text>
+<rect x="134.00" y="22.00" width="96.00" height="120.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="0.4"/>
+<rect x="134.00" y="22.00" width="96.00" height="7.00" fill="#EEF2F6" stroke="#D1D5DB" stroke-width="0.4"/>
+<text x="136.60" y="27.00" font-family="sans-serif" font-size="4.0" font-weight="bold" fill="#111827">② 三件打印數據（實測）</text>
+<text x="139.00" y="37.00" font-family="sans-serif" font-size="2.85" font-weight="bold" fill="#111827">零件</text>
+<text x="173.00" y="37.00" font-family="sans-serif" font-size="2.85" font-weight="bold" fill="#111827">尺寸 mm</text>
+<text x="211.00" y="37.00" font-family="sans-serif" font-size="2.85" font-weight="bold" fill="#111827">重量</text>
+<text x="225.00" y="37.00" font-family="sans-serif" font-size="2.85" font-weight="bold" fill="#111827">時間</text>
+<line x1="137.00" y1="38.60" x2="229.00" y2="38.60" stroke="#6B7280" stroke-width="0.3"/>
+<text x="139.00" y="44.40" font-family="sans-serif" font-size="2.85" font-weight="normal" fill="#111827">盒身 BOX-B</text>
+<text x="173.00" y="44.40" font-family="sans-serif" font-size="2.85" font-weight="normal" fill="#111827">210 × 165 × 35</text>
+<text x="211.00" y="44.40" font-family="sans-serif" font-size="2.85" font-weight="normal" fill="#111827">63.42g</text>
+<text x="225.00" y="44.40" font-family="sans-serif" font-size="2.85" font-weight="normal" fill="#111827">1h53m</text>
+<text x="139.00" y="51.80" font-family="sans-serif" font-size="2.85" font-weight="normal" fill="#111827">蓋 BOX-T</text>
+<text x="173.00" y="51.80" font-family="sans-serif" font-size="2.85" font-weight="normal" fill="#111827">203.6 × 158.6 × 5</text>
+<text x="211.00" y="51.80" font-family="sans-serif" font-size="2.85" font-weight="normal" fill="#111827">14.53g</text>
+<text x="225.00" y="51.80" font-family="sans-serif" font-size="2.85" font-weight="normal" fill="#111827">34m25s</text>
+<text x="139.00" y="59.20" font-family="sans-serif" font-size="2.85" font-weight="normal" fill="#111827">側框 BOX-S</text>
+<text x="173.00" y="59.20" font-family="sans-serif" font-size="2.85" font-weight="normal" fill="#111827">210 × 45 × 5</text>
+<text x="211.00" y="59.20" font-family="sans-serif" font-size="2.85" font-weight="normal" fill="#111827">17.63g</text>
+<text x="225.00" y="59.20" font-family="sans-serif" font-size="2.85" font-weight="normal" fill="#111827">40m10s</text>
+<line x1="137.00" y1="61.60" x2="229.00" y2="61.60" stroke="#6B7280" stroke-width="0.3"/>
+<text x="139.00" y="66.60" font-family="sans-serif" font-size="2.85" font-weight="bold" fill="#15803D">合計</text>
+<text x="173.00" y="66.60" font-family="sans-serif" font-size="2.85" font-weight="bold" fill="#15803D"></text>
+<text x="211.00" y="66.60" font-family="sans-serif" font-size="2.85" font-weight="bold" fill="#15803D">95.6g</text>
+<text x="225.00" y="66.60" font-family="sans-serif" font-size="2.85" font-weight="bold" fill="#15803D">約 3h08m</text>
+<text x="139.00" y="77.00" font-family="sans-serif" font-size="3.4" font-weight="bold" fill="#111827">點解分 3 件印？</text>
+<text x="139.00" y="83.00" font-family="sans-serif" font-size="2.9" font-weight="normal" fill="#111827">① 失敗只損失一件（盒身 2 小時最貴）</text>
+<text x="139.00" y="88.20" font-family="sans-serif" font-size="2.9" font-weight="normal" fill="#111827">② 木件尺寸同打印件唔同，要分開</text>
+<text x="139.00" y="93.40" font-family="sans-serif" font-size="2.9" font-weight="normal" fill="#111827">③ 一部機可以排隊印，唔需要同時</text>
+<text x="139.00" y="102.00" font-family="sans-serif" font-size="2.9" font-weight="bold" fill="#EA580C">側框窗 184 × 19mm（書脊標籤）</text>
+<text x="139.00" y="107.00" font-family="sans-serif" font-size="2.9" font-weight="bold" fill="#EA580C">4 角螺絲柱 M3（唔鎖木板邊）</text>
+<line x1="10.00" y1="145.00" x2="230.00" y2="145.00" stroke="#D1D5DB" stroke-width="0.4"/>
+<text x="10.00" y="149.00" font-family="sans-serif" font-size="2.8" font-weight="normal" fill="#6B7280">資料來源：Herry 實測（2026-10-11）｜尺寸由 STL 檔案量度｜重量同時間由切片軟件實測｜UNITARY</text>
+</svg>
