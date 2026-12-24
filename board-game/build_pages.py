@@ -1685,8 +1685,6 @@ def main():
 
     print(f"\n=== Done! 全部 server-rendered, 5 fix 全部 apply ===")
 
-if __name__ == '__main__':
-    main()
 
 
 # ===== v3.8.0: /organizer/ 桌遊收納庫（每款遊戲一頁 + 索引）=====
@@ -1831,3 +1829,6 @@ def build_organizers():
         (od / (g['id'] + '.html')).write_text(render_organizer_page(g, orgs), encoding='utf-8')
     (od / 'index.html').write_text(render_library_page(orgs), encoding='utf-8')
     print(f"  ✓ organizer/: {len(orgs)} 款專頁 + index.html")
+
+if __name__ == '__main__':
+    main()
