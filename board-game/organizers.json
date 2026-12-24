@@ -1,59 +1,5 @@
 [
  {
-  "id": "carcassonne",
-  "zh": "卡卡頌",
-  "zh_full": "卡卡頌 Carcassonne",
-  "en": "Carcassonne",
-  "players": "2–5",
-  "playtime": "30",
-  "publisher": "Hans im Glück／Z-Man Games",
-  "year": "2000",
-  "box": "約 27 × 19 × 6.5 cm（未經核對，實盒量度為準）。",
-  "box_verified": false,
-  "contents": "72 塊地形磚 + 12 塊河流磚（新版）、40 個小人（5 色各 8）、5 個修道院長、1 塊計分板。",
-  "cards": "",
-  "pain": "新版加入河流磚之後，磚數多咗但盒冇大，原裝紙托好快爆",
-  "design": "最值做「磚塊直立分格 + 計分板凹槽」；小人可以另做五格小盒，開局快好多",
-  "tolerance": "",
-  "shop": "",
-  "priority": "高",
-  "status": "已上架",
-  "note": "卡卡頌卡磚保護框 V9 — 45 × 45mm 夾合式設計，PETG 打印，已過 9 次迭代。",
-  "cta_label": "🖨️ 買／下載卡磚保護框 V9（€2）→",
-  "cta_url": "https://cults3d.com/zh/3d-m%C3%B3x%C3%ADng/b%C7%90s%C3%A0i/carcassonne-tile-frame-3d-printed-card-tile-holder",
-  "slug_cta": [
-   "睇設計記錄 →",
-   "/post/carcassonne-frame.html"
-  ]
- },
- {
-  "id": "splendor",
-  "zh": "璀璨寶石",
-  "zh_full": "璀璨寶石 Splendor",
-  "en": "Splendor",
-  "players": "2–4",
-  "playtime": "30",
-  "publisher": "Space Cowboys",
-  "year": "2014",
-  "box": "約 27 × 27 × 7 cm（未經核對，實盒量度為準）。",
-  "box_verified": false,
-  "contents": "90 張發展卡、10 塊貴族板、40 個籌碼（五色各 7 + 黃金 5，另加 1 個先手標記）。",
-  "cards": "約 63 × 88 mm（未經核對，用標準卡套先量實卡）。",
-  "pain": "籌碼好重、又滑，原裝內襯一翻盒就四散",
-  "design": "最值做「籌碼坑位（每個顏色一筒）+ 卡槽分三級 + 貴族板凹槽",
-  "tolerance": "",
-  "shop": "",
-  "priority": "高",
-  "status": "開發中",
-  "note": "Splendor 收納盒 V3 — 一體成型、零螺絲零膠水；Beta 階段，設計記錄已公開。",
-  "cta_label": "🧩 Splendor 收納盒 V3（Beta）→ 產品頁",
-  "cta_url": "/products/",
-  "slug_cta": [
-   "睇設計日記 →",
-   "/post/splendor-organizer-design.html"
-  ]
- },
- {
   "id": "resistance-avalon",
   "zh": "\"阿瓦隆",
   "zh_full": "\"阿瓦隆 The Resistance: Avalon\"",
@@ -70,12 +16,17 @@
   "design": "角色卡 + 投票卡分格 tray」，再印一個任務軌固定框（防止圖板喺袋裡面被壓彎）最實用",
   "tolerance": "",
   "shop": "試玩用嘅時候，建議另外印一套「5–10 人角色分配」卡，唔使每次翻說明書。",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "6-nimmt",
@@ -94,12 +45,17 @@
   "design": "一個「四行卡槽 + 牌庫」托盤，開局時四行牌唔會移位，對同時出牌嘅遊戲幫助好大",
   "tolerance": "",
   "shop": "試玩套建議印一個細卡座固定四行，唔使每次重新排。",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "7-wonders",
@@ -118,12 +74,17 @@
   "design": "一個「三格牌槽 + 金幣槽」嘅內襯係最實用嘅升級",
   "tolerance": "",
   "shop": "",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "azul",
@@ -142,12 +103,17 @@
   "design": "最值做「圓盤疊放柱 + 瓷磚坑 + 玩家板夾層",
   "tolerance": "公差；建議每個坑位預留 0.3 mm。",
   "shop": "",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "catan",
@@ -166,12 +132,17 @@
   "design": "最值做嘅係「六角板收納框 + 數字片坑位」，一次過解決擺設慢嘅問題；其次係五色資源卡分隔盒",
   "tolerance": "",
   "shop": "",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "codenames",
@@ -190,12 +161,17 @@
   "design": "一個「5×5 卡槽 + 地圖卡立架」最實用；另外可以印一個細細嘅隊長遮擋板，方便隊長斜放地圖卡唔俾人偷睇",
   "tolerance": "",
   "shop": "如果經常開，建議印一個卡槽盤，收舖時直接倒返入盒，唔使逐張數。",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "dixit",
@@ -214,12 +190,17 @@
   "design": "一個「牌庫 + 棄牌」雙格托盤最實用；另外可以印兔仔收納格，避免 8 隻兔仔喺盒裡面撞斷耳仔",
   "tolerance": "",
   "shop": "試玩枱常開，建議印一個開放式卡盤，客人自己抽卡唔會整亂牌庫。",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "dominion",
@@ -238,12 +219,17 @@
   "design": "一個「多格卡槽 + 可拆式分隔板」內襯，每格闊度要夠放 10–20 張卡；另外做一個「隨機十款王國卡」抽卡盒。",
   "tolerance": "",
   "shop": "",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "exploding-kittens",
@@ -262,12 +248,17 @@
   "design": "一個「牌庫 + 棄牌」兩格托盤最實用；亦可印一個細細嘅「爆炸貓」專用卡座，方便細路睇",
   "tolerance": "",
   "shop": "試玩套建議唔加卡套，否則 5 人局洗牌會太厚。",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "forbidden-island",
@@ -286,12 +277,17 @@
   "design": "",
   "tolerance": "",
   "shop": "",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "king-of-tokyo",
@@ -310,12 +306,17 @@
   "design": "一個「六格怪獸板立架 + 骰仔槽 + 卡牌槽」內襯；骰仔槽要夠深，因為骰仔直徑大。",
   "tolerance": "",
   "shop": "",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "love-letter",
@@ -334,12 +335,17 @@
   "design": "想升級可印一個「卡牌 + 指示物」一體細盒，方便帶出街；亦可印一個卡牌座畀初學者睇參考卡",
   "tolerance": "",
   "shop": "試玩用絨布袋最方便，唔使開盒。",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "pandemic",
@@ -358,12 +364,17 @@
   "design": "一個「四格方塊盤 + 卡牌槽 + 六個研究所槽」嘅內襯係標準做法",
   "tolerance": "",
   "shop": "",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "rummikub",
@@ -382,12 +393,17 @@
   "design": "最值做「牌架卡槽 + 牌池斜台」；斜台可以令抽牌唔會翻亂",
   "tolerance": "",
   "shop": "",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "sanguosha",
@@ -406,12 +422,17 @@
   "design": "身份卡暗格 + 武將卡分格 + 牌庫槽」係最實用嘅改造；另外可印體力轉盤代替體力卡，省位又清楚",
   "tolerance": "",
   "shop": "試玩套建議只抽 12–16 個簡單武將，減少教學時間。",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "stone-age",
@@ -430,12 +451,17 @@
   "design": "一個「五格資源盤（木/磚/石/金/食物）+ 族人槽 + 骰仔皮盅位」內襯；資源盤最好可以整盤拎出嚟放枱面，唔使逐個執。",
   "tolerance": "",
   "shop": "",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "sushi-go",
@@ -454,12 +480,17 @@
   "design": "",
   "tolerance": "",
   "shop": "",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "terraforming-mars",
@@ -478,12 +509,17 @@
   "design": "- 「六格資源槽」（MC / 鋼鐵 / 鈦 / 植物 / 能源 / 熱能），最好可以整盤拎出嚟 - 「玩家板立架」——五塊板平放會佔半張枱，企架可以慳位 - 「卡牌分類槽」按卡類型或按擴充分格",
   "tolerance": "",
   "shop": "",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "ticket-to-ride",
@@ -502,12 +538,17 @@
   "design": "最值做「五格火車槽 + 八格卡槽 + 車票格」；火車槽建議做成斜口，方便一手抓",
   "tolerance": "",
   "shop": "",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "uno",
@@ -526,12 +567,17 @@
   "design": "",
   "tolerance": "",
   "shop": "",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
  },
  {
   "id": "wingspan",
@@ -550,12 +596,79 @@
   "design": "一個「蛋槽 + 食物槽 + 骰槽」托盤可以整盤拎出嚟；鳥卡槽要預留卡套厚度（大約多 15–20%）。",
   "tolerance": "",
   "shop": "",
-  "priority": "中",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "待量度",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "中",
+   "updated": "2026-12-24",
+   "log": []
+  }
+ },
+ {
+  "id": "splendor",
+  "zh": "璀璨寶石",
+  "zh_full": "璀璨寶石 Splendor",
+  "en": "Splendor",
+  "players": "2–4",
+  "playtime": "30",
+  "publisher": "Space Cowboys",
+  "year": "2014",
+  "box": "約 27 × 27 × 7 cm（未經核對，實盒量度為準）。",
+  "box_verified": false,
+  "contents": "90 張發展卡、10 塊貴族板、40 個籌碼（五色各 7 + 黃金 5，另加 1 個先手標記）。",
+  "cards": "約 63 × 88 mm（未經核對，用標準卡套先量實卡）。",
+  "pain": "籌碼好重、又滑，原裝內襯一翻盒就四散",
+  "design": "最值做「籌碼坑位（每個顏色一筒）+ 卡槽分三級 + 貴族板凹槽",
+  "tolerance": "",
+  "shop": "",
+  "workflow": {
+   "stage": "設計中",
+   "box_measured": true,
+   "box_mm": "270 × 270 × 70",
+   "cards_mm": "63 × 88",
+   "price": "€3.99",
+   "demand": 0,
+   "log": [
+    "2026-12-24 V3 一體成型、零螺絲零膠水設計完成；等打印測試（V1 已實測：90 張卡入卡套未壓實 41mm）"
+   ],
+   "priority": "中",
+   "updated": "2026-12-24"
+  }
+ },
+ {
+  "id": "carcassonne",
+  "zh": "卡卡頌",
+  "zh_full": "卡卡頌 Carcassonne",
+  "en": "Carcassonne",
+  "players": "2–5",
+  "playtime": "30",
+  "publisher": "Hans im Glück／Z-Man Games",
+  "year": "2000",
+  "box": "約 27 × 19 × 6.5 cm（未經核對，實盒量度為準）。",
+  "box_verified": false,
+  "contents": "72 塊地形磚 + 12 塊河流磚（新版）、40 個小人（5 色各 8）、5 個修道院長、1 塊計分板。",
+  "cards": "",
+  "pain": "新版加入河流磚之後，磚數多咗但盒冇大，原裝紙托好快爆",
+  "design": "最值做「磚塊直立分格 + 計分板凹槽」；小人可以另做五格小盒，開局快好多",
+  "tolerance": "",
+  "shop": "",
+  "workflow": {
+   "stage": "已上架",
+   "box_measured": true,
+   "box_mm": "45 × 45",
+   "cards_mm": "",
+   "price": "€2",
+   "demand": 0,
+   "log": [
+    "2026-12-24 卡磚保護框 V9 已上架（Cults3D），45×45mm 夾合式，PETG，已過 9 次迭代"
+   ],
+   "priority": "中",
+   "updated": "2026-12-24"
+  }
  },
  {
   "id": "werewolf",
@@ -574,11 +687,18 @@
   "design": "一個「角色卡分格盒」+ 一張主持流程卡（企架），開局時主持唔使拎住說明書",
   "tolerance": "",
   "shop": "建議自製一張 laminated 主持稿（夜晚流程次序），比原裝說明書好用十倍。",
-  "priority": "低",
-  "status": "候選名單",
-  "note": "已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。",
-  "cta_label": "🗳️ 你最想要邊隻？話我知 → IG DM",
-  "cta_url": "https://instagram.com/unitary.hk",
-  "slug_cta": null
+  "workflow": {
+   "stage": "暫停",
+   "box_measured": false,
+   "box_mm": "",
+   "cards_mm": "",
+   "demand": 0,
+   "price": "",
+   "priority": "低",
+   "updated": "2026-12-24",
+   "log": [
+    "2026-12-24 原筆記寫明收納需求極低 → 暫停，唔排產能"
+   ]
+  }
  }
 ]

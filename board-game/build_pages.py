@@ -1688,7 +1688,22 @@ def main():
 
 
 # ===== v3.8.0: /organizer/ 桌遊收納庫（每款遊戲一頁 + 索引）=====
-ORG_STATUS_COLOR = {"已上架": ("#DCFCE7", "#166534"), "開發中": ("#FEF3C7", "#92400E"), "候選名單": ("#E5E7EB", "#4B5563")}
+ORG_STATUS_COLOR = {"已上架": ("#DCFCE7", "#166534"), "已打印": ("#DCFCE7", "#166534"),
+                    "設計中": ("#FEF3C7", "#92400E"), "已量度": ("#DBEAFE", "#1E40AF"),
+                    "待量度": ("#E5E7EB", "#4B5563"), "候選": ("#E5E7EB", "#4B5563"),
+                    "暫停": ("#FEE2E2", "#991B1B")}
+
+# stage → CTA（所有單都經 Google Form；未上架嘅就走去 IG DM 登記需求）
+ORG_CTA = {
+    "已上架": ("🖨️ 買／下載 STL（€2）→", "https://cults3d.com/zh/3d-m%C3%B3x%C3%ADng/b%C7%90s%C3%A0i/carcassonne-tile-frame-3d-printed-card-tile-holder"),
+    "已打印": ("🖨️ 買／下載 →", "https://cults3d.com/zh/y%C3%B2ngh%C3%B9/UNITARY"),
+    "設計中": ("🧩 設計中・落單查詢 →", "https://docs.google.com/forms/d/e/1FAIpQLScUXfqxVUUgyAEiavnuscjyVoe_0a7xJ-uFxlLhs4vmG_cI4g/viewform"),
+    "已量度": ("📝 落單查詢 →", "https://docs.google.com/forms/d/e/1FAIpQLScUXfqxVUUgyAEiavnuscjyVoe_0a7xJ-uFxlLhs4vmG_cI4g/viewform"),
+    "待量度": ("📐 量度中・上架時通知你 →", "https://instagram.com/unitary.hk"),
+    "候選": ("🗳️ 你最想要邊隻？話我知 →", "https://instagram.com/unitary.hk"),
+    "暫停": ("🗳️ 你最想要邊隻？話我知 →", "https://instagram.com/unitary.hk"),
+}
+ORG_FORM = "https://docs.google.com/forms/d/e/1FAIpQLScUXfqxVUUgyAEiavnuscjyVoe_0a7xJ-uFxlLhs4vmG_cI4g/viewform"
 
 
 def load_organizers():
@@ -1699,35 +1714,48 @@ def load_organizers():
 
 
 def _org_row(g):
-    bg, fg = ORG_STATUS_COLOR.get(g['status'], ("#E5E7EB", "#4B5563"))
-    pri = {"高": "🔥", "中": "・", "低": "⚪"}.get(g.get('priority', '中'), "・")
-    box = escape_html(g['box'][:46]) if g['box'] else "未確認"
-    if g['box'] and not g['box_verified']:
-        box += ' <span style="color:#B45309">（未核對）</span>'
-    pain = escape_html(g['pain'][:90]) if g['pain'] else "—"
+    wf = g.get('workflow', {})
+    stage = wf.get('stage', '候選')
+    bg, fg = ORG_STATUS_COLOR.get(stage, ("#E5E7EB", "#4B5563"))
+    pri = {"高": "🔥", "中": "・", "低": "⚪"}.get(wf.get('priority', '中'), "・")
+    if wf.get('box_measured') and wf.get('box_mm'):
+        box = escape_html(wf['box_mm']) + ' <span style="color:#166534;font-size:.72rem">已量</span>'
+    elif g['box']:
+        box = escape_html(g['box'][:44]) + ' <span style="color:#B45309">（未核對）</span>'
+    else:
+        box = '<span style="color:#9CA3AF">未確認</span>'
+    pain = escape_html(g['pain'][:82]) if g['pain'] else "—"
     return ('<tr><td>' + pri + ' <a href="' + g['id'] + '.html" style="color:#FF6B35;font-weight:600">'
-            + escape_html(g['zh']) + '</a><br><span style="font-size:.75rem;color:#9CA3AF">'
+            + escape_html(g['zh'].strip('"\u201c\u201d')) + '</a><br><span style="font-size:.75rem;color:#9CA3AF">'
             + escape_html(g['en']) + '</span></td>'
             + '<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:.72rem;background:'
-            + bg + ';color:' + fg + '">' + escape_html(g['status']) + '</span></td>'
+            + bg + ';color:' + fg + '">' + escape_html(stage) + '</span></td>'
             + '<td style="font-size:.8rem">' + box + '</td>'
             + '<td style="font-size:.8rem">' + pain + '</td></tr>')
 
 
 def render_library_page(orgs):
     rows = ''.join(_org_row(g) for g in orgs)
-    n_done = sum(1 for g in orgs if g['status'] == '已上架')
-    n_dev = sum(1 for g in orgs if g['status'] == '開發中')
+    def _cnt(s): return sum(1 for g in orgs if g.get('workflow', {}).get('stage') == s)
+    n_done = _cnt('已上架') + _cnt('已打印')
+    n_dev = _cnt('設計中')
+    n_wait = _cnt('待量度')
+    stagebar = ''.join(
+        '<span style="display:inline-block;padding:4px 10px;border-radius:10px;font-size:.74rem;margin-right:6px;background:'
+        + ORG_STATUS_COLOR.get(s, ("#E5E7EB", "#4B5563"))[0] + ';color:'
+        + ORG_STATUS_COLOR.get(s, ("#E5E7EB", "#4B5563"))[1] + '">' + escape_html(s) + ' ' + str(_cnt(s)) + '</span>'
+        for s in ['已上架', '已打印', '設計中', '已量度', '待量度', '候選', '暫停'] if _cnt(s))
     body = ('<div class="p-wrap">\n'
             '<div class="p-hero"><h1>🗂️ 桌遊收納庫</h1>\n'
-            '<p>' + str(len(orgs)) + ' 款常見桌遊嘅收納痛點、內容物清單同 3D 打印設計方向，逐款一頁。'
-            '已上架 ' + str(n_done) + ' 款、開發中 ' + str(n_dev) + ' 款，其餘係候選名單。</p>\n'
+            '<p>' + str(len(orgs)) + ' 款常見桌遊嘅收納痛點、內容物清單同 3D 打印設計方向，逐款一頁。</p>\n'
+            '<p style="margin:10px 0 4px">' + stagebar + '</p>\n'
+            '<p style="font-size:.82rem;color:#6B7280">每款有獨立階段：待量度 = 下一步要量實盒尺寸；設計中 = 建模緊；已上架 = 買得到。</p>\n'
             '<p class="quote">收納不是為了藏起来，而是為了更快拿出來玩。</p></div>\n\n'
             '<h2 class="p-h2">全部遊戲</h2>\n'
             '<table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #E5E7EB;'
             'border-radius:12px;overflow:hidden;font-size:.85rem">'
             '<tr style="background:#F9FAFB"><th style="text-align:left;padding:10px 12px;border-bottom:1px solid #E5E7EB">遊戲</th>'
-            '<th style="text-align:left;padding:10px 12px;border-bottom:1px solid #E5E7EB">狀態</th>'
+            '<th style="text-align:left;padding:10px 12px;border-bottom:1px solid #E5E7EB">階段</th>'
             '<th style="text-align:left;padding:10px 12px;border-bottom:1px solid #E5E7EB">盒尺寸</th>'
             '<th style="text-align:left;padding:10px 12px;border-bottom:1px solid #E5E7EB">收納痛點</th></tr>'
             + rows + '</table>\n\n'
@@ -1750,7 +1778,7 @@ def render_library_page(orgs):
 
 
 def render_organizer_page(g, orgs):
-    bg, fg = ORG_STATUS_COLOR.get(g['status'], ("#E5E7EB", "#4B5563"))
+    bg, fg = ORG_STATUS_COLOR.get(g.get('workflow', {}).get('stage', '候選'), ("#E5E7EB", "#4B5563"))
     def sec(title, val, warn=False):
         if not val:
             return ''
@@ -1777,20 +1805,48 @@ def render_organizer_page(g, orgs):
     others = [o for o in orgs if o['id'] != g['id']][:8]
     rel = ''.join('<a href="' + o['id'] + '.html" style="color:#FF6B35;font-weight:600;font-size:.85rem">'
                   + escape_html(o['zh']) + '</a> ' for o in others)
-    ext = '' if g['cta_url'].startswith('http') else ''
+    ext = ''
     sl = ''
     if g.get('slug_cta'):
         sl = ' · <a href="' + g['slug_cta'][1] + '" style="color:#FF6B35;font-weight:600;font-size:.85rem">' + escape_html(g['slug_cta'][0]) + '</a>'
+    wf = g.get('workflow', {})
+    stage = wf.get('stage', '候選')
+    sbg, sfg = ORG_STATUS_COLOR.get(stage, ("#E5E7EB", "#4B5563"))
+    cta_label, cta_url = ORG_CTA.get(stage, ORG_CTA['候選'])
+    dim = (escape_html(wf.get('box_mm', '')) if wf.get('box_measured') and wf.get('box_mm')
+           else escape_html(g['box']) if g['box'] else '未確認')
+    dimnote = ('<span style="color:#166534">✓ 已實測</span>' if wf.get('box_measured')
+               else '<span style="color:#B45309">⚠️ 未核對，落設計前一定要量實盒</span>')
+    wfrows = ''.join(
+        '<tr><td style="padding:5px 14px 5px 0;color:#9CA3AF;font-size:.8rem;white-space:nowrap">'
+        + k + '</td><td style="padding:5px 0;font-size:.85rem;color:#374151">' + v + '</td></tr>'
+        for k, v in [
+            ('目前階段', '<b>' + escape_html(stage) + '</b>'),
+            ('盒內尺寸', dim + ' ' + dimnote),
+            ('卡牌尺寸', escape_html(wf.get('cards_mm', '') or (g['cards'] or '未確認'))),
+            ('定價', escape_html(wf.get('price', '') or '未定')),
+            ('更新', escape_html(wf.get('updated', ''))),
+        ])
+    log = ''
+    if wf.get('log'):
+        items = ''.join('<li>' + escape_html(x) + '</li>' for x in wf['log'][-5:])
+        log = ('<h2 class="p-h2">進度紀錄</h2>\n<div style="background:#fff;border:1px solid #E5E7EB;'
+               'border-radius:12px;padding:12px 18px;font-size:.82rem;color:#4B5563;line-height:1.8">'
+               '<ul style="margin:0;padding-left:18px">' + items + '</ul></div>\n\n')
     body = ('<div class="p-wrap">\n'
-            '<div class="p-hero"><h1>🗂️ ' + escape_html(g['zh']) + ' 收納方案</h1>\n'
-            '<p>' + escape_html(g['note']) + '</p>\n'
+            '<div class="p-hero"><h1>🗂️ ' + escape_html(g['zh'].strip('"')) + ' 收納方案</h1>\n'
+            '<p>' + escape_html(g['pain'][:120]) + '</p>\n'
+            '<p><span style="display:inline-block;padding:3px 12px;border-radius:10px;font-size:.78rem;background:'
+            + sbg + ';color:' + sfg + '">' + escape_html(stage) + '</span></p>\n'
             '<p class="quote">' + escape_html(g['en']) + ' · 3D 打印收納內膽 · 一體成型零螺絲</p></div>\n\n'
+            '<table style="width:100%;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:8px 16px;margin-bottom:14px">'
+            + wfrows + '</table>\n'
             '<table style="width:100%;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:8px 16px;margin-bottom:14px">'
             + mhtml + '</table>\n'
             '<p><span style="display:inline-block;padding:3px 10px;border-radius:10px;font-size:.75rem;background:'
-            + bg + ';color:' + fg + '">' + escape_html(g['status']) + '</span>'
+            + bg + ';color:' + fg + '">' + escape_html(stage) + '</span>'
             + ('<span style="font-size:.8rem;color:#6B7280;margin-left:10px">優先度：'
-               + escape_html(g.get('priority', '中')) + '</span>' if g.get('priority') else '')
+               + escape_html(wf.get('priority', '中')) + '</span>' if g.get('priority') else '')
             + '</p>\n\n'
             + sec('收納痛點（點解需要 3D 打印）', g['pain'])
             + sec('3D 打印設計方向', g['design'])
@@ -1800,10 +1856,9 @@ def render_organizer_page(g, orgs):
             + sec('公差注意', g['tolerance'])
             + sec('桌遊店／試玩用途', g['shop'])
             + '<div class="band"><h3>想要呢款？</h3>\n'
-            '<p>' + ('已上架：直接下載或者我幫你印。' if g['status'] == '已上架' else
-                     '開發中：Beta 階段，設計記錄已公開。' if g['status'] == '開發中' else
-                     '候選名單：量度完就排隊做，話我知你想我整邊隻。') + '</p>\n'
-            '<div class="row"><a href="' + g['cta_url'] + '" class="btn-cta"' + ext + '>' + escape_html(g['cta_label']) + '</a>'
+            '<p>' + {'已上架': '已上架：直接下載或者我幫你印。', '已打印': '已打印：實體做好晒，等組裝測試。', '設計中': '設計中：建模緊，落單表可以先登記。', '已量度': '已量度：尺寸確認咗，等排產能。', '待量度': '待量度：下一步係量實你手上嗰盒嘅內尺寸。', '暫停': '暫停：原筆記寫明收納需求極低，唔排產能。'}.get(stage, '候選：排隊中。') + '</p>
+'
+            '<div class="row"><a href="' + cta_url + '" class="btn-cta"' + ext + '>' + escape_html(cta_label) + '</a>'
             + sl + '</div></div>\n\n'
             '<h2 class="p-h2">其他遊戲</h2>\n<div style="font-size:.85rem;line-height:2">' + rel + '</div>\n'
             '<h2 class="p-h2">一體成型 · 零螺絲 · 零膠水</h2>\n<div class="story">\n'
