@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>誰是牛頭王 桌遊收納 — 痛點同設計方向 | UNITARY</title>
+<meta name="description" content="誰是牛頭王（6 Nimmt!）桌遊收納：收納痛點、內容物清單、盒尺寸同 3D 打印設計方向。香港原創，一體成型零螺絲。">
+<link rel="canonical" href="https://unitaryhk.com/organizer/6-nimmt.html">
+<link rel="stylesheet" href="../blog.css">
+<style>
+.p-wrap { max-width: 900px; margin: 0 auto; padding: 30px 20px 60px; }
+.p-hero { border-left: 4px solid #FF6B35; background: linear-gradient(135deg,#FFF8F3 0%,#FFF1E6 100%);
+  padding: 20px 22px; border-radius: 0 10px 10px 0; margin-bottom: 30px; }
+.p-hero h1 { margin: 0 0 8px; font-size: 1.55rem; color: #1F2937; }
+.p-hero .quote { margin: 10px 0 0; font-size: .9rem; color: #B45309; font-style: italic; }
+.p-hero p { margin: 6px 0 0; color: #6B7280; font-size: .92rem; line-height: 1.6; }
+.p-h2 { font-size: 1.15rem; margin: 34px 0 14px; border-bottom: 2px solid #FF6B35; padding-bottom: 6px; }
+.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 14px; }
+.tier { background:#fff; border:1px solid #E5E7EB; border-radius:12px; padding:18px;
+  display:flex; flex-direction:column; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+.tier.hi { border-color:#FF6B35; box-shadow:0 2px 10px rgba(255,107,53,.15); }
+.tier .ic { font-size:1.6rem; }
+.tier h3 { margin:6px 0 2px; font-size:1.05rem; color:#1F2937; }
+.tier .tag { font-size:.78rem; color:#9CA3AF; margin-bottom:8px; }
+.tier .price { font-size:1.1rem; font-weight:700; color:#FF6B35; margin:8px 0; }
+.tier .desc { font-size:.85rem; color:#6B7280; line-height:1.55; flex:1; }
+.tier ul { margin:10px 0 14px; padding-left:18px; font-size:.83rem; color:#4B5563; }
+.tier li { margin-bottom:3px; }
+.p-btn { display:block; text-align:center; background:#FF6B35; color:#fff; padding:10px 16px;
+  border-radius:8px; font-size:.88rem; font-weight:600; text-decoration:none; }
+.p-btn:hover { background:#E85A26; }
+.items { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
+.item { background:#fff; border:1px solid #E5E7EB; border-radius:12px; padding:16px; }
+.item h3 { margin:0 0 6px; font-size:1rem; color:#1F2937; }
+.item .meta { font-size:.78rem; color:#9CA3AF; margin-bottom:8px; }
+.item .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:.72rem;
+  background:#DCFCE7; color:#166534; margin-right:6px; }
+.item .badge.dev { background:#FEF3C7; color:#92400E; }
+.item p { font-size:.85rem; color:#6B7280; line-height:1.55; margin:8px 0; }
+.item a { font-size:.85rem; color:#FF6B35; font-weight:600; text-decoration:none; }
+.band { background:linear-gradient(135deg,#FFF8F3 0%,#FFF1E6 100%); border:1px solid #FFE0CC;
+  border-radius:12px; padding:20px; margin:30px 0; text-align:center; }
+.band h3 { margin:0 0 8px; font-size:1.05rem; color:#1F2937; }
+.band p { margin:0 0 14px; font-size:.9rem; color:#6B7280; }
+.band .row { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.band .row a { display:inline-block; padding:10px 20px; border-radius:8px; font-size:.9rem;
+  font-weight:600; text-decoration:none; background:#FF6B35; color:#fff; }
+.band .row a.alt { background:#1F2937; }
+.story { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+.story div { background:#FAFAFA; border:1px solid #EEE; border-radius:10px; padding:16px; }
+.story h4 { margin:0 0 6px; font-size:.95rem; color:#1F2937; }
+.story p { margin:0; font-size:.83rem; color:#6B7280; line-height:1.55; }
+.step { display:flex; gap:14px; padding:14px 0; border-bottom:1px solid #F0F0F0; }
+.step .n { flex:0 0 34px; height:34px; border-radius:50%; background:#FF6B35; color:#fff;
+  display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.9rem; }
+.step h4 { margin:0 0 4px; font-size:.95rem; color:#1F2937; }
+.step p { margin:0; font-size:.85rem; color:#6B7280; line-height:1.55; }
+.faq { border:1px solid #EEE; border-radius:10px; padding:14px 18px; margin-bottom:10px; background:#fff; }
+.faq h4 { margin:0 0 6px; font-size:.92rem; color:#1F2937; }
+.faq p { margin:0; font-size:.85rem; color:#6B7280; line-height:1.55; }
+.need { background:#FAFAFA; border:1px solid #EEE; border-radius:10px; padding:16px 20px; }
+.need li { font-size:.86rem; color:#4B5563; margin-bottom:5px; }
+</style>
+</head>
+<body>
+<div class="nav"><div class="nav-inner"><a href="../board-game/"><img src="../logo.png" alt="UNITARY"></a></div></div><div class="p-wrap">
+<div class="p-hero"><h1>🗂️ 誰是牛頭王 收納方案</h1>
+<p>已列入候選名單：痛點同設計方向已整理好，等實測尺寸（量度）之後先落設計。</p>
+<p class="quote">6 Nimmt! · 3D 打印收納內膽 · 一體成型零螺絲</p></div>
+
+<table style="width:100%;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:8px 16px;margin-bottom:14px"><tr><td style="padding:6px 12px 6px 0;color:#9CA3AF;font-size:.82rem;white-space:nowrap">出版商</td><td style="padding:6px 0;font-size:.85rem;color:#374151">Amigo Spiele</td></tr><tr><td style="padding:6px 12px 6px 0;color:#9CA3AF;font-size:.82rem;white-space:nowrap">出版年份</td><td style="padding:6px 0;font-size:.85rem;color:#374151">1994</td></tr><tr><td style="padding:6px 12px 6px 0;color:#9CA3AF;font-size:.82rem;white-space:nowrap">人數</td><td style="padding:6px 0;font-size:.85rem;color:#374151">2–10 人</td></tr><tr><td style="padding:6px 12px 6px 0;color:#9CA3AF;font-size:.82rem;white-space:nowrap">時長</td><td style="padding:6px 0;font-size:.85rem;color:#374151">30 分鐘</td></tr></table>
+<p><span style="display:inline-block;padding:3px 10px;border-radius:10px;font-size:.75rem;background:#E5E7EB;color:#4B5563">候選名單</span><span style="font-size:.8rem;color:#6B7280;margin-left:10px">優先度：中</span></p>
+
+<h2 class="p-h2">收納痛點（點解需要 3D 打印）</h2>
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 18px;font-size:.88rem;line-height:1.7;color:#374151">原裝只有紙內襯，卡片會滑</div>
+
+<h2 class="p-h2">3D 打印設計方向</h2>
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 18px;font-size:.88rem;line-height:1.7;color:#374151">一個「四行卡槽 + 牌庫」托盤，開局時四行牌唔會移位，對同時出牌嘅遊戲幫助好大</div>
+
+<h2 class="p-h2">盒內尺寸</h2>
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 18px;font-size:.88rem;line-height:1.7;color:#374151">未確認（原裝係細長方盒）。<div style="margin-top:8px;font-size:.8rem;color:#B45309">⚠️ 呢個數字係網上資料／未經核對，落設計前一定用量實盒量一次。</div></div>
+
+<h2 class="p-h2">卡牌尺寸</h2>
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 18px;font-size:.88rem;line-height:1.7;color:#374151">104 張，標準卡尺寸。<div style="margin-top:8px;font-size:.8rem;color:#B45309">⚠️ 呢個數字係網上資料／未經核對，落設計前一定用量實盒量一次。</div></div>
+
+<h2 class="p-h2">桌遊店／試玩用途</h2>
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 18px;font-size:.88rem;line-height:1.7;color:#374151">試玩套建議印一個細卡座固定四行，唔使每次重新排。</div>
+
+<div class="band"><h3>想要呢款？</h3>
+<p>候選名單：量度完就排隊做，話我知你想我整邊隻。</p>
+<div class="row"><a href="https://instagram.com/unitary.hk" class="btn-cta">🗳️ 你最想要邊隻？話我知 → IG DM</a></div></div>
+
+<h2 class="p-h2">其他遊戲</h2>
+<div style="font-size:.85rem;line-height:2"><a href="carcassonne.html" style="color:#FF6B35;font-weight:600;font-size:.85rem">卡卡頌</a> <a href="splendor.html" style="color:#FF6B35;font-weight:600;font-size:.85rem">璀璨寶石</a> <a href="resistance-avalon.html" style="color:#FF6B35;font-weight:600;font-size:.85rem">&quot;阿瓦隆</a> <a href="7-wonders.html" style="color:#FF6B35;font-weight:600;font-size:.85rem">七大奇蹟</a> <a href="azul.html" style="color:#FF6B35;font-weight:600;font-size:.85rem">花磚物語</a> <a href="catan.html" style="color:#FF6B35;font-weight:600;font-size:.85rem">卡坦島</a> <a href="codenames.html" style="color:#FF6B35;font-weight:600;font-size:.85rem">機密代號</a> <a href="dixit.html" style="color:#FF6B35;font-weight:600;font-size:.85rem">說書人</a> </div>
+<h2 class="p-h2">一體成型 · 零螺絲 · 零膠水</h2>
+<div class="story">
+<div><h4>🧩 一體成型</h4><p>盡量一件過，印完拎出嚟就即用，唔使砌。</p></div>
+<div><h4>🎲 可拆托盤</h4><p>攞出嚟即刻上枱玩，放返入原盒唔會散。</p></div>
+<div><h4>📐 卡套適配</h4><p>卡格按實測卡套厚度做，預留 10–20mm。</p></div>
+<div><h4>📏 直立擺放</h4><p>設計成可以直立擺喺書架，唔會倒唔會散。</p></div>
+<div><h4>🎯 公差準確</h4><p>PETG 打印，公差預留 ±0.2–0.3mm，唔係估個大概。</p></div>
+<div><h4>🇭🇰 香港製造</h4><p>本地設計同生產，出貨前測試組裝。</p></div>
+</div>
+</div><div class="blog-footer"><p>© 2026 UNITARY &nbsp;·&nbsp; <a href="../board-game/">← 開枱指南</a> &nbsp;·&nbsp; <a href="../organizer/">🗂️ 收納庫</a> &nbsp;·&nbsp; <a href="../downloads/">📥 免費資源</a> &nbsp;·&nbsp; <a href="../products/">🛒 產品</a> &nbsp;·&nbsp; <a href="https://instagram.com/unitary.hk">Instagram</a> &nbsp;·&nbsp; <a href="../sitemap.xml">Sitemap</a></p></div></body></html>

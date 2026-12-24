@@ -1489,6 +1489,7 @@ P_NAV = ('<div class="nav"><div class="nav-inner">'
          '</div></div>')
 P_FOOT = ('<div class="blog-footer"><p>© 2026 UNITARY &nbsp;·&nbsp; '
           '<a href="../board-game/">← 開枱指南</a> &nbsp;·&nbsp; '
+          '<a href="../organizer/">🗂️ 收納庫</a> &nbsp;·&nbsp; '
           '<a href="../downloads/">📥 免費資源</a> &nbsp;·&nbsp; '
           '<a href="../products/">🛒 產品</a> &nbsp;·&nbsp; '
           '<a href="https://instagram.com/unitary.hk">Instagram</a> &nbsp;·&nbsp; '
@@ -1624,6 +1625,9 @@ def main():
     n_dl = sum(len(g.get('downloads', [])) for g in games)
     print(f"  ✓ downloads/index.html ({len(dl_html)} chars, {n_dl} 個下載項)")
 
+    # v3.8.0: /organizer/ 收納庫
+    build_organizers()
+
     # === 5 個 blog 文章 (sidebar 5 query 嘅 link 目標) ===
     QUICK_QUERY = [
         {
@@ -1683,3 +1687,147 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+# ===== v3.8.0: /organizer/ 桌遊收納庫（每款遊戲一頁 + 索引）=====
+ORG_STATUS_COLOR = {"已上架": ("#DCFCE7", "#166534"), "開發中": ("#FEF3C7", "#92400E"), "候選名單": ("#E5E7EB", "#4B5563")}
+
+
+def load_organizers():
+    p = ROOT / 'organizers.json'
+    if not p.exists():
+        return []
+    return json.loads(p.read_text(encoding='utf-8'))
+
+
+def _org_row(g):
+    bg, fg = ORG_STATUS_COLOR.get(g['status'], ("#E5E7EB", "#4B5563"))
+    pri = {"高": "🔥", "中": "・", "低": "⚪"}.get(g.get('priority', '中'), "・")
+    box = escape_html(g['box'][:46]) if g['box'] else "未確認"
+    if g['box'] and not g['box_verified']:
+        box += ' <span style="color:#B45309">（未核對）</span>'
+    pain = escape_html(g['pain'][:90]) if g['pain'] else "—"
+    return ('<tr><td>' + pri + ' <a href="' + g['id'] + '.html" style="color:#FF6B35;font-weight:600">'
+            + escape_html(g['zh']) + '</a><br><span style="font-size:.75rem;color:#9CA3AF">'
+            + escape_html(g['en']) + '</span></td>'
+            + '<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:.72rem;background:'
+            + bg + ';color:' + fg + '">' + escape_html(g['status']) + '</span></td>'
+            + '<td style="font-size:.8rem">' + box + '</td>'
+            + '<td style="font-size:.8rem">' + pain + '</td></tr>')
+
+
+def render_library_page(orgs):
+    rows = ''.join(_org_row(g) for g in orgs)
+    n_done = sum(1 for g in orgs if g['status'] == '已上架')
+    n_dev = sum(1 for g in orgs if g['status'] == '開發中')
+    body = ('<div class="p-wrap">\n'
+            '<div class="p-hero"><h1>🗂️ 桌遊收納庫</h1>\n'
+            '<p>' + str(len(orgs)) + ' 款常見桌遊嘅收納痛點、內容物清單同 3D 打印設計方向，逐款一頁。'
+            '已上架 ' + str(n_done) + ' 款、開發中 ' + str(n_dev) + ' 款，其餘係候選名單。</p>\n'
+            '<p class="quote">收納不是為了藏起来，而是為了更快拿出來玩。</p></div>\n\n'
+            '<h2 class="p-h2">全部遊戲</h2>\n'
+            '<table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #E5E7EB;'
+            'border-radius:12px;overflow:hidden;font-size:.85rem">'
+            '<tr style="background:#F9FAFB"><th style="text-align:left;padding:10px 12px;border-bottom:1px solid #E5E7EB">遊戲</th>'
+            '<th style="text-align:left;padding:10px 12px;border-bottom:1px solid #E5E7EB">狀態</th>'
+            '<th style="text-align:left;padding:10px 12px;border-bottom:1px solid #E5E7EB">盒尺寸</th>'
+            '<th style="text-align:left;padding:10px 12px;border-bottom:1px solid #E5E7EB">收納痛點</th></tr>'
+            + rows + '</table>\n\n'
+            '<div class="band"><h3>🗳️ 你最想要邊隻？</h3>\n'
+            '<p>每款都做齊「量度 → 設計 → 打印」先出貨，唔會未量就畫。'
+            '話我知你最想要邊隻，我優先整。</p>\n'
+            '<div class="row"><a href="https://instagram.com/unitary.hk" target="_blank" rel="noopener">📷 IG DM</a>'
+            '<a class="alt" href="../products/">🛒 產品</a></div></div>\n\n'
+            '<h2 class="p-h2">一體成型 · 零螺絲 · 零膠水</h2>\n<div class="story">\n'
+            '<div><h4>🧩 一體成型</h4><p>盡量一件過，印完拎出嚟就即用，唔使砌。</p></div>\n'
+            '<div><h4>🎲 可拆托盤</h4><p>攞出嚟即刻上枱玩，放返入原盒唔會散。</p></div>\n'
+            '<div><h4>📐 卡套適配</h4><p>卡格按實測卡套厚度做，預留 10–20mm。</p></div>\n'
+            '<div><h4>📏 直立擺放</h4><p>設計成可以直立擺喺書架，唔會倒唔會散。</p></div>\n'
+            '<div><h4>🎯 公差準確</h4><p>PETG 打印，公差預留 ±0.2–0.3mm，唔係估個大概。</p></div>\n'
+            '<div><h4>🇭🇰 香港製造</h4><p>本地設計同生產，出貨前測試組裝。</p></div>\n'
+            '</div>\n</div>')
+    return _p_head('桌遊收納庫 — ' + str(len(orgs)) + ' 款遊戲收納方案 | UNITARY',
+                   'UNITARY 桌遊收納庫：' + str(len(orgs)) + ' 款常見桌遊嘅收納痛點、內容物清單、盒尺寸同 3D 打印設計方向。香港原創，一體成型、零螺絲零膠水。',
+                   'https://unitaryhk.com/organizer/') + body + P_FOOT
+
+
+def render_organizer_page(g, orgs):
+    bg, fg = ORG_STATUS_COLOR.get(g['status'], ("#E5E7EB", "#4B5563"))
+    def sec(title, val, warn=False):
+        if not val:
+            return ''
+        s = ('<h2 class="p-h2">' + title + '</h2>\n'
+             '<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 18px;'
+             'font-size:.88rem;line-height:1.7;color:#374151">' + escape_html(val))
+        if warn:
+            s += ('<div style="margin-top:8px;font-size:.8rem;color:#B45309">'
+                  '⚠️ 呢個數字係網上資料／未經核對，落設計前一定用量實盒量一次。</div>')
+        return s + '</div>\n\n'
+
+    meta_rows = []
+    if g['publisher']:
+        meta_rows.append(('出版商', g['publisher']))
+    if g['year']:
+        meta_rows.append(('出版年份', g['year']))
+    if g['players']:
+        meta_rows.append(('人數', g['players'] + ' 人'))
+    if g['playtime']:
+        meta_rows.append(('時長', g['playtime'] + ' 分鐘'))
+    mhtml = ''.join('<tr><td style="padding:6px 12px 6px 0;color:#9CA3AF;font-size:.82rem;white-space:nowrap">'
+                    + k + '</td><td style="padding:6px 0;font-size:.85rem;color:#374151">' + escape_html(v) + '</td></tr>'
+                    for k, v in meta_rows)
+    others = [o for o in orgs if o['id'] != g['id']][:8]
+    rel = ''.join('<a href="' + o['id'] + '.html" style="color:#FF6B35;font-weight:600;font-size:.85rem">'
+                  + escape_html(o['zh']) + '</a> ' for o in others)
+    ext = '' if g['cta_url'].startswith('http') else ''
+    sl = ''
+    if g.get('slug_cta'):
+        sl = ' · <a href="' + g['slug_cta'][1] + '" style="color:#FF6B35;font-weight:600;font-size:.85rem">' + escape_html(g['slug_cta'][0]) + '</a>'
+    body = ('<div class="p-wrap">\n'
+            '<div class="p-hero"><h1>🗂️ ' + escape_html(g['zh']) + ' 收納方案</h1>\n'
+            '<p>' + escape_html(g['note']) + '</p>\n'
+            '<p class="quote">' + escape_html(g['en']) + ' · 3D 打印收納內膽 · 一體成型零螺絲</p></div>\n\n'
+            '<table style="width:100%;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:8px 16px;margin-bottom:14px">'
+            + mhtml + '</table>\n'
+            '<p><span style="display:inline-block;padding:3px 10px;border-radius:10px;font-size:.75rem;background:'
+            + bg + ';color:' + fg + '">' + escape_html(g['status']) + '</span>'
+            + ('<span style="font-size:.8rem;color:#6B7280;margin-left:10px">優先度：'
+               + escape_html(g.get('priority', '中')) + '</span>' if g.get('priority') else '')
+            + '</p>\n\n'
+            + sec('收納痛點（點解需要 3D 打印）', g['pain'])
+            + sec('3D 打印設計方向', g['design'])
+            + sec('盒內尺寸', g['box'], warn=not g['box_verified'])
+            + sec('內容物清單', g['contents'])
+            + sec('卡牌尺寸', g['cards'], warn=True)
+            + sec('公差注意', g['tolerance'])
+            + sec('桌遊店／試玩用途', g['shop'])
+            + '<div class="band"><h3>想要呢款？</h3>\n'
+            '<p>' + ('已上架：直接下載或者我幫你印。' if g['status'] == '已上架' else
+                     '開發中：Beta 階段，設計記錄已公開。' if g['status'] == '開發中' else
+                     '候選名單：量度完就排隊做，話我知你想我整邊隻。') + '</p>\n'
+            '<div class="row"><a href="' + g['cta_url'] + '" class="btn-cta"' + ext + '>' + escape_html(g['cta_label']) + '</a>'
+            + sl + '</div></div>\n\n'
+            '<h2 class="p-h2">其他遊戲</h2>\n<div style="font-size:.85rem;line-height:2">' + rel + '</div>\n'
+            '<h2 class="p-h2">一體成型 · 零螺絲 · 零膠水</h2>\n<div class="story">\n'
+            '<div><h4>🧩 一體成型</h4><p>盡量一件過，印完拎出嚟就即用，唔使砌。</p></div>\n'
+            '<div><h4>🎲 可拆托盤</h4><p>攞出嚟即刻上枱玩，放返入原盒唔會散。</p></div>\n'
+            '<div><h4>📐 卡套適配</h4><p>卡格按實測卡套厚度做，預留 10–20mm。</p></div>\n'
+            '<div><h4>📏 直立擺放</h4><p>設計成可以直立擺喺書架，唔會倒唔會散。</p></div>\n'
+            '<div><h4>🎯 公差準確</h4><p>PETG 打印，公差預留 ±0.2–0.3mm，唔係估個大概。</p></div>\n'
+            '<div><h4>🇭🇰 香港製造</h4><p>本地設計同生產，出貨前測試組裝。</p></div>\n'
+            '</div>\n</div>')
+    return _p_head(escape_html(g['zh']) + ' 桌遊收納 — 痛點同設計方向 | UNITARY',
+                   escape_html(g['zh']) + '（' + escape_html(g['en']) + '）桌遊收納：收納痛點、內容物清單、盒尺寸同 3D 打印設計方向。香港原創，一體成型零螺絲。',
+                   'https://unitaryhk.com/organizer/' + g['id'] + '.html') + body + P_FOOT
+
+
+def build_organizers():
+    orgs = load_organizers()
+    if not orgs:
+        return
+    od = ROOT.parent / 'organizer'
+    od.mkdir(exist_ok=True)
+    for g in orgs:
+        (od / (g['id'] + '.html')).write_text(render_organizer_page(g, orgs), encoding='utf-8')
+    (od / 'index.html').write_text(render_library_page(orgs), encoding='utf-8')
+    print(f"  ✓ organizer/: {len(orgs)} 款專頁 + index.html")
