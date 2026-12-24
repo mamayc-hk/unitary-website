@@ -24,7 +24,7 @@ except Exception:
 
 # === 收集需求（module 級：教學頁同 downloads 頁共用）===
 IG_DM = 'https://instagram.com/unitary.hk'
-DEMAND_FORM_URL = ''   # 填 Google Form URL 就會自動出「📝 填表話我知」按鈕
+DEMAND_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScUXfqxVUUgyAEiavnuscjyVoe_0a7xJ-uFxlLhs4vmG_cI4g/viewform'   # 所有單都經呢個 Google Form（mamayc@gmail.com）
 
 # === 1. Markdown → HTML parser (with example box detection) ===
 def escape_html(s):
@@ -1533,11 +1533,11 @@ def render_products_page():
             '<div class="p-hero"><h1>🛒 UNITARY 產品</h1>\n'
             '<p>' + escape_html(d['intro']) + '</p>\n'
             '<p class="quote">「' + escape_html(d['tagline']) + '」</p></div>\n\n'
-            '<h2 class="p-h2">三種選擇</h2>\n<div class="tiers">' + tiers + '</div>\n\n'
+            '<h2 class="p-h2">三種買法</h2>\n<div class="tiers">' + tiers + '</div>\n\n'
             '<h2 class="p-h2">產品</h2>\n<div class="items">' + items + '</div>\n\n'
-            '<div class="band"><h3>✏️ 想訂造一個按你手上嗰盒度身嘅收納內膽？</h3>\n'
+            '<div class="band"><h3>✏️ 想訂製你嘅個人特色棋子？</h3>\n'
             '<p>話我知係邊隻遊戲，我幫你設計 —— 按你嗰盒嘅實際尺寸做，一體成型、零螺絲零膠水，唔使扔原盒。</p>\n'
-            '<div class="row"><a href="custom.html">睇訂造流程 →</a>'
+            '<div class="row"><a href="custom.html">睇訂製流程 →</a>'
             '<a class="alt" href="' + IG_DM + '"' + P_EXT + '>📷 IG DM</a>' + demand + '</div></div>\n\n'
             '<h2 class="p-h2">為咩用 UNITARY</h2>\n<div class="story">\n'
             '<div><h4>🧩 一體成型</h4><p>盡量一件過，零螺絲零膠水。印完拎出嚟就即用，唔使砌。</p></div>\n'
@@ -1548,7 +1548,7 @@ def render_products_page():
             '<div><h4>🇭🇰 香港製造</h4><p>本地設計同生產，唔需要等海外寄運，出貨前測試組裝。</p></div>\n'
             '</div>\n</div>')
     return _p_head('產品 — 桌遊收納系統 | UNITARY',
-                   'UNITARY 桌遊收納系統：STL 檔案、香港本地 3D 打印實體、按實物盒度身嘅訂造。一體成型、零螺絲、可拆托盤、卡套適配。',
+                   'UNITARY 桌遊收納系統：STL 檔案、香港本地 3D 打印實體、訂製個人特色棋子。一體成型、零螺絲、可拆托盤、卡套適配。所有落單經 Google Form。',
                    'https://unitaryhk.com/products/') + body + P_FOOT
 
 def render_custom_page():
@@ -1561,17 +1561,17 @@ def render_custom_page():
     demand = ('<a href="' + DEMAND_FORM_URL + '"' + P_EXT + '>📝 填表查詢 →</a>'
               if DEMAND_FORM_URL else '')
     body = ('<div class="p-wrap">\n'
-            '<div class="p-hero"><h1>✏️ 訂造你嘅桌遊收納內膽</h1>\n'
+            '<div class="p-hero"><h1>✏️ 訂製你嘅個人特色棋子</h1>\n'
             '<p>按你手上嗰盒嘅實際尺寸做：一體成型、零螺絲零膠水，卡套適配，可以直立擺放。唔使扔原盒。</p>\n'
             '<p class="quote">價格範圍：HKD 280 起（視乎尺寸同格數）</p></div>\n\n'
-            '<h2 class="p-h2">訂造流程</h2>\n<div class="steps">' + steps + '</div>\n\n'
+            '<h2 class="p-h2">訂製流程</h2>\n<div class="steps">' + steps + '</div>\n\n'
             '<h2 class="p-h2">要準備咩</h2>\n<div class="need"><ul>' + need + '</ul></div>\n\n'
             '<div class="band"><h3>準備好未？</h3>\n'
             '<p>有齊資料就 DM 我，或者填表。我通常 1–2 日內回覆報價。</p>\n'
             '<div class="row"><a href="' + IG_DM + '"' + P_EXT + '>📷 IG DM</a>' + demand + '</div></div>\n\n'
             '<h2 class="p-h2">常見問題</h2>\n' + faq + '\n</div>')
     return _p_head('訂製桌遊收納盒 — 流程同報價 | UNITARY',
-                   'UNITARY 訂造桌遊收納內膽：按你手上嗰盒嘅實際尺寸做，全 3D 打印一體成型、零螺絲零膠水、卡套適配，香港製造。',
+                   'UNITARY 訂製個人特色棋子：按你嘅角色造型客製 3D 打印公仔，一體成型、零螺絲零膠水，香港製造。落單經 Google Form，回覆報價 1–2 個工作天。',
                    'https://unitaryhk.com/products/custom.html') + body + P_FOOT
 
 def main():
