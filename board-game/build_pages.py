@@ -1846,8 +1846,9 @@ def render_organizer_page(g, orgs):
             '<p><span style="display:inline-block;padding:3px 10px;border-radius:10px;font-size:.75rem;background:'
             + bg + ';color:' + fg + '">' + escape_html(stage) + '</span>'
             + ('<span style="font-size:.8rem;color:#6B7280;margin-left:10px">優先度：'
-               + escape_html(wf.get('priority', '中')) + '</span>' if g.get('priority') else '')
+               + escape_html(wf.get('priority', '中')) + '</span>' if wf.get('priority') else '')
             + '</p>\n\n'
+            + log
             + sec('收納痛點（點解需要 3D 打印）', g['pain'])
             + sec('3D 打印設計方向', g['design'])
             + sec('盒內尺寸', g['box'], warn=not g['box_verified'])
