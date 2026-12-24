@@ -1534,18 +1534,20 @@ def render_products_page():
             '<p class="quote">「' + escape_html(d['tagline']) + '」</p></div>\n\n'
             '<h2 class="p-h2">三種選擇</h2>\n<div class="tiers">' + tiers + '</div>\n\n'
             '<h2 class="p-h2">產品</h2>\n<div class="items">' + items + '</div>\n\n'
-            '<div class="band"><h3>🪵 想訂製一個屬於你嘅收納盒？</h3>\n'
-            '<p>話我知係邊隻遊戲，我幫你設計 —— 雷射切割夾板外殼 + 3D 打印內膽，可以刻字。</p>\n'
-            '<div class="row"><a href="custom.html">睇訂製流程 →</a>'
+            '<div class="band"><h3>✏️ 想訂造一個按你手上嗰盒度身嘅收納內膽？</h3>\n'
+            '<p>話我知係邊隻遊戲，我幫你設計 —— 按你嗰盒嘅實際尺寸做，一體成型、零螺絲零膠水，唔使扔原盒。</p>\n'
+            '<div class="row"><a href="custom.html">睇訂造流程 →</a>'
             '<a class="alt" href="' + IG_DM + '"' + P_EXT + '>📷 IG DM</a>' + demand + '</div></div>\n\n'
             '<h2 class="p-h2">為咩用 UNITARY</h2>\n<div class="story">\n'
-            '<div><h4>🪵 回收夾板</h4><p>雷射切割夾板外殼，比原本嘅紙盒耐用。香港本地製作。</p></div>\n'
-            '<div><h4>🖨️ 3D 打印內膽</h4><p>內膽按你嘅組件訂製，卡套都裝得落（預留 10–20mm）。</p></div>\n'
-            '<div><h4>✏️ 可刻字</h4><p>雷射可以刻你嘅名或者遊戲名（只刻文字，唔用遊戲 logo／美術）。</p></div>\n'
-            '<div><h4>🇭🇰 香港製造</h4><p>本地設計同生產，唔需要等海外寄運。</p></div>\n'
+            '<div><h4>🧩 一體成型</h4><p>盡量一件過，零螺絲零膠水。印完拎出嚟就即用，唔使砌。</p></div>\n'
+            '<div><h4>🎲 可拆托盤</h4><p>攞出嚟即刻上枱玩，玩完放返入原盒唔會散。枱面唔阻，收納唔佔位。</p></div>\n'
+            '<div><h4>📐 卡套適配</h4><p>卡格按實測卡套厚度做，預留 10–20mm，你用幾層卡套都得。</p></div>\n'
+            '<div><h4>📏 直立擺放</h4><p>設計成可以直立擺喺書架，唔會倒唔會散。</p></div>\n'
+            '<div><h4>🎯 公差準確</h4><p>PETG 打印，公差預留 ±0.2–0.3mm，唔係估個大概。</p></div>\n'
+            '<div><h4>🇭🇰 香港製造</h4><p>本地設計同生產，唔需要等海外寄運，出貨前測試組裝。</p></div>\n'
             '</div>\n</div>')
     return _p_head('產品 — 桌遊收納系統 | UNITARY',
-                   'UNITARY 桌遊收納系統：STL 檔案、香港本地 3D 打印、回收木 × 3D 打印訂製盒。',
+                   'UNITARY 桌遊收納系統：STL 檔案、香港本地 3D 打印實體、按實物盒度身嘅訂造。一體成型、零螺絲、可拆托盤、卡套適配。',
                    'https://unitaryhk.com/products/') + body + P_FOOT
 
 def render_custom_page():
@@ -1558,17 +1560,17 @@ def render_custom_page():
     demand = ('<a href="' + DEMAND_FORM_URL + '"' + P_EXT + '>📝 填表查詢 →</a>'
               if DEMAND_FORM_URL else '')
     body = ('<div class="p-wrap">\n'
-            '<div class="p-hero"><h1>🪵 訂製你嘅桌遊收納盒</h1>\n'
-            '<p>雷射切割夾板外殼 + 3D 打印內膽，按你嘅遊戲組件訂製。可以刻字。</p>\n'
-            '<p class="quote">價格範圍：HKD 300–600（視乎尺寸同格數）</p></div>\n\n'
-            '<h2 class="p-h2">訂製流程</h2>\n<div class="steps">' + steps + '</div>\n\n'
+            '<div class="p-hero"><h1>✏️ 訂造你嘅桌遊收納內膽</h1>\n'
+            '<p>按你手上嗰盒嘅實際尺寸做：一體成型、零螺絲零膠水，卡套適配，可以直立擺放。唔使扔原盒。</p>\n'
+            '<p class="quote">價格範圍：HKD 280 起（視乎尺寸同格數）</p></div>\n\n'
+            '<h2 class="p-h2">訂造流程</h2>\n<div class="steps">' + steps + '</div>\n\n'
             '<h2 class="p-h2">要準備咩</h2>\n<div class="need"><ul>' + need + '</ul></div>\n\n'
             '<div class="band"><h3>準備好未？</h3>\n'
             '<p>有齊資料就 DM 我，或者填表。我通常 1–2 日內回覆報價。</p>\n'
             '<div class="row"><a href="' + IG_DM + '"' + P_EXT + '>📷 IG DM</a>' + demand + '</div></div>\n\n'
             '<h2 class="p-h2">常見問題</h2>\n' + faq + '\n</div>')
     return _p_head('訂製桌遊收納盒 — 流程同報價 | UNITARY',
-                   'UNITARY 訂製桌遊收納盒：雷射切割夾板外殼 + 3D 打印內膽，可刻字，香港製造。',
+                   'UNITARY 訂造桌遊收納內膽：按你手上嗰盒嘅實際尺寸做，全 3D 打印一體成型、零螺絲零膠水、卡套適配，香港製造。',
                    'https://unitaryhk.com/products/custom.html') + body + P_FOOT
 
 def main():
