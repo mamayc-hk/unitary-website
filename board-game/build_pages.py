@@ -1531,7 +1531,7 @@ PRODUCTS_CSS = """
 .pbtn { display:inline-block; background:#1F2937; color:#fff; padding:10px 20px; border-radius:8px;
   font-size:.88rem; font-weight:600; text-decoration:none; }
 .pbtn:hover { background:#374151; }
-/* ── v4.0: Photo Caddy 方案區塊（24 款收納專頁）── */
+/* ── v4.2: Photo Caddy 方案區塊（只限 Sushi Go／UNO 兩頁）── */
 .pc-box { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #9CA3AF;
   border-radius:12px; padding:18px 20px; }
 .pc-box .pc-intro { font-size:.87rem; color:#4B5563; line-height:1.7; margin:0 0 12px; }
@@ -1543,6 +1543,52 @@ PRODUCTS_CSS = """
 .pc-note { font-size:.83rem; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A;
   border-radius:8px; padding:10px 12px; line-height:1.65; margin:0 0 12px; }
 .pc-links { font-size:.85rem; line-height:1.9; }
+/* ── v4.1: /print/ 每克計價區塊 + 可商用模型目錄 ── */
+.pg-box { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #FF6B35;
+  border-radius:12px; padding:18px 20px; margin-bottom:14px; }
+.pg-rates { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:14px; }
+.pg-rate { background:#FFF8F3; border:1px solid #FFE0CC; border-radius:10px; padding:14px 16px; }
+.pg-rate .k { font-size:.85rem; font-weight:600; color:#4B5563; }
+.pg-rate .v { font-size:1.45rem; font-weight:700; color:#FF6B35; margin:4px 0 2px; }
+.pg-rate .v .u { font-size:.9rem; color:#6B7280; font-weight:600; }
+.pg-rate .h { font-size:.78rem; color:#9CA3AF; }
+.pg-cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin-bottom:12px; }
+.pg-list { background:#FAFAFA; border:1px solid #EEE; border-radius:10px; padding:12px 16px; }
+.pg-list h4 { margin:0 0 6px; font-size:.9rem; color:#1F2937; }
+.pg-list li { font-size:.83rem; color:#4B5563; line-height:1.65; margin-bottom:4px; }
+.pg-list.excl { background:#FFF7ED; border-color:#FED7AA; }
+.pg-min { font-size:.87rem; color:#92400E; background:#FFFBEB; border:1px solid #FDE68A;
+  border-radius:8px; padding:10px 12px; line-height:1.65; margin:0 0 14px; }
+.pg-ex h4 { margin:16px 0 6px; font-size:.9rem; color:#1F2937; }
+.pg-table { width:100%; border-collapse:collapse; font-size:.86rem; }
+.pg-table th, .pg-table td { border:1px solid #E5E7EB; padding:8px 10px; text-align:left; }
+.pg-table th { background:#F9FAFB; font-size:.8rem; color:#4B5563; }
+.pg-table td.num { font-weight:700; color:#FF6B35; }
+.pg-note { font-size:.85rem; color:#4B5563; background:#F9FAFB; border:1px solid #E5E7EB;
+  border-left:4px solid #9CA3AF; border-radius:10px; padding:12px 14px; line-height:1.7; margin:0 0 14px; }
+.pg-scope { background:#fff; border:1px solid #E5E7EB; border-radius:12px; padding:16px 20px; }
+.pg-scope h4 { margin:0 0 8px; font-size:.95rem; color:#1F2937; }
+.pg-scope li { font-size:.86rem; color:#4B5563; line-height:1.7; margin-bottom:6px; }
+.mat .dry { font-size:.8rem; color:#4B5563; background:#F9FAFB; border:1px solid #E5E7EB;
+  border-radius:8px; padding:8px 10px; line-height:1.6; margin:0 0 8px; }
+/* 可商用模型目錄 */
+.cat-box { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #991B1B;
+  border-radius:12px; padding:18px 20px; }
+.cat-intro { font-size:.87rem; color:#4B5563; line-height:1.7; margin:0 0 12px; }
+.cat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin-bottom:12px; }
+.cat-item { background:#FAFAFA; border:1px dashed #D1D5DB; border-radius:10px; padding:12px 14px; }
+.cat-item h4 { margin:0 0 6px; font-size:.95rem; color:#1F2937; }
+.cat-item .f { font-size:.78rem; color:#9CA3AF; margin-bottom:2px; }
+.cat-item .v { font-size:.85rem; color:#B45309; font-weight:600; line-height:1.6; }
+.cat-item .v.ok { color:#166534; }
+.cat-item .src { font-size:.8rem; margin-top:6px; }
+.cat-item .src a { color:#FF6B35; font-weight:600; text-decoration:none; }
+.cat-h3 { margin:18px 0 8px; font-size:.92rem; color:#1F2937; font-weight:700; }
+.cat-h3:first-child { margin-top:0; }
+.cat-h4 { margin:14px 0 6px; font-size:.86rem; color:#4B5563; font-weight:600; }
+.cat-note { font-size:.83rem; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A;
+  border-radius:8px; padding:10px 12px; line-height:1.65; margin:0 0 12px; }
+.cat-scope { font-size:.85rem; color:#4B5563; line-height:1.7; margin:0; }
 """
 
 P_NAV = ('<div class="nav"><div class="nav-inner">'
@@ -1722,6 +1768,185 @@ def _payment_placeholder(ps):
     return ''.join(out)
 
 
+def load_print_catalog():
+    """可商用模型目錄（資料來源 = board-game/print-catalog.json）"""
+    return json.loads((ROOT / 'print-catalog.json').read_text(encoding='utf-8'))
+
+
+def render_pricing_block(ps):
+    """v4.1: 💰 點計價（按重量）—— 每克價、包含／唔包含、重量例子、尺寸聲明、服務範圍。
+    ⚠️ per_gram.minimum_spend 係內部報價門檻（Herry 決定唔公開），呢度唔 render。"""
+    pg = ps.get('per_gram') or {}
+    rates = ''
+    for key, label, role, icon in (('petg', '黑色 PETG', '結構件（預設）', '⬛'),
+                                   ('pla', '白色 PLA', '裝飾件／分隔牌', '⬜')):
+        rate = pg.get(key)
+        if rate is None:
+            continue
+        rates += ('<div class="pg-rate">'
+                  '<div class="k">' + icon + ' ' + escape_html(label) + '</div>'
+                  '<div class="v">HK$' + ('%.1f' % float(rate)) + '<span class="u">/g</span></div>'
+                  '<div class="h">' + escape_html(role) + '</div></div>')
+    inc = ''.join('<li>' + md_inline(x) + '</li>' for x in (pg.get('includes') or []))
+    exc = ''.join('<li>' + md_inline(x) + '</li>' for x in (pg.get('excludes') or []))
+    rows = ''
+    for e in (pg.get('examples') or []):
+        rows += ('<tr><td>' + escape_html(str(e.get('weight', ''))) + '</td>'
+                 '<td class="num">' + escape_html(str(e.get('petg', ''))) + '</td>'
+                 '<td class="num">' + escape_html(str(e.get('pla', ''))) + '</td></tr>')
+    table = ''
+    if rows:
+        table = ('<div class="pg-ex"><h4>重量例子（按每克價計出嚟，唔係固定分級）</h4>'
+                 '<table class="pg-table"><thead><tr><th>打印重量</th><th>黑色 PETG</th>'
+                 '<th>白色 PLA</th></tr></thead><tbody>' + rows + '</tbody></table></div>')
+    head = ''
+    if ps.get('pricing_model'):
+        head = ('<p style="font-size:.85rem;color:#6B7280;line-height:1.7;margin:0 0 12px">'
+                + md_inline(ps['pricing_model']) + '：報價 = 每克價 × 切片後嘅實際重量，'
+                '再加埋加購項目。</p>')
+    size_html = ''
+    if ps.get('size_disclaimer'):
+        size_html = ('<div class="pg-note">📐 <strong>尺寸說明</strong> —— '
+                     + md_inline(ps['size_disclaimer']) + '</div>')
+    scope_html = ''
+    scope_items = ''.join('<li>' + md_inline(x) + '</li>' for x in (ps.get('service_scope') or []))
+    if scope_items:
+        scope_html = ('<div class="pg-scope"><h4>🧭 服務範圍</h4><ul>'
+                      + scope_items + '</ul></div>')
+    return ('<h2 class="p-h2">💰 點計價（按重量）</h2>\n'
+            + head +
+            '<div class="pg-box">\n'
+            '<div class="pg-rates">' + rates + '</div>\n'
+            '<div class="pg-cols">\n'
+            '<div class="pg-list"><h4>✓ 價錢已包括</h4><ul>' + inc + '</ul></div>\n'
+            '<div class="pg-list excl"><h4>✗ 未包括（另外計）</h4><ul>' + exc + '</ul></div>\n'
+            '</div>\n'
+            + table + '</div>\n\n'
+            + size_html + '\n'
+            + scope_html + '\n')
+
+
+def render_print_catalog_block(ps):
+    """v4.3: 📦 可印模型目錄 —— 分兩段：
+      🧩 我哋自己設計（kind=original，暫時未有）
+      📦 第三方設計（有授權，可代印）（kind=licensed，每款一定顯示設計者／出處連結）
+    每款必須有 author / source_url / license_type 先可以上架；status 唔係 verified 就唔顯示實際資料。"""
+    cat = load_print_catalog()
+    labels = cat.get('license_kind_labels') or {}
+    cat_names = cat.get('category_labels') or {}
+    pg = ps.get('per_gram') or {}
+    items = cat.get('items') or []
+    originals = cat.get('original_items') or []
+
+    def rate(key, label):
+        v = pg.get(key)
+        if v is None:
+            return None
+        return label + ' ≈ HK$' + ('%.1f' % float(v)) + '/g'
+
+    def cell(it, key, label, cls='v'):
+        val = it.get(key)
+        if it.get('status') == 'verified' and val:
+            return ('<div class="f">' + escape_html(label) + '</div>'
+                    '<div class="' + cls + '">' + md_inline(str(val)) + '</div>')
+        return ('<div class="f">' + escape_html(label) + '</div>'
+                '<div class="v">⚠️ 資料核實中</div>')
+
+    def badge(it):
+        kind = it.get('license_kind')
+        if it.get('status') != 'verified' or not kind:
+            return ''
+        lab = labels.get(kind) or {}
+        return ('<div class="v ok" style="margin-top:2px">🏷️ '
+                + escape_html(lab.get('label') or kind) + '</div>')
+
+    def card(it):
+        verified = (it.get('status') == 'verified')
+        src = ''
+        if verified and it.get('source_url'):
+            src = ('<div class="f">設計者／出處</div><div class="v ok">'
+                   + escape_html(str(it.get('author') or '未查到')) + ' · '
+                   + '<a href="' + escape_html(it['source_url']) + '"' + P_EXT + '>'
+                   + escape_html(it.get('source_platform') or '原平台頁面') + '</a></div>')
+        grams = ''
+        price = ''
+        if verified and it.get('grams_estimate'):
+            g = int(it['grams_estimate'])
+            grams = ('<div class="f">估算重量（未實測）</div><div class="v">'
+                     + str(g) + ' g</div>')
+            bits = []
+            for key, label in (('petg', '黑色 PETG'), ('pla', '白色 PLA')):
+                v = pg.get(key)
+                if v is not None:
+                    bits.append(label + ' ≈ HK$' + ('%.0f' % (float(v) * g)))
+            if bits:
+                price = ('<div class="f">打印材料費（按每克價計，估算）</div><div class="v ok">'
+                         + escape_html(' · '.join(bits)) + '</div>')
+        cost = ''
+        if verified and it.get('license_cost_note'):
+            cost = ('<div class="f">授權費（包喺報價）</div><div class="v">'
+                    + escape_html(it['license_cost_note']) + '</div>')
+        attr = ''
+        if verified and it.get('attribution_text'):
+            attr = ('<div class="f">署名（會印喺商品說明）</div><div class="v">'
+                    + escape_html(it['attribution_text']) + '</div>')
+        size = ('<div class="f">尺寸</div><div class="v">未核實（唔會亂寫）</div>')
+        if verified and it.get('size_mm'):
+            size = ('<div class="f">尺寸</div><div class="v ok">'
+                    + escape_html(str(it['size_mm'])) + '</div>')
+        return ('<div class="cat-item"><h4>' + escape_html(str(it.get('name') or '（未上架模型）')) + '</h4>'
+                + badge(it)
+                + src
+                + cell(it, 'license_type', '授權類型', 'v ok')
+                + size + grams + price
+                + cell(it, 'design_note', '用途／設計重點')
+                + cost + attr + '</div>')
+
+    # 第三方款：按分類分組（卡牌托 → token → insert → TRPG → 骰塔 → Cults3D）
+    order = cat.get('category_order') or []
+    groups = []
+    for key in order:
+        g = [it for it in items if it.get('category') == key]
+        if g:
+            groups.append((key, g))
+    if not groups and items:
+        groups = [(None, items)]
+
+    body = ''
+    if originals:
+        body += ('<h3 class="cat-h3">🧩 我哋自己設計</h3>'
+                 '<div class="cat-grid">' + ''.join(card(it) for it in originals) + '</div>')
+    else:
+        body += ('<h3 class="cat-h3">🧩 我哋自己設計</h3>'
+                 '<div class="cat-note">⚠️ <strong>暫時未有</strong> —— '
+                 '我哋自己嘅原創設計仲未有可代印嘅模型上架（原創款零授權包袱，日後可以授權出去收版稅）。</div>')
+
+    body += '<h3 class="cat-h3">📦 第三方設計（有授權，可代印）</h3>'
+    for key, g in groups:
+        if key:
+            body += ('<h4 class="cat-h4">' + escape_html(cat_names.get(key, key))
+                     + '（' + str(len(g)) + ' 款）</h4>')
+        body += '<div class="cat-grid">' + ''.join(card(it) for it in g) + '</div>'
+
+    kinds = ''
+    for kind in ('CC-BY-SA', 'CC0', 'Royalty-Free'):
+        lab = labels.get(kind) or {}
+        if not lab:
+            continue
+        kinds += ('<li><strong>' + escape_html(kind) + '</strong> —— '
+                  + escape_html(lab.get('label') or '') + '：'
+                  + escape_html(lab.get('note') or '') + '</li>')
+
+    return ('<h2 class="p-h2">📦 可印模型目錄</h2>\n'
+            '<div class="cat-box">\n'
+            '<p class="cat-intro">' + md_inline(cat.get('intro') or '') + '</p>\n'
+            + body +
+            (('<div class="pg-list" style="margin:12px 0 12px"><h4>授權類別點睇</h4><ul>'
+              + kinds + '</ul></div>') if kinds else '') +
+            '<p class="cat-scope">' + md_inline(cat.get('scope_note') or '') + '</p>\n'
+            '</div>\n\n')
+
+
 def render_print_page(ps):
     """v4.0: /print/ —— 代打印服務首頁"""
     seo = ps['seo']
@@ -1744,17 +1969,26 @@ def render_print_page(ps):
         + '<p>' + escape_html(a['note']) + '</p></div>' for a in ps['addons'])
 
     swatch = {'petg': '#111827', 'pla': '#FFFFFF'}
-    mats = ''.join(
-        '<div class="mat"><h3><span class="swatch" style="background:'
-        + swatch.get(m['id'], '#fff') + '"></span>' + escape_html(m['name']) + '</h3>'
-        + '<div class="role">' + escape_html(m['role']) + '</div>'
-        + '<p>' + escape_html(m['use']) + '</p>'
-        + '<div class="warn">' + escape_html(m['caveat']) + '</div></div>' for m in ps['materials'])
+    mats = ''
+    for m in ps['materials']:
+        dry = ''
+        if m.get('dry'):
+            dry = '<div class="dry">🌡️ ' + escape_html(m['dry']) + '</div>'
+        mats += ('<div class="mat"><h3><span class="swatch" style="background:'
+                 + swatch.get(m['id'], '#fff') + '"></span>' + escape_html(m['name']) + '</h3>'
+                 + '<div class="role">' + escape_html(m['role']) + '</div>'
+                 + '<p>' + escape_html(m['use']) + '</p>' + dry
+                 + '<div class="warn">' + escape_html(m['caveat']) + '</div></div>')
 
     steps = ''.join(
         '<div class="step"><div class="n">' + s['n'] + '</div><div><h4>'
         + escape_html(s['title']) + '</h4><p>' + escape_html(s['desc']) + '</p></div></div>'
         for s in ps['order_flow'])
+    license_note = ''
+    if ps.get('license_flow_note'):
+        license_note = ('<div class="pg-note">🔑 <strong>授權</strong> —— '
+                        + md_inline(ps['license_flow_note']) + '</div>')
+    steps += license_note
 
     methods = ''.join(
         '<div class="pay-method"><h4>' + m['icon'] + ' ' + escape_html(m['name']) + '</h4>'
@@ -1770,17 +2004,32 @@ def render_print_page(ps):
 
     pos = ''.join('<li>' + escape_html(x) + '</li>' for x in svc['positioning'])
 
-    # JSON-LD：Service + Offer（價錢直接由 print-service.json 讀）
+    # JSON-LD：Service + Offer（每克價 + 重量例子，唔再當 60/120/200 係固定分級）
+    pg = ps.get('per_gram') or {}
+    cur = pg.get('currency') or seo['currency']
+    ex_desc = '；'.join(
+        '{w}：{p}（PETG）／{l}（PLA）'.format(w=e.get('weight', ''), p=e.get('petg', ''),
+                                              l=e.get('pla', ''))
+        for e in (pg.get('examples') or []))
     offers = []
-    for t in ps['service_tiers']:
-        if t.get('price_hkd') is None:
-            continue   # 「需報價」唔會喺 JSON-LD 度攞一個假價格
+    for key, label, role in (('petg', '黑色 PETG', '結構件'),
+                             ('pla', '白色 PLA', '裝飾件／分隔牌')):
+        rate = pg.get(key)
+        if rate is None:
+            continue
         offers.append({
             '@type': 'Offer',
-            'name': t['name'],
-            'description': t['spec'],
-            'price': str(t['price_hkd']),
-            'priceCurrency': seo['currency'],
+            'name': label + ' 代打印（按重量計，每克）',
+            'description': role + '，HK$' + ('%.1f' % float(rate))
+                           + '/g（已包括材料、包裝同該款 STL 授權成本）。'
+                           + ('重量例子：' + ex_desc + '。' if ex_desc else ''),
+            'priceSpecification': {
+                '@type': 'UnitPriceSpecification',
+                'price': '%.1f' % float(rate),
+                'priceCurrency': cur,
+                'unitCode': 'GRM',
+                'unitText': '每克',
+            },
             'availability': 'https://schema.org/InStock',
             'url': seo['print_canonical'],
         })
@@ -1806,9 +2055,11 @@ def render_print_page(ps):
             'margin-bottom:24px;font-size:.87rem;color:#4B5563;line-height:1.7">'
             '<ul style="margin:0 0 10px;padding-left:18px">' + pos + '</ul>'
             + svc['scope_note'] + '</div>\n\n'
-            '<h2 class="p-h2">價目表</h2>\n<div class="tier-row">' + tiers + '</div>\n'
+            + render_pricing_block(ps)
+            + render_print_catalog_block(ps) +
+            '<h2 class="p-h2">價目表（重量例子）</h2>\n<div class="tier-row">' + tiers + '</div>\n'
             '<p style="font-size:.83rem;color:#6B7280;line-height:1.7;margin-top:12px">'
-            + escape_html(ps['tier_note']) + '</p>\n\n'
+            + md_inline(ps['tier_note']) + '</p>\n\n'
             '<h2 class="p-h2">加購項目</h2>\n<div class="addons">' + addons + '</div>\n\n'
             '<h2 class="p-h2">材質</h2>\n<div class="tier-row">' + mats + '</div>\n'
             '<p style="font-size:.85rem;color:#6B7280;margin-top:12px">'
@@ -1822,7 +2073,7 @@ def render_print_page(ps):
             '<h2 class="p-h2">聲明</h2>\n' + discls + '\n\n'
             '<h2 class="p-h2">常見問題</h2>\n' + faq + '\n\n'
             '<div class="band"><h3>準備好就落單</h3>\n'
-            '<p>交 STL、講明用途，1–2 個工作天內回覆報價。</p>\n'
+            '<p>講明想印咩類型同用途，我哋切片睇實際重量，1–2 個工作天內回覆報價。</p>\n'
             '<div class="row">'
             + _form_cta(ps, form['label'], form['pending_label'], form['pending_note'])
             + '<a class="pbtn" href="upload/">📋 睇落單流程</a></div></div>\n'
@@ -1869,7 +2120,7 @@ def render_print_upload_page(ps):
             + escape_html(up['payment_summary']) + '</p>\n'
             + _payment_placeholder(ps) + '</div>\n\n'
             '<div class="band"><h3>填表落單</h3>\n'
-            '<p>交埋 STL 檔案，我 1–2 個工作天內回覆報價。</p>\n'
+            '<p>講明想印咩類型同用途（唔使上載檔案），我哋切片睇實際重量，1–2 個工作天內回覆報價。</p>\n'
             '<div class="row">'
             + _form_cta(ps, form['label'], form['pending_label'], form['pending_note'])
             + '<a class="pbtn" href="../">← 睇價目表</a></div></div>\n'
@@ -1892,28 +2143,38 @@ def build_print_service():
 
 
 def render_photo_caddy_section(game_id):
-    """v4.0: 每款收納專頁加一節「💡 唔想打印？用 Photo Caddy 方案」。
-    資料未核實 → 只顯示 placeholder 結構（型號／數量／適用位置／購買連結）＋「⚠️ 資料核實中」。
-    全部 24 款用同一段待核實內容，唔會自己作型號或者價錢。"""
+    """v4.2: 只喺「明確適用」嘅細盒遊戲專頁加一節「💡 唔想打印？用 Photo Caddy 方案」。
+    研究結論：24 款入面只有 Sushi Go 同 UNO 明確適用（15 款大盒完全唔啱），
+    其餘 22 款唔加 —— 喺 22 頁放同一段 placeholder 會稀釋 SEO，仲會引走「唔想打印」嘅流量。
+    資料未核實 → 只顯示 placeholder 結構 ＋「⚠️ 資料核實中」。"""
     pc = load_photo_caddy()
+    if game_id not in (pc.get('only_for') or []):
+        return ''          # 唔適用嘅遊戲：一個字都唔加
     per = (pc.get('per_game') or {}).get(game_id, {})
+    verified = (per.get('status') == 'verified')
     fields = ''
     for f in pc['fields']:
         val = per.get(f['key'])
         # 冇 per_game 資料（或者 status 唔係 verified）→ 一律顯示 placeholder
-        if val and per.get('status') == 'verified':
+        if val and verified:
             v = '<div class="v" style="color:#166534">' + escape_html(val) + '</div>'
         else:
             v = '<div class="v">待核實</div>'
         fields += ('<div class="pc-field"><div class="k">' + escape_html(f['label']) + '</div>'
                    + v + '<div class="h">' + escape_html(f['hint']) + '</div></div>')
+    if verified:
+        note = ('<div class="pc-note">📐 <strong>買之前記得量</strong> —— '
+                + escape_html(pc['verified_note']) + '</div>')
+    else:
+        note = ('<div class="pc-note">⚠️ <strong>資料核實中</strong> —— '
+                + escape_html(pc['footer_note']) + '</div>')
     return ('<h2 class="p-h2">💡 唔想打印？用 Photo Caddy 方案</h2>\n'
             '<div class="pc-box">\n'
             '<p class="pc-intro">' + escape_html(pc['intro']) + '</p>\n'
             '<div class="pc-grid">' + fields + '</div>\n'
-            '<div class="pc-note">⚠️ <strong>資料核實中</strong> —— '
-            + escape_html(pc['footer_note']) + '</div>\n'
+            + note + '\n'
             '<div class="pc-links">'
+            '<a href="../post/photo-caddy-%E7%8F%BE%E6%88%90%E7%9A%84%E6%96%B9%E6%A1%88.html" style="color:#FF6B35;font-weight:600">📖 完整教學：邊個盒、幾多個、幾錢、香港邊度買</a> &nbsp;·&nbsp; '
             '<a href="../print/" style="color:#FF6B35;font-weight:600">🖨️ 睇代打印服務</a> &nbsp;·&nbsp; '
             '<a href="../print/upload/" style="color:#FF6B35;font-weight:600">📋 落單</a> &nbsp;·&nbsp; '
             '<a href="../products/" style="color:#FF6B35;font-weight:600">🛒 產品</a>'
@@ -2198,11 +2459,11 @@ def render_library_page(orgs):
             '<p id="org-empty" style="display:none;font-size:.85rem;color:#6B7280;padding:10px 0">'
             '呢個階段暫時冇對應遊戲。</p>\n\n'
             '<div class="pc-box" style="margin:24px 0">\n'
-            '<p class="pc-intro">💡 <strong>唔想打印？</strong> 每款遊戲專頁底部都有「💡 唔想打印？用 Photo Caddy 方案」一節 —— '
-            '現成嘅 Photo Caddy 盒款可以即刻用，唔使等打印。'
-            '<a href="../print/" style="color:#FF6B35;font-weight:600">🖨️ 或者睇代打印服務</a>。</p>\n'
-            '<div class="pc-note">⚠️ <strong>資料核實中</strong> —— Photo Caddy 嘅型號、數量、適用位置同購買連結仲未核實，'
-            '所以每款專頁嗰一節暫時只會顯示待填欄位，唔會作資料出嚟。</div>\n</div>\n\n'
+            '<p class="pc-intro">💡 <strong>唔想打印？</strong> Sushi Go 同 UNO 兩款專頁底部有「💡 唔想打印？用 Photo Caddy 方案」一節 —— '
+            '4×6 相片收納盒（16 格）即刻用得，唔使等打印；其餘大盒遊戲用唔着，就唔喺每頁重複寫。'
+            '<a href="../print/" style="color:#FF6B35;font-weight:600">📖 <a href="../post/photo-caddy-%E7%8F%BE%E6%88%90%E7%9A%84%E6%96%B9%E6%A1%88.html" style="color:#FF6B35;font-weight:600">完整教學</a> &nbsp;·&nbsp; 🖨️ 或者睇代打印服務</a>。</p>\n'
+            '<div class="pc-note">📐 <strong>型號同尺寸已核實</strong> —— 4×6 標準型（IRIS USA Photo Keeper 16-Case）內格約 170 × 121 × 30 mm，'
+            '但唔同牌子嘅內盒尺寸唔一樣，買之前記得自己量。</div>\n</div>\n\n'
             '<div class="band"><h3>🗳️ 你最想要邊隻？</h3>\n'
             '<p>每款都做齊「量度 → 設計 → 打印測試」先出貨，唔會未量就畫、唔會未印就賣。'
             '話我知你最想要邊隻，我優先整。</p>\n'

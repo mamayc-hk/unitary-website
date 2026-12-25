@@ -99,7 +99,7 @@
 .pbtn { display:inline-block; background:#1F2937; color:#fff; padding:10px 20px; border-radius:8px;
   font-size:.88rem; font-weight:600; text-decoration:none; }
 .pbtn:hover { background:#374151; }
-/* ── v4.0: Photo Caddy 方案區塊（24 款收納專頁）── */
+/* ── v4.2: Photo Caddy 方案區塊（只限 Sushi Go／UNO 兩頁）── */
 .pc-box { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #9CA3AF;
   border-radius:12px; padding:18px 20px; }
 .pc-box .pc-intro { font-size:.87rem; color:#4B5563; line-height:1.7; margin:0 0 12px; }
@@ -111,6 +111,52 @@
 .pc-note { font-size:.83rem; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A;
   border-radius:8px; padding:10px 12px; line-height:1.65; margin:0 0 12px; }
 .pc-links { font-size:.85rem; line-height:1.9; }
+/* ── v4.1: /print/ 每克計價區塊 + 可商用模型目錄 ── */
+.pg-box { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #FF6B35;
+  border-radius:12px; padding:18px 20px; margin-bottom:14px; }
+.pg-rates { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:14px; }
+.pg-rate { background:#FFF8F3; border:1px solid #FFE0CC; border-radius:10px; padding:14px 16px; }
+.pg-rate .k { font-size:.85rem; font-weight:600; color:#4B5563; }
+.pg-rate .v { font-size:1.45rem; font-weight:700; color:#FF6B35; margin:4px 0 2px; }
+.pg-rate .v .u { font-size:.9rem; color:#6B7280; font-weight:600; }
+.pg-rate .h { font-size:.78rem; color:#9CA3AF; }
+.pg-cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin-bottom:12px; }
+.pg-list { background:#FAFAFA; border:1px solid #EEE; border-radius:10px; padding:12px 16px; }
+.pg-list h4 { margin:0 0 6px; font-size:.9rem; color:#1F2937; }
+.pg-list li { font-size:.83rem; color:#4B5563; line-height:1.65; margin-bottom:4px; }
+.pg-list.excl { background:#FFF7ED; border-color:#FED7AA; }
+.pg-min { font-size:.87rem; color:#92400E; background:#FFFBEB; border:1px solid #FDE68A;
+  border-radius:8px; padding:10px 12px; line-height:1.65; margin:0 0 14px; }
+.pg-ex h4 { margin:16px 0 6px; font-size:.9rem; color:#1F2937; }
+.pg-table { width:100%; border-collapse:collapse; font-size:.86rem; }
+.pg-table th, .pg-table td { border:1px solid #E5E7EB; padding:8px 10px; text-align:left; }
+.pg-table th { background:#F9FAFB; font-size:.8rem; color:#4B5563; }
+.pg-table td.num { font-weight:700; color:#FF6B35; }
+.pg-note { font-size:.85rem; color:#4B5563; background:#F9FAFB; border:1px solid #E5E7EB;
+  border-left:4px solid #9CA3AF; border-radius:10px; padding:12px 14px; line-height:1.7; margin:0 0 14px; }
+.pg-scope { background:#fff; border:1px solid #E5E7EB; border-radius:12px; padding:16px 20px; }
+.pg-scope h4 { margin:0 0 8px; font-size:.95rem; color:#1F2937; }
+.pg-scope li { font-size:.86rem; color:#4B5563; line-height:1.7; margin-bottom:6px; }
+.mat .dry { font-size:.8rem; color:#4B5563; background:#F9FAFB; border:1px solid #E5E7EB;
+  border-radius:8px; padding:8px 10px; line-height:1.6; margin:0 0 8px; }
+/* 可商用模型目錄 */
+.cat-box { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #991B1B;
+  border-radius:12px; padding:18px 20px; }
+.cat-intro { font-size:.87rem; color:#4B5563; line-height:1.7; margin:0 0 12px; }
+.cat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin-bottom:12px; }
+.cat-item { background:#FAFAFA; border:1px dashed #D1D5DB; border-radius:10px; padding:12px 14px; }
+.cat-item h4 { margin:0 0 6px; font-size:.95rem; color:#1F2937; }
+.cat-item .f { font-size:.78rem; color:#9CA3AF; margin-bottom:2px; }
+.cat-item .v { font-size:.85rem; color:#B45309; font-weight:600; line-height:1.6; }
+.cat-item .v.ok { color:#166534; }
+.cat-item .src { font-size:.8rem; margin-top:6px; }
+.cat-item .src a { color:#FF6B35; font-weight:600; text-decoration:none; }
+.cat-h3 { margin:18px 0 8px; font-size:.92rem; color:#1F2937; font-weight:700; }
+.cat-h3:first-child { margin-top:0; }
+.cat-h4 { margin:14px 0 6px; font-size:.86rem; color:#4B5563; font-weight:600; }
+.cat-note { font-size:.83rem; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A;
+  border-radius:8px; padding:10px 12px; line-height:1.65; margin:0 0 12px; }
+.cat-scope { font-size:.85rem; color:#4B5563; line-height:1.7; margin:0; }
 </style>
 </head>
 <body>
@@ -136,13 +182,6 @@
 
 <h2 class="p-h2">卡牌尺寸</h2>
 <div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 18px;font-size:.88rem;line-height:1.7;color:#374151">未確認<div style="margin-top:8px;font-size:.8rem;color:#B45309">📐 筆記估算・未實測：以下卡牌尺寸未經核對，用卡套前一定要先量實卡。</div><div style="margin-top:8px;font-size:.8rem;color:#B45309">⚠️ 呢個數字係網上資料／未經核對，落設計前一定用量實盒量一次。</div></div>
-
-<h2 class="p-h2">💡 唔想打印？用 Photo Caddy 方案</h2>
-<div class="pc-box">
-<p class="pc-intro">如果你唔想印，或者淨係想要個即刻拎住就用嘅方案 —— 現成嘅 Photo Caddy 盒款都做到，唔使等打印。</p>
-<div class="pc-grid"><div class="pc-field"><div class="k">適用型號</div><div class="v">待核實</div><div class="h">邊一款 Photo Caddy 夾到呢個遊戲？</div></div><div class="pc-field"><div class="k">需要幾多個</div><div class="v">待核實</div><div class="h">按玩家人數定，通常每個玩家一個。</div></div><div class="pc-field"><div class="k">邊啲位啱</div><div class="v">待核實</div><div class="h">例如：卡牌、籌碼、計分板 —— 寫低啲位夾唔夾得。</div></div><div class="pc-field"><div class="k">購買連結</div><div class="v">待核實</div><div class="h">香港買得到嘅渠道。</div></div></div>
-<div class="pc-note">⚠️ <strong>資料核實中</strong> —— 呢一節嘅資料仲未核實（型號、數量、適用位置、購買連結都仲係空白）。核實咗之後會更新。呢個方案唔涉及 3D 打印。</div>
-<div class="pc-links"><a href="../print/" style="color:#FF6B35;font-weight:600">🖨️ 睇代打印服務</a> &nbsp;·&nbsp; <a href="../print/upload/" style="color:#FF6B35;font-weight:600">📋 落單</a> &nbsp;·&nbsp; <a href="../products/" style="color:#FF6B35;font-weight:600">🛒 產品</a></div></div>
 
 <div class="band"><h3>想要呢款？</h3>
 <p>待量度：未量度、未建模、未打印測試，唔可以直接落單生產；下一步係量實你手上嗰盒嘅內尺寸。</p>

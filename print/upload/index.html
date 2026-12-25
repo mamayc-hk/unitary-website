@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>落單 — 3D 打印代印落單流程同付款 | UNITARY</title>
-<meta name="description" content="UNITARY 代打印服務落單頁：交 STL、講明用途同件數，1–2 個工作天回覆報價，用 FPS（轉數快）或者 PayMe 付款，到店自取或者本地送貨。">
+<meta name="description" content="UNITARY 代打印服務落單頁：講明想印咩類型同用途，1–2 個工作天回覆報價（按實際重量計價），用 FPS（轉數快）或者 PayMe 付款，到店自取或者本地送貨。">
 <link rel="canonical" href="https://unitaryhk.com/print/upload/">
 <link rel="stylesheet" href="../../blog.css">
 <style>
@@ -99,7 +99,7 @@
 .pbtn { display:inline-block; background:#1F2937; color:#fff; padding:10px 20px; border-radius:8px;
   font-size:.88rem; font-weight:600; text-decoration:none; }
 .pbtn:hover { background:#374151; }
-/* ── v4.0: Photo Caddy 方案區塊（24 款收納專頁）── */
+/* ── v4.2: Photo Caddy 方案區塊（只限 Sushi Go／UNO 兩頁）── */
 .pc-box { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #9CA3AF;
   border-radius:12px; padding:18px 20px; }
 .pc-box .pc-intro { font-size:.87rem; color:#4B5563; line-height:1.7; margin:0 0 12px; }
@@ -111,13 +111,59 @@
 .pc-note { font-size:.83rem; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A;
   border-radius:8px; padding:10px 12px; line-height:1.65; margin:0 0 12px; }
 .pc-links { font-size:.85rem; line-height:1.9; }
+/* ── v4.1: /print/ 每克計價區塊 + 可商用模型目錄 ── */
+.pg-box { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #FF6B35;
+  border-radius:12px; padding:18px 20px; margin-bottom:14px; }
+.pg-rates { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:14px; }
+.pg-rate { background:#FFF8F3; border:1px solid #FFE0CC; border-radius:10px; padding:14px 16px; }
+.pg-rate .k { font-size:.85rem; font-weight:600; color:#4B5563; }
+.pg-rate .v { font-size:1.45rem; font-weight:700; color:#FF6B35; margin:4px 0 2px; }
+.pg-rate .v .u { font-size:.9rem; color:#6B7280; font-weight:600; }
+.pg-rate .h { font-size:.78rem; color:#9CA3AF; }
+.pg-cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin-bottom:12px; }
+.pg-list { background:#FAFAFA; border:1px solid #EEE; border-radius:10px; padding:12px 16px; }
+.pg-list h4 { margin:0 0 6px; font-size:.9rem; color:#1F2937; }
+.pg-list li { font-size:.83rem; color:#4B5563; line-height:1.65; margin-bottom:4px; }
+.pg-list.excl { background:#FFF7ED; border-color:#FED7AA; }
+.pg-min { font-size:.87rem; color:#92400E; background:#FFFBEB; border:1px solid #FDE68A;
+  border-radius:8px; padding:10px 12px; line-height:1.65; margin:0 0 14px; }
+.pg-ex h4 { margin:16px 0 6px; font-size:.9rem; color:#1F2937; }
+.pg-table { width:100%; border-collapse:collapse; font-size:.86rem; }
+.pg-table th, .pg-table td { border:1px solid #E5E7EB; padding:8px 10px; text-align:left; }
+.pg-table th { background:#F9FAFB; font-size:.8rem; color:#4B5563; }
+.pg-table td.num { font-weight:700; color:#FF6B35; }
+.pg-note { font-size:.85rem; color:#4B5563; background:#F9FAFB; border:1px solid #E5E7EB;
+  border-left:4px solid #9CA3AF; border-radius:10px; padding:12px 14px; line-height:1.7; margin:0 0 14px; }
+.pg-scope { background:#fff; border:1px solid #E5E7EB; border-radius:12px; padding:16px 20px; }
+.pg-scope h4 { margin:0 0 8px; font-size:.95rem; color:#1F2937; }
+.pg-scope li { font-size:.86rem; color:#4B5563; line-height:1.7; margin-bottom:6px; }
+.mat .dry { font-size:.8rem; color:#4B5563; background:#F9FAFB; border:1px solid #E5E7EB;
+  border-radius:8px; padding:8px 10px; line-height:1.6; margin:0 0 8px; }
+/* 可商用模型目錄 */
+.cat-box { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #991B1B;
+  border-radius:12px; padding:18px 20px; }
+.cat-intro { font-size:.87rem; color:#4B5563; line-height:1.7; margin:0 0 12px; }
+.cat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin-bottom:12px; }
+.cat-item { background:#FAFAFA; border:1px dashed #D1D5DB; border-radius:10px; padding:12px 14px; }
+.cat-item h4 { margin:0 0 6px; font-size:.95rem; color:#1F2937; }
+.cat-item .f { font-size:.78rem; color:#9CA3AF; margin-bottom:2px; }
+.cat-item .v { font-size:.85rem; color:#B45309; font-weight:600; line-height:1.6; }
+.cat-item .v.ok { color:#166534; }
+.cat-item .src { font-size:.8rem; margin-top:6px; }
+.cat-item .src a { color:#FF6B35; font-weight:600; text-decoration:none; }
+.cat-h3 { margin:18px 0 8px; font-size:.92rem; color:#1F2937; font-weight:700; }
+.cat-h3:first-child { margin-top:0; }
+.cat-h4 { margin:14px 0 6px; font-size:.86rem; color:#4B5563; font-weight:600; }
+.cat-note { font-size:.83rem; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A;
+  border-radius:8px; padding:10px 12px; line-height:1.65; margin:0 0 12px; }
+.cat-scope { font-size:.85rem; color:#4B5563; line-height:1.7; margin:0; }
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "UNITARY 代打印服務 — 落單",
-  "description": "UNITARY 代打印服務落單頁：交 STL、講明用途同件數，1–2 個工作天回覆報價，用 FPS（轉數快）或者 PayMe 付款，到店自取或者本地送貨。",
+  "description": "UNITARY 代打印服務落單頁：講明想印咩類型同用途，1–2 個工作天回覆報價（按實際重量計價），用 FPS（轉數快）或者 PayMe 付款，到店自取或者本地送貨。",
   "url": "https://unitaryhk.com/print/upload/",
   "provider": {
     "@type": "Organization",
@@ -136,13 +182,13 @@
 <div class="nav"><div class="nav-inner"><a href="../../board-game/"><img src="../../logo.png" alt="UNITARY"></a></div></div><div class="p-wrap">
 <div class="p-hero"><h1>🖨️ 落單</h1>
 <p>落單流程好簡單：填表 → 報價 → 付款 → 排期打印 → 組裝測試 → 交付。以下係你需要準備嘅嘢同付款安排。</p>
-<p class="quote">「填表交 STL，我 1–2 個工作天內回覆報價。」</p></div>
+<p class="quote">「填表講你嘅需求，我哋切片睇實際重量再報價。」</p></div>
 
 <h2 class="p-h2">要準備咩</h2>
-<div class="need"><ul><li>STL 檔案（.stl / .3mf），可以一個檔案代表一件，或者一個檔案包含幾件</li><li>每件嘅用途（受力定純裝飾）—— 決定用 PETG 定 PLA</li><li>件數（同一個 STL 印多過一件，第 2 件起有 30% 折扣）</li><li>大概尺寸同實物對照（如果你係做收納內膽，最好寫低你手上嗰盒嘅內尺寸）</li><li>交收方式（到店自取慳 HK$20，或者本地送貨）</li></ul></div>
+<div class="need"><ul><li>想印咩類型、咩用途（例如：桌遊收納內膽、卡牌托、token 分格、公仔）</li><li>每件嘅用途（受力定純裝飾）—— 決定用 PETG 定 PLA</li><li>件數（同一個模型印多過一件，第 2 件起有 30% 折扣）</li><li>大概尺寸（例如你手上嗰盒嘅內尺寸；我哋目錄啲款會標明按正版盒設計）</li><li>交收方式（到店自取慳 HK$20，或者本地送貨）</li></ul></div>
 
 <h2 class="p-h2">落單流程</h2>
-<div class="steps"><div class="step"><div class="n">1</div><div><h4>填表</h4><p>Google Form 填完就到我手上，STL 檔案一齊交。</p></div></div><div class="step"><div class="n">2</div><div><h4>等報價</h4><p>1–2 個工作天內回覆：邊一級價、邊啲加購、幾時交。</p></div></div><div class="step"><div class="n">3</div><div><h4>付款</h4><p>FPS（轉數快）或者 PayMe，確認時傳收款資料畀你。</p></div></div><div class="step"><div class="n">4</div><div><h4>打印、組裝、測試</h4><p>印完拆件、組裝、試公差，唔啱就返工。</p></div></div><div class="step"><div class="n">5</div><div><h4>交付</h4><p>到店自取，或者本地送貨。</p></div></div></div>
+<div class="steps"><div class="step"><div class="n">1</div><div><h4>填表講需求</h4><p>Google Form 填完就到我哋手上，講明想印咩類型同用途就得，唔使上載檔案。</p></div></div><div class="step"><div class="n">2</div><div><h4>搵模型、報價</h4><p>我哋搵有商業授權嘅模型、切片睇實際重量，1–2 個工作天內回覆：每克價計出嘅金額、該款授權成本、邊啲加購。</p></div></div><div class="step"><div class="n">3</div><div><h4>付款</h4><p>FPS（轉數快）或者 PayMe，確認時傳收款資料畀你。</p></div></div><div class="step"><div class="n">4</div><div><h4>買授權 → 打印、組裝、測試</h4><p>收到款我哋先按單去買該款授權（CC-BY-SA 唔使買），然後印、拆件、組裝、試公差，唔啱就返工。</p></div></div><div class="step"><div class="n">5</div><div><h4>交付</h4><p>交成品：到店自取，或者本地送貨。</p></div></div></div>
 
 <h2 class="p-h2">付款指示</h2>
 <div class="paybox">
@@ -151,6 +197,6 @@
 <div class="pending" style="font-size:.86rem;color:#4B5563;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;padding:12px 14px;line-height:1.7"><p style="margin:0 0 6px"><strong>⚡ FPS（轉數快）</strong>：輸入 FPS ID <code style="background:#fff;border:1px solid #E5E7EB;border-radius:4px;padding:1px 6px">104292321</code>（收款人：mayungchiu），銀行：WeLab Bank，再填金額同你嘅落單名備註。</p><p style="margin:0 0 6px"><strong>📱 PayMe</strong>：收款碼為動態限時碼，只喺報價 email 內提供，唔會公開喺網站。</p><p style="margin:0;color:#6B7280;font-size:.82rem">只需 FPS ID，唔使（亦唔會）公開完整帳號。</p></div></div>
 
 <div class="band"><h3>填表落單</h3>
-<p>交埋 STL 檔案，我 1–2 個工作天內回覆報價。</p>
+<p>講明想印咩類型同用途（唔使上載檔案），我哋切片睇實際重量，1–2 個工作天內回覆報價。</p>
 <div class="row"><a class="pcta" href="https://docs.google.com/forms/d/e/1FAIpQLSeg_CrMrBn3ACg5mzbz3QGrhzcXiAtE3PTzY473mUiozG0mOQ/viewform" target="_blank" rel="noopener">📝 填表落單</a><a class="pbtn" href="../">← 睇價目表</a></div></div>
 </div><div class="blog-footer"><p>© 2026 UNITARY &nbsp;·&nbsp; <a href="../../board-game/">← 開枱指南</a> &nbsp;·&nbsp; <a href="../../organizer/">🗂️ 收納庫</a> &nbsp;·&nbsp; <a href="../../print/">🖨️ 代打印服務</a> &nbsp;·&nbsp; <a href="../../downloads/">📥 免費資源</a> &nbsp;·&nbsp; <a href="../../blog/">📖 部落格</a> &nbsp;·&nbsp; <a href="../../products/">🛒 產品</a> &nbsp;·&nbsp; <a href="https://instagram.com/unitary.hk">Instagram</a> &nbsp;·&nbsp; <a href="../../sitemap.xml">Sitemap</a></p></div></body></html>

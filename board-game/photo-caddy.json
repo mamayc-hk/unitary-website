@@ -1,35 +1,61 @@
 {
-  "_comment": "Photo Caddy（現成盒方案）資料來源。⚠️ 型號／數量／適用位置／購買連結全部仲未核實，所以 default 全部係 null → 頁面只會顯示 placeholder 結構同「⚠️ 資料核實中」。⚠️ 唔好喺呢度作型號、數量或者價錢，等核實咗先填 per_game。",
-  "_status": "pending_verification",
-  "_verified_on": null,
+  "_comment": "Photo Caddy（現成 4×6 相片盒做桌遊收納）資料來源。⚠️ v4.2 研究結論：24 款入面只有 Sushi Go 同 UNO 明確適用（15 款大盒完全唔啱），所以只有呢 2 款專頁會出呢個區塊，其餘 22 款唔加（重複 placeholder 會稀釋 SEO，仲會引走「唔想打印」嘅流量）。",
+  "_status": "verified_for_two_games",
+  "_verified_on": "2026-12-25",
+  "_source_md": "~/Documents/ObsidianVault/05-Projects/02-UNITARY/2026-12-25-PhotoCaddy-現成盒方案.md",
 
-  "intro": "如果你唔想印，或者淨係想要個即刻拎住就用嘅方案 —— 現成嘅 Photo Caddy 盒款都做到，唔使等打印。",
-  "footer_note": "呢一節嘅資料仲未核實（型號、數量、適用位置、購買連結都仲係空白）。核實咗之後會更新。呢個方案唔涉及 3D 打印。",
+  "only_for": ["sushi-go", "uno"],
+
+  "intro": "唔想等 10 個鐘打印？用「Photo Caddy」（桌遊圈對 4×6 吋相片收納盒嘅俗名）就做得 —— 一個外箱分 16 格，一格放一盒細遊戲。呢個方案淨係喺真正啱用嘅細盒遊戲先用得着。",
+  "verified_note": "不同牌子嘅 4×6 盒內盒尺寸唔一樣（IRIS 170.2 × 120.7 × 30.5 mm、Simply Tidy 170.2 × 121.9 × 30.5 mm、澳洲 Francheville 177 × 127 × 30 mm），買之前請自己量一量你手上嗰盒嘅內尺寸。",
+  "footer_note": "呢一節嘅資料（型號、數量、適用位置、購買連結）仲未逐款核實。核實咗之後會更新。",
 
   "fields": [
     {
       "key": "model",
       "label": "適用型號",
-      "hint": "邊一款 Photo Caddy 夾到呢個遊戲？"
+      "hint": "邊一款 4×6 盒？"
     },
     {
       "key": "quantity",
       "label": "需要幾多個",
-      "hint": "按玩家人數定，通常每個玩家一個。"
+      "hint": "一個外箱 = 16 格。"
     },
     {
       "key": "fit",
       "label": "邊啲位啱",
-      "hint": "例如：卡牌、籌碼、計分板 —— 寫低啲位夾唔夾得。"
+      "hint": "呢款遊戲嘅盒放唔放得落一個 4×6 格？"
+    },
+    {
+      "key": "size",
+      "label": "適用尺寸",
+      "hint": "4×6 內格可用空間大約係幾多。"
     },
     {
       "key": "link",
       "label": "購買連結",
-      "hint": "香港買得到嘅渠道。"
+      "hint": "香港買得到嘅渠道（淘寶／Amazon 直寄／澳洲代購）。"
     }
   ],
 
-  "per_game": {},
+  "per_game": {
+    "sushi-go": {
+      "model": "IRIS USA Photo Keeper 4×6 16-Case（外箱 306.8 × 380.5 × 128.3 mm；內盒 170.2 × 120.7 × 30.5 mm）",
+      "quantity": "1 個外箱 = 16 個 4×6 內格（用晒可以放 16 款細盒遊戲）",
+      "fit": "Sushi Go 盒 10.2 × 14.3 × 3.8 cm —— 一盒一格（14.3 cm 短過 15.2 cm，剛好放得落）",
+      "size": "4×6 內格可用空間約 170 × 121 × 30 mm；Sushi Go 對準 4×6（101.6 × 152.4 mm）",
+      "link": "https://irisusahome.com/products/photo-keeper-4-x-6-16-case",
+      "status": "verified"
+    },
+    "uno": {
+      "model": "IRIS USA Photo Keeper 4×6 16-Case（外箱 306.8 × 380.5 × 128.3 mm；內盒 170.2 × 120.7 × 30.5 mm）",
+      "quantity": "1 個外箱 = 16 個 4×6 內格；UNO 盒 9.5 × 12.5 × 2 cm，兩盒一格",
+      "fit": "UNO 盒 9.5 × 12.5 × 2 cm —— 細過 4×6 格，有餘裕",
+      "size": "4×6 內格可用空間約 170 × 121 × 30 mm；UNO 對準 4×6（101.6 × 152.4 mm）",
+      "link": "https://irisusahome.com/products/photo-keeper-4-x-6-16-case",
+      "status": "verified"
+    }
+  },
 
-  "_per_game_note": "per_game 結構（每款遊戲一份，覆蓋 default）：{\"resistance-avalon\": {\"model\": ..., \"quantity\": ..., \"fit\": ..., \"link\": ..., \"status\": \"verified\"}}。status 唔係 verified 嘅話，頁面照樣只顯示 placeholder。"
+  "_per_game_note": "per_game 結構（每款遊戲一份）：{\"model\": ..., \"quantity\": ..., \"fit\": ..., \"size\": ..., \"link\": ..., \"status\": \"verified\"}。status 唔係 verified 嘅話，頁面照樣只顯示 placeholder。"
 }
