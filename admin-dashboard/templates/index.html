@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNITARY 後台</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-logo">🎲</span>
+      <div>
+        <div class="brand-name">UNITARY 後台</div>
+        <div class="brand-sub">unitaryhk.com · 本機管理台</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div id="sync-chip" class="chip chip-idle" title="同步狀態">
+        <span class="dot"></span><span id="sync-chip-text">同步狀態載入中…</span>
+      </div>
+      <button id="sync-now-btn" class="btn btn-ghost btn-sm" title="即刻行一次同步（拉 Sheet＋Obsidian → 重建 → push 上網）">⟳ 同步</button>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="products">🛍️ 商品</button>
+    <button class="tab" data-tab="content">📝 教學內容</button>
+    <button class="tab" data-tab="orders">📦 訂單</button>
+    <button class="tab" data-tab="setup">⚙️ 設定</button>
+  </nav>
+</header>
+
+<div id="connect-banner" class="banner hidden">
+  ⚠️ <strong>未連接商品 Sheet</strong> — 而家改商品儲存唔到。跟 <a href="#" data-goto="setup">設定精靈</a> 一次過搞掂（約 3 分鐘）。
+</div>
+
+<main class="main">
+
+  <!-- ===== 商品 ===== -->
+  <section id="page-products" class="page active">
+    <div class="toolbar">
+      <input id="prod-q" class="input search" type="search" placeholder="搜尋商品名／分類…">
+      <div class="seg" id="prod-filter">
+        <button class="seg-btn active" data-f="all">全部</button>
+        <button class="seg-btn" data-f="on">上架中</button>
+        <button class="seg-btn" data-f="off">已落架</button>
+        <button class="seg-btn" data-f="first">首批 4 款</button>
+      </div>
+      <div id="prod-count" class="muted count"></div>
+    </div>
+    <div id="prod-grid" class="prod-grid"></div>
+  </section>
+
+  <!-- ===== 教學內容 ===== -->
+  <section id="page-content" class="page">
+    <div class="content-layout">
+      <aside class="content-list">
+        <div class="list-group">
+          <div class="list-head">🎮 遊戲教學 <span id="count-games" class="badge"></span></div>
+          <div id="list-games"></div>
+        </div>
+        <div class="list-group">
+          <div class="list-head">✍️ 文章 <span id="count-posts" class="badge"></span></div>
+          <div id="list-posts"></div>
+        </div>
+      </aside>
+      <div class="content-editor">
+        <div id="editor-empty" class="empty">
+          <div class="empty-icon">👈</div>
+          <p>左邊揀一個檔案開始編輯<br><span class="muted">儲存＝直接寫返 Obsidian md → 即刻同步上網</span></p>
+        </div>
+        <div id="editor" class="hidden">
+          <div class="editor-head">
+            <div class="editor-title-row">
+              <span id="editor-file" class="filechip"></span>
+              <span id="editor-pub" class="badge"></span>
+            </div>
+            <input id="editor-title" class="input title-input" placeholder="標題（frontmatter title）">
+            <div class="editor-actions">
+              <button id="btn-preview" class="btn btn-ghost">👁 預覽</button>
+              <button id="btn-save-content" class="btn btn-primary">💾 儲存＋同步上網</button>
+            </div>
+            <div id="editor-status" class="status-line"></div>
+          </div>
+          <div id="editor-warn" class="warnbox hidden"></div>
+          <div id="editor-panes" class="panes">
+            <textarea id="editor-body" class="textarea" spellcheck="false" placeholder="Markdown 內文…"></textarea>
+            <div id="preview-pane" class="preview hidden"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 訂單 ===== -->
+  <section id="page-orders" class="page">
+    <div class="orders-card">
+      <div class="orders-icon">📦</div>
+      <h2>訂單 Sheet</h2>
+      <p class="orders-note">訂單 Sheet 係<b>私人</b>，只有登入你個 Google 帳戶先開到；後台唔會拉訂單數據，睇單請直接開 Sheet。</p>
+      <a id="orders-open" class="btn btn-primary btn-xl" href="https://docs.google.com/spreadsheets/d/1mvJTrJJ_3HzfTDA0V3OtiW6TEaCLlgSqJrsVF3mrY70/" target="_blank" rel="noopener">開啟訂單 Sheet ↗</a>
+      <div class="orders-links">
+        <a href="https://docs.google.com/spreadsheets/d/1YhlTSQkoxypAPXfLH9ODlBsZasVwV17Vu8Ejj9E9MsY/" target="_blank" rel="noopener">商品管理 Sheet（公開檢視）↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 設定 ===== -->
+  <section id="page-setup" class="page">
+    <div class="setup-wrap">
+      <div class="setup-status card" id="setup-status-card">載入中…</div>
+
+      <div class="card step">
+        <div class="step-no">1</div>
+        <div class="step-body">
+          <h3>複製 Apps Script 代碼</h3>
+          <p class="muted">呢份代碼係「商品 Sheet 寫入器」，貼一次就永久有效。</p>
+          <div class="code-head"><span>Code.gs</span><button id="btn-copy-code" class="btn btn-ghost btn-sm">📋 複製代碼</button></div>
+          <pre id="apps-code" class="code">載入中…</pre>
+        </div>
+      </div>
+
+      <div class="card step">
+        <div class="step-no">2</div>
+        <div class="step-body">
+          <h3>貼入商品 Sheet 嘅 Apps Script</h3>
+          <ol class="steps-ol">
+            <li>開 <a href="https://docs.google.com/spreadsheets/d/1YhlTSQkoxypAPXfLH9ODlBsZasVwV17Vu8Ejj9E9MsY/" target="_blank" rel="noopener">商品管理 Sheet ↗</a></li>
+            <li>頂部菜單：<b>擴充功能 → Apps Script</b></li>
+            <li>將原本嘅空代碼刪走，貼上第 1 步複製嘅代碼，撳 <b>💾 儲存專案</b></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card step">
+        <div class="step-no">3</div>
+        <div class="step-body">
+          <h3>部署做 Web 應用程式</h3>
+          <ol class="steps-ol">
+            <li>右上角 <b>部署 → 新增部署作業</b></li>
+            <li>齒輪揀類型：<b>網頁應用程式</b></li>
+            <li><b>執行身份</b>：我（你個帳戶）</li>
+            <li><b>誰可以存取</b>：<span class="danger-text">任何人</span> ← 唔好揀錯，揀錯 dashboard POST 唔到</li>
+            <li>撳 <b>部署</b> → 第一次會要求 <b>授權存取</b>：揀你個帳戶 → 「進階」→「前往…（不安全）」→ 允許</li>
+            <li>複製彈出嘅 <b>網頁應用程式 URL</b>（https://script.google.com/… 嗰條）</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card step">
+        <div class="step-no">4</div>
+        <div class="step-body">
+          <h3>貼返嚟呢度</h3>
+          <div class="url-row">
+            <input id="setup-url" class="input" type="url" placeholder="https://script.google.com/macros/s/AKfy…/exec">
+            <button id="btn-test-url" class="btn btn-ghost">🔌 測試連接</button>
+            <button id="btn-save-url" class="btn btn-primary">💾 儲存 URL</button>
+          </div>
+          <div id="setup-status-line" class="status-line"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast-zone" class="toast-zone"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
