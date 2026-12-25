@@ -1560,7 +1560,7 @@
       "first_batch_note": "「Oink 新出遊戲」位嘅替代款（誠實註明）：Oink 2025–2026 新作（ループする40／カブラン／ばれたま／マジカルインサイダー／Wriggle Roulette／Tropichaos）查過 Printables／Cults3D／MyMiniFactory 都未有人做 insert —— 冇模型就唔上架。可商用 insert 而有嘅 Oink 款入面，Scout 需求最高（2,862⬇，CC BY 可商用；Maskmen insert 係 CC BY-NC 不可商用已剔除）。",
       "price_override": 50,
       "price_note": "Herry 拍板 HK$50（克重推算 50–90g 未實測；印後上磅再校正）",
-      "sort_order": 4
+      "sort_order": 9
     },
     {
       "id": "printables-805423",
@@ -1753,5 +1753,5 @@
     },
     "scout_price": 50
   },
-  "_sheet_synced_at": "2026-12-25T21:23:46"
+  "_sheet_synced_at": "2026-12-25T21:30:04"
 }
