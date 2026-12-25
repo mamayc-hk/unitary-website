@@ -2082,6 +2082,20 @@ def render_print_page(ps):
                    depth=1, jsonld=ld) + body + _p_foot(1)
 
 
+def render_rates_line(ps):
+    """v4.3: 一行嘅每克價摘要（落單頁用）—— 數字直接由 print-service.json 讀，唔會走樣。"""
+    pg = ps.get('per_gram') or {}
+    bits = []
+    for key, label in (('petg', '黑色 PETG'), ('pla', '白色 PLA')):
+        rate = pg.get(key)
+        if rate is not None:
+            bits.append(label + ' HK$' + ('%.1f' % float(rate)) + '/g')
+    if not bits:
+        return ''
+    return ('按重量計價：' + '、'.join(bits)
+            + '（已包括材料、包裝同該款 STL 授權成本），唔收起機費、唔收機時費。')
+
+
 def render_print_upload_page(ps):
     """v4.0: /print/upload/ —— 落單頁"""
     seo = ps['seo']
@@ -2112,6 +2126,7 @@ def render_print_upload_page(ps):
             '<div class="p-hero"><h1>' + escape_html(up['h1']) + '</h1>\n'
             '<p>' + escape_html(up['intro']) + '</p>\n'
             '<p class="quote">「' + escape_html(up['tagline']) + '」</p></div>\n\n'
+            '<p style="font-size:.87rem;color:#4B5563;line-height:1.7;margin:0 0 14px">' + render_rates_line(ps) + '</p>\n'
             '<h2 class="p-h2">要準備咩</h2>\n<div class="need"><ul>' + need + '</ul></div>\n\n'
             '<h2 class="p-h2">落單流程</h2>\n<div class="steps">' + steps + '</div>\n\n'
             '<h2 class="p-h2">付款指示</h2>\n<div class="paybox">\n'
