@@ -146,6 +146,43 @@
 .cat-note { font-size:.83rem; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A;
   border-radius:8px; padding:10px 12px; line-height:1.65; margin:0 0 12px; }
 .cat-scope { font-size:.85rem; color:#4B5563; line-height:1.7; margin:0; }
+/* ── v4.4: 網店格式產品卡（shop spec：Folded Space／TowerRex／烏鴉盒子／MonsterGeek）── */
+.shop-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(232px,1fr)); gap:14px; margin-bottom:16px; }
+.shop-grid.feat { grid-template-columns:repeat(auto-fill,minmax(258px,1fr)); }
+.feat-intro { font-size:.87rem; color:#4B5563; line-height:1.7; margin:-6px 0 12px; }
+.shop-card { display:flex; flex-direction:column; background:#fff; border:1px solid #E5E7EB;
+  border-radius:12px; overflow:hidden; transition:box-shadow .15s ease, transform .15s ease; }
+.shop-card:hover { box-shadow:0 4px 14px rgba(0,0,0,.12); transform:translateY(-2px); }
+.shop-card .ph { position:relative; display:block; aspect-ratio:4/3; background:#F3F4F6; }
+.shop-card .ph img { width:100%; height:100%; object-fit:cover; display:block; }
+.shop-card .ph .noimg { width:100%; height:100%; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:6px; color:#9CA3AF; font-size:.8rem;
+  background:repeating-linear-gradient(45deg,#FAFAFA,#FAFAFA 12px,#F3F4F6 12px,#F3F4F6 24px); }
+.shop-card .ph .noimg .ic { font-size:2rem; }
+.shop-card .credit { position:absolute; left:0; right:0; bottom:0; font-size:.68rem; color:#fff;
+  background:rgba(17,24,39,.55); padding:3px 8px; }
+.shop-card a.credit:hover { background:rgba(17,24,39,.8); }
+.shop-card .bd { display:flex; flex-direction:column; gap:8px; flex:1; padding:12px 14px 14px; }
+.shop-card h4 { margin:0; font-size:.98rem; line-height:1.4; color:#1F2937; }
+.shop-card .note { margin:0; font-size:.8rem; color:#6B7280; line-height:1.6; }
+.shop-card .badges { display:flex; flex-wrap:wrap; gap:6px; }
+.shop-card .b { font-size:.72rem; font-weight:600; border-radius:999px; padding:3px 9px;
+  background:#F3F4F6; color:#4B5563; white-space:nowrap; }
+.shop-card .b.fire { background:#FFF7ED; color:#C2410C; border:1px solid #FED7AA; }
+.shop-card .b.ok { background:#F0FDF4; color:#166534; border:1px solid #BBF7D0; }
+.shop-card .b.dl { background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; }
+.shop-card .b.warn { background:#FFFBEB; color:#92400E; border:1px solid #FDE68A; }
+.shop-card .spec { margin:0; font-size:.78rem; color:#6B7280; line-height:1.7; }
+.shop-card .spec a { color:#FF6B35; font-weight:600; text-decoration:none; }
+.shop-card .price-row { margin-top:auto; display:flex; align-items:center;
+  justify-content:space-between; gap:8px; border-top:1px dashed #E5E7EB; padding-top:10px; }
+.shop-card .price .n { font-size:1.18rem; font-weight:700; color:#FF6B35; }
+.shop-card .price .h { display:block; font-size:.66rem; color:#9CA3AF; }
+.shop-card .obtn { background:#1F2937; color:#fff; font-size:.8rem; font-weight:600;
+  padding:8px 12px; border-radius:8px; text-decoration:none; white-space:nowrap; }
+.shop-card .obtn:hover { background:#FF6B35; }
+.shop-card .meta { margin:0; font-size:.74rem; color:#9CA3AF; line-height:1.6; }
+.shop-card .meta a { color:#FF6B35; font-weight:600; text-decoration:none; }
 </style>
 <script type="application/ld+json">
 {
