@@ -627,15 +627,16 @@
   "design": "最值做「籌碼坑位（每個顏色一筒）+ 卡槽分三級 + 貴族板凹槽",
   "tolerance": "",
   "shop": "",
+  "slug_cta": ["📖 睇 V3 設計日記 →", "../post/splendor-organizer-design.html"],
   "workflow": {
    "stage": "設計中",
-   "box_measured": true,
+   "box_measured": false,
    "box_mm": "270 × 270 × 70",
-   "cards_mm": "63 × 88",
-   "price": "€3.99",
+   "cards_mm": "",
+   "price": "定價待定",
    "demand": 0,
    "log": [
-    "2026-12-24 V3 一體成型、零螺絲零膠水設計完成；等打印測試（V1 已實測：90 張卡入卡套未壓實 41mm）",
+    "2026-12-24 V3 設計方案已出（未建模、未打印測試）；V1 實測記錄：90 張卡入卡套未壓實 41mm",
     "2026-12-24 週度出貨管家揀本周推呢款（設計中，差打印）：下一步印 1 次 V3 測試件 → 裝入 90 張卡入套測試卡格鬆緊 → 組裝 + 拍照記錄"
    ],
    "priority": "中",
@@ -659,6 +660,7 @@
   "design": "最值做「磚塊直立分格 + 計分板凹槽」；小人可以另做五格小盒，開局快好多",
   "tolerance": "",
   "shop": "",
+  "slug_cta": ["📖 睇設計記錄 →", "../post/carcassonne-frame.html"],
   "workflow": {
    "stage": "已上架",
    "box_measured": true,

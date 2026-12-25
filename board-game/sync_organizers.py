@@ -41,12 +41,15 @@ STAGES = ["候選", "待量度", "已量度", "設計中", "已打印", "已上�
 STAGE_ORDER = {s: i for i, s in enumerate(STAGES)}
 
 # 已知事實（2026-12-24 核實）
+# 注意：Splendor 嘅 270 × 270 × 70 係由筆記「約 27 × 27 × 7 cm」推算，
+# 唔係量實盒（V1 記錄嘅原盒內部係 262 × 204 × 60mm），所以唔可以標示做「已量」。
+# 全機亦搵唔到任何 3D 模型檔（STL/3MF/OBJ/F3D/STEP = 0），故未建模、未打印測試。
 SEED = {
     "splendor": {
-        "stage": "設計中", "box_measured": True,
-        "box_mm": "270 × 270 × 70", "cards_mm": "63 × 88",
-        "price": "€3.99", "demand": 0,
-        "log": ["2026-12-24 V3 一體成型、零螺絲零膠水設計完成；等打印測試（V1 已實測：90 張卡入卡套未壓實 41mm）"],
+        "stage": "設計中", "box_measured": False,
+        "box_mm": "", "cards_mm": "",
+        "price": "定價待定", "demand": 0,
+        "log": ["2026-12-24 V3 設計方案已出（未建模、未打印測試）；V1 實測記錄：90 張卡入卡套未壓實 41mm"],
     },
     "carcassonne": {
         "stage": "已上架", "box_measured": True,

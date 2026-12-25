@@ -1695,15 +1695,50 @@ ORG_STATUS_COLOR = {"已上架": ("#DCFCE7", "#166534"), "已打印": ("#DCFCE7"
                     "暫停": ("#FEE2E2", "#991B1B")}
 
 # stage → CTA（所有單都經 Google Form；未上架嘅就走去 IG DM 登記需求）
+# 注意：未實測嘅設計唔可以出現「買／落單」字眼，只做意向登記
 ORG_CTA = {
     "已上架": ("🖨️ 買／下載 STL（€2）→", "https://cults3d.com/zh/3d-m%C3%B3x%C3%ADng/b%C7%90s%C3%A0i/carcassonne-tile-frame-3d-printed-card-tile-holder"),
     "已打印": ("🖨️ 買／下載 →", "https://cults3d.com/zh/y%C3%B2ngh%C3%B9/UNITARY"),
-    "設計中": ("🧩 設計中・落單查詢 →", "https://docs.google.com/forms/d/e/1FAIpQLScUXfqxVUUgyAEiavnuscjyVoe_0a7xJ-uFxlLhs4vmG_cI4g/viewform"),
+    "設計中": ("🧩 查詢意向・設計方案（未實測）→", "https://docs.google.com/forms/d/e/1FAIpQLScUXfqxVUUgyAEiavnuscjyVoe_0a7xJ-uFxlLhs4vmG_cI4g/viewform"),
     "已量度": ("📝 落單查詢 →", "https://docs.google.com/forms/d/e/1FAIpQLScUXfqxVUUgyAEiavnuscjyVoe_0a7xJ-uFxlLhs4vmG_cI4g/viewform"),
-    "待量度": ("📐 量度中・上架時通知你 →", "https://instagram.com/unitary.hk"),
+    "待量度": ("📐 查詢意向・量度實測後通知你 →", "https://instagram.com/unitary.hk"),
     "候選": ("🗳️ 你最想要邊隻？話我知 →", "https://instagram.com/unitary.hk"),
     "暫停": ("🗳️ 你最想要邊隻？話我知 →", "https://instagram.com/unitary.hk"),
 }
+
+# ===== v3.9.0: 未實測設計降級標示 =====
+# 背景：全機搵唔到任何 3D 模型檔（STL/3MF/OBJ/F3D/STEP = 0），
+# 來源筆記嘅「3D 打印／收納備註」全部寫住「未經核對，實盒量度為準」。
+# 所以未實測嘅設計唔可以寫成似「已可生產嘅產品」。
+# stage → (標題, 說明, 底色, 邊框色, 標題色, 內文色)
+ORG_NOTICE = {
+    "待量度": ("⚠️ 設計構想・未實測",
+               "未量度・未建模・未打印測試，<b>不能直接落單生產</b>。頁面內嘅盒尺寸、卡牌尺寸、公差全部係"
+               "<b>筆記估算・未實測</b>，唔係出貨規格；落設計前一定會先量實你手上嗰盒。有興趣可以先登記意向。",
+               "#FEF2F2", "#FECACA", "#991B1B", "#7F1D1D"),
+    "設計中": ("🧩 設計方案已出・未建模・未打印測試・尺寸未實測",
+               "仲未有 3D 模型檔同測試件，<b>不能直接落單生產</b>；尺寸未實測，頁面內嘅數字係"
+               "<b>筆記估算・未實測</b>。只收意向登記，實測同打印測試之後先會報價同上架。",
+               "#FFFBEB", "#FDE68A", "#92400E", "#78350F"),
+    "已上架": ("✅ 已上架・有實測打印記錄",
+               "呢款已經有實際打印測試記錄（設計迭代 + 實測測試），可以放心買／下載。",
+               "#F0FDF4", "#BBF7D0", "#166534", "#14532D"),
+    "已打印": ("✅ 已打印・有實測打印記錄",
+               "呢款已經有實際打印測試記錄，可以放心買／下載。",
+               "#F0FDF4", "#BBF7D0", "#166534", "#14532D"),
+    "暫停": ("⏸ 暫停開發・未實測",
+             "原筆記寫明收納需求極低，暫時唔排產能。頁面內容屬設計構想，未量度・未建模・未打印測試。",
+             "#F9FAFB", "#E5E7EB", "#4B5563", "#374151"),
+}
+
+# 未實測設計嘅「設計取向」區塊（唔會再聲稱已做到一體成型／零螺絲零膠水／公差數值）
+ORG_STORY_UNBUILT = (
+    '<div><h4>🧩 一體成型（方向）</h4><p>設計方向係盡量一件過，印完拎出嚟就即用，唔使砌。未建模、未打印測試。</p></div>\n'
+    '<div><h4>🎲 可拆托盤（方向）</h4><p>設計方向係整盤拎出嚟即刻上枱玩，放返入原盒唔會散。未實測。</p></div>\n'
+    '<div><h4>📐 卡套適配（方向）</h4><p>卡格位要按實卡套厚度計，預留幾多要量咗先知。未實測。</p></div>\n'
+    '<div><h4>📏 直立擺放（方向）</h4><p>設計成可以直立擺喺書架，唔會倒唔會散。未實測。</p></div>\n'
+    '<div><h4>🎯 公差（未實測）</h4><p>公差要等第一次打印測試出嚟先定，呢個階段唔會預先寫一個數。</p></div>\n'
+    '<div><h4>🇭🇰 香港製造</h4><p>本地設計同生產。</p></div>\n')
 ORG_FORM = "https://docs.google.com/forms/d/e/1FAIpQLScUXfqxVUUgyAEiavnuscjyVoe_0a7xJ-uFxlLhs4vmG_cI4g/viewform"
 
 
@@ -1741,6 +1776,7 @@ def render_library_page(orgs):
     n_done = _cnt('已上架') + _cnt('已打印')
     n_dev = _cnt('設計中')
     n_wait = _cnt('待量度')
+    n_unverified = len(orgs) - n_done
     stagebar = ''.join(
         '<span style="display:inline-block;padding:4px 10px;border-radius:10px;font-size:.74rem;margin-right:6px;background:'
         + ORG_STATUS_COLOR.get(s, ("#E5E7EB", "#4B5563"))[0] + ';color:'
@@ -1750,8 +1786,15 @@ def render_library_page(orgs):
             '<div class="p-hero"><h1>🗂️ 桌遊收納庫</h1>\n'
             '<p>' + str(len(orgs)) + ' 款常見桌遊嘅收納痛點、內容物清單同 3D 打印設計方向，逐款一頁。</p>\n'
             '<p style="margin:10px 0 4px">' + stagebar + '</p>\n'
-            '<p style="font-size:.82rem;color:#6B7280">每款有獨立階段：待量度 = 下一步要量實盒尺寸；設計中 = 建模緊；已上架 = 買得到。</p>\n'
+            '<p style="font-size:.82rem;color:#6B7280">每款有獨立階段：待量度 = 下一步要量實盒尺寸；設計中 = 設計方案已出、未建模未打印測試；已上架 = 有實測打印記錄，買得到。</p>\n'
             '<p class="quote">收納不是為了藏起来，而是為了更快拿出來玩。</p></div>\n\n'
+            '<div style="background:#FEF2F2;border:1px solid #FECACA;border-left:4px solid #FECACA;'
+            'border-radius:12px;padding:16px 20px;margin:0 0 24px">'
+            '<div style="font-size:1rem;font-weight:700;color:#991B1B;margin-bottom:6px">⚠️ 睇落載列嘅尺寸之前，請留意</div>'
+            '<div style="font-size:.86rem;color:#7F1D1D;line-height:1.7">'
+            + str(n_unverified) + ' 款屬<b>設計構想・未實測</b>：未量度、未建模、未打印測試，<b>不能直接落單生產</b>。'
+            '每頁出現嘅盒尺寸、卡牌尺寸、公差都係<b>筆記估算・未實測</b>，唔係出貨規格。'
+            '只有標示「已上架・有實測打印記錄」嗰啲係經過實際打印測試，可以直接買／下載。</div></div>\n\n'
             '<h2 class="p-h2">全部遊戲</h2>\n'
             '<table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #E5E7EB;'
             'border-radius:12px;overflow:hidden;font-size:.85rem">'
@@ -1761,31 +1804,41 @@ def render_library_page(orgs):
             '<th style="text-align:left;padding:10px 12px;border-bottom:1px solid #E5E7EB">收納痛點</th></tr>'
             + rows + '</table>\n\n'
             '<div class="band"><h3>🗳️ 你最想要邊隻？</h3>\n'
-            '<p>每款都做齊「量度 → 設計 → 打印」先出貨，唔會未量就畫。'
+            '<p>每款都做齊「量度 → 設計 → 打印測試」先出貨，唔會未量就畫、唔會未印就賣。'
             '話我知你最想要邊隻，我優先整。</p>\n'
             '<div class="row"><a href="https://instagram.com/unitary.hk" target="_blank" rel="noopener">📷 IG DM</a>'
             '<a class="alt" href="../products/">🛒 產品</a></div></div>\n\n'
-            '<h2 class="p-h2">一體成型 · 零螺絲 · 零膠水</h2>\n<div class="story">\n'
-            '<div><h4>🧩 一體成型</h4><p>盡量一件過，印完拎出嚟就即用，唔使砌。</p></div>\n'
-            '<div><h4>🎲 可拆托盤</h4><p>攞出嚟即刻上枱玩，放返入原盒唔會散。</p></div>\n'
-            '<div><h4>📐 卡套適配</h4><p>卡格按實測卡套厚度做，預留 10–20mm。</p></div>\n'
-            '<div><h4>📏 直立擺放</h4><p>設計成可以直立擺喺書架，唔會倒唔會散。</p></div>\n'
-            '<div><h4>🎯 公差準確</h4><p>PETG 打印，公差預留 ±0.2–0.3mm，唔係估個大概。</p></div>\n'
-            '<div><h4>🇭🇰 香港製造</h4><p>本地設計同生產，出貨前測試組裝。</p></div>\n'
+            '<h2 class="p-h2">設計取向</h2>\n<div class="story">\n'
+            '<div><h4>🧩 一體成型（方向）</h4><p>設計方向係盡量一件過，印完拎出嚟就即用，唔使砌。未建模、未打印測試。</p></div>\n'
+            '<div><h4>🎲 可拆托盤（方向）</h4><p>設計方向係整盤拎出嚟即刻上枱玩，放返入原盒唔會散。未實測。</p></div>\n'
+            '<div><h4>📐 卡套適配（方向）</h4><p>卡格位要按實卡套厚度計，預留幾多要量咗先知。未實測。</p></div>\n'
+            '<div><h4>📏 直立擺放（方向）</h4><p>設計成可以直立擺喺書架，唔會倒唔會散。未實測。</p></div>\n'
+            '<div><h4>🎯 公差（未實測）</h4><p>公差要等第一次打印測試出嚟先定，呢個階段唔會預先寫一個數。</p></div>\n'
+            '<div><h4>🇭🇰 香港製造</h4><p>本地設計同生產。</p></div>\n'
             '</div>\n</div>')
     return _p_head('桌遊收納庫 — ' + str(len(orgs)) + ' 款遊戲收納方案 | UNITARY',
-                   'UNITARY 桌遊收納庫：' + str(len(orgs)) + ' 款常見桌遊嘅收納痛點、內容物清單、盒尺寸同 3D 打印設計方向。香港原創，一體成型、零螺絲零膠水。',
+                   'UNITARY 桌遊收納庫：' + str(len(orgs)) + ' 款常見桌遊嘅收納痛點、內容物清單、盒尺寸同 3D 打印設計方向。除已上架外，其餘屬設計構想，未實測、不能直接落單生產。',
                    'https://unitaryhk.com/organizer/') + body + P_FOOT
 
 
 def render_organizer_page(g, orgs):
     bg, fg = ORG_STATUS_COLOR.get(g.get('workflow', {}).get('stage', '候選'), ("#E5E7EB", "#4B5563"))
-    def sec(title, val, warn=False):
+    wf = g.get('workflow', {})
+    stage = wf.get('stage', '候選')
+    # 只有「已上架／已打印」先有實測打印記錄；其餘一律當未實測
+    verified = stage in ('已上架', '已打印')
+    n_title, n_body, n_bg, n_bd, n_fg, n_fg2 = ORG_NOTICE.get(
+        stage, ORG_NOTICE['待量度'])
+
+    def sec(title, val, warn=False, tag=''):
         if not val:
             return ''
         s = ('<h2 class="p-h2">' + title + '</h2>\n'
              '<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 18px;'
              'font-size:.88rem;line-height:1.7;color:#374151">' + escape_html(val))
+        if tag:
+            s += ('<div style="margin-top:8px;font-size:.8rem;color:#B45309">'
+                  + tag + '</div>')
         if warn:
             s += ('<div style="margin-top:8px;font-size:.8rem;color:#B45309">'
                   '⚠️ 呢個數字係網上資料／未經核對，落設計前一定用量實盒量一次。</div>')
@@ -1810,22 +1863,32 @@ def render_organizer_page(g, orgs):
     sl = ''
     if g.get('slug_cta'):
         sl = ' · <a href="' + g['slug_cta'][1] + '" style="color:#FF6B35;font-weight:600;font-size:.85rem">' + escape_html(g['slug_cta'][0]) + '</a>'
-    wf = g.get('workflow', {})
-    stage = wf.get('stage', '候選')
     sbg, sfg = ORG_STATUS_COLOR.get(stage, ("#E5E7EB", "#4B5563"))
     cta_label, cta_url = ORG_CTA.get(stage, ORG_CTA['候選'])
-    dim = (escape_html(wf.get('box_mm', '')) if wf.get('box_measured') and wf.get('box_mm')
-           else escape_html(g['box']) if g['box'] else '未確認')
-    dimnote = ('<span style="color:#166534">✓ 已實測</span>' if wf.get('box_measured')
-               else '<span style="color:#B45309">⚠️ 未核對，落設計前一定要量實盒</span>')
+    # 盒內尺寸：只有 box_measured 先當實測，否則明確標示「筆記估算・未實測」
+    if wf.get('box_measured') and wf.get('box_mm'):
+        dim = escape_html(wf['box_mm'])
+        dimnote = '<span style="color:#166534">✓ 已實測</span>'
+    else:
+        dim = escape_html(g['box']) if g['box'] else '未確認'
+        dimnote = ('<span style="color:#B45309">📐 筆記估算・未實測（落設計前一定要量實盒）</span>')
+    # 卡牌尺寸：冇實測過就唔好當成事實；有數先加標示，冇數就淨係講未確認
+    cards_raw = wf.get('cards_mm') or g['cards'] or ''
+    if wf.get('cards_mm') and verified:
+        cards_val = escape_html(wf['cards_mm']) + ' <span style="color:#166534">✓ 已實測</span>'
+    elif cards_raw:
+        cards_val = escape_html(cards_raw) + ' <span style="color:#B45309">📐 筆記估算・未實測</span>'
+    else:
+        cards_val = '<span style="color:#9CA3AF">未確認</span>'
+    price_val = escape_html(wf.get('price', '') or '未定（未上架）')
     wfrows = ''.join(
         '<tr><td style="padding:5px 14px 5px 0;color:#9CA3AF;font-size:.8rem;white-space:nowrap">'
         + k + '</td><td style="padding:5px 0;font-size:.85rem;color:#374151">' + v + '</td></tr>'
         for k, v in [
             ('目前階段', '<b>' + escape_html(stage) + '</b>'),
             ('盒內尺寸', dim + ' ' + dimnote),
-            ('卡牌尺寸', escape_html(wf.get('cards_mm', '') or (g['cards'] or '未確認'))),
-            ('定價', escape_html(wf.get('price', '') or '未定')),
+            ('卡牌尺寸', cards_val),
+            ('價格', price_val),
             ('更新', escape_html(wf.get('updated', ''))),
         ])
     log = ''
@@ -1834,13 +1897,35 @@ def render_organizer_page(g, orgs):
         log = ('<h2 class="p-h2">進度紀錄</h2>\n<div style="background:#fff;border:1px solid #E5E7EB;'
                'border-radius:12px;padding:12px 18px;font-size:.82rem;color:#4B5563;line-height:1.8">'
                '<ul style="margin:0;padding-left:18px">' + items + '</ul></div>\n\n')
+    notice = ('<div style="background:' + n_bg + ';border:1px solid ' + n_bd + ';border-left:4px solid ' + n_bd + ';'
+              'border-radius:12px;padding:16px 20px;margin:0 0 20px">'
+              '<div style="font-size:1.02rem;font-weight:700;color:' + n_fg + ';margin-bottom:6px">'
+              + escape_html(n_title) + '</div>'
+              '<div style="font-size:.86rem;color:' + n_fg2 + ';line-height:1.7">' + n_body + '</div></div>\n')
+    band_txt = {'已上架': '已上架：有實測打印記錄，直接下載或者我幫你印。',
+                '已打印': '已打印：有實測打印記錄，實體做好晒，等組裝測試。',
+                '設計中': '設計中：設計方案已出，未建模、未打印測試、尺寸未實測 —— 唔可以直接落單生產，可以先登記意向。',
+                '已量度': '已量度：尺寸確認咗，等排產能。',
+                '待量度': '待量度：未量度、未建模、未打印測試，唔可以直接落單生產；下一步係量實你手上嗰盒嘅內尺寸。',
+                '暫停': '暫停：原筆記寫明收納需求極低，唔排產能。'}.get(stage, '候選：排隊中。')
+    if verified:
+        story = ('<div><h4>🧩 一體成型</h4><p>盡量一件過，印完拎出嚟就即用，唔使砌。</p></div>\n'
+                 '<div><h4>🎲 可拆托盤</h4><p>攞出嚟即刻上枱玩，放返入原盒唔會散。</p></div>\n'
+                 '<div><h4>📐 卡套適配</h4><p>卡格按實測卡套厚度做，預留 10–20mm。</p></div>\n'
+                 '<div><h4>📏 直立擺放</h4><p>設計成可以直立擺喺書架，唔會倒唔會散。</p></div>\n'
+                 '<div><h4>🎯 公差準確</h4><p>PETG 打印，公差預留 ±0.2–0.3mm，唔係估個大概。</p></div>\n'
+                 '<div><h4>🇭🇰 香港製造</h4><p>本地設計同生產，出貨前測試組裝。</p></div>\n')
+    else:
+        story = ORG_STORY_UNBUILT
     body = ('<div class="p-wrap">\n'
             '<div class="p-hero"><h1>🗂️ ' + escape_html(g['zh'].strip('"')) + ' 收納方案</h1>\n'
             '<p>' + escape_html(g['pain'][:120]) + '</p>\n'
             '<p><span style="display:inline-block;padding:3px 12px;border-radius:10px;font-size:.78rem;background:'
             + sbg + ';color:' + sfg + '">' + escape_html(stage) + '</span></p>\n'
-            '<p class="quote">' + escape_html(g['en']) + ' · 3D 打印收納內膽 · 一體成型零螺絲</p></div>\n\n'
-            '<table style="width:100%;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:8px 16px;margin-bottom:14px">'
+            '<p class="quote">' + escape_html(g['en']) + ' · 3D 打印收納內膽 · '
+            + ('一體成型零螺絲' if verified else '設計方向') + '</p></div>\n\n'
+            + notice
+            + '<table style="width:100%;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:8px 16px;margin-bottom:14px">'
             + wfrows + '</table>\n'
             '<table style="width:100%;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:8px 16px;margin-bottom:14px">'
             + mhtml + '</table>\n'
@@ -1851,27 +1936,28 @@ def render_organizer_page(g, orgs):
             + '</p>\n\n'
             + log
             + sec('收納痛點（點解需要 3D 打印）', g['pain'])
-            + sec('3D 打印設計方向', g['design'])
-            + sec('盒內尺寸', g['box'], warn=not g['box_verified'])
+            + sec('3D 打印設計方向', g['design'],
+                  tag='' if verified else '📐 設計方向・未實測：呢段描述嘅做法未建模、未打印測試，唔係已定案嘅規格。')
+            + sec('盒內尺寸', g['box'], warn=not g['box_verified'],
+                  tag='' if verified else '📐 筆記估算・未實測：以下盒尺寸未量過實盒，落設計前一定會先量實你手上嗰盒。')
             + sec('內容物清單', g['contents'])
-            + sec('卡牌尺寸', g['cards'], warn=True)
-            + sec('公差注意', g['tolerance'])
+            + sec('卡牌尺寸', g['cards'], warn=True,
+                  tag='' if verified else '📐 筆記估算・未實測：以下卡牌尺寸未經核對，用卡套前一定要先量實卡。')
+            + sec('公差注意', g['tolerance'],
+                  tag='' if verified else '📐 筆記估算・未實測：以下公差數字係筆記估算，未經打印測試驗證。')
             + sec('桌遊店／試玩用途', g['shop'])
             + '<div class="band"><h3>想要呢款？</h3>\n'
-            '<p>' + {'已上架': '已上架：直接下載或者我幫你印。', '已打印': '已打印：實體做好晒，等組裝測試。', '設計中': '設計中：建模緊，落單表可以先登記。', '已量度': '已量度：尺寸確認咗，等排產能。', '待量度': '待量度：下一步係量實你手上嗰盒嘅內尺寸。', '暫停': '暫停：原筆記寫明收納需求極低，唔排產能。'}.get(stage, '候選：排隊中。') + '</p>\n'
+            '<p>' + band_txt + '</p>\n'
             '<div class="row"><a href="' + cta_url + '" class="btn-cta"' + ext + '>' + escape_html(cta_label) + '</a>'
             + sl + '</div></div>\n\n'
             '<h2 class="p-h2">其他遊戲</h2>\n<div style="font-size:.85rem;line-height:2">' + rel + '</div>\n'
-            '<h2 class="p-h2">一體成型 · 零螺絲 · 零膠水</h2>\n<div class="story">\n'
-            '<div><h4>🧩 一體成型</h4><p>盡量一件過，印完拎出嚟就即用，唔使砌。</p></div>\n'
-            '<div><h4>🎲 可拆托盤</h4><p>攞出嚟即刻上枱玩，放返入原盒唔會散。</p></div>\n'
-            '<div><h4>📐 卡套適配</h4><p>卡格按實測卡套厚度做，預留 10–20mm。</p></div>\n'
-            '<div><h4>📏 直立擺放</h4><p>設計成可以直立擺喺書架，唔會倒唔會散。</p></div>\n'
-            '<div><h4>🎯 公差準確</h4><p>PETG 打印，公差預留 ±0.2–0.3mm，唔係估個大概。</p></div>\n'
-            '<div><h4>🇭🇰 香港製造</h4><p>本地設計同生產，出貨前測試組裝。</p></div>\n'
+            '<h2 class="p-h2">設計取向</h2>\n<div class="story">\n'
+            + story +
             '</div>\n</div>')
     return _p_head(escape_html(g['zh']) + ' 桌遊收納 — 痛點同設計方向 | UNITARY',
-                   escape_html(g['zh']) + '（' + escape_html(g['en']) + '）桌遊收納：收納痛點、內容物清單、盒尺寸同 3D 打印設計方向。香港原創，一體成型零螺絲。',
+                   escape_html(g['zh']) + '（' + escape_html(g['en']) + '）桌遊收納：收納痛點、內容物清單、盒尺寸同 3D 打印設計方向。'
+                   + ('香港原創，一體成型、零螺絲零膠水。' if verified
+                      else '本頁係設計構想，未量度、未建模、未打印測試，不能直接落單生產。'),
                    'https://unitaryhk.com/organizer/' + g['id'] + '.html') + body + P_FOOT
 
 
