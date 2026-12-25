@@ -433,7 +433,13 @@
       "can_modify": true,
       "downloads": 1495,
       "downloads_note": "Printables 顯示 1495 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=271097 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=271097 → downloadCount）",
+      "first_batch": true,
+      "box_class": "大盒",
+      "box_size_short": "286×248×76mm",
+      "box_size_mm": "外盒 11.25×9.75×3 吋（Noble Knight，≈286×248×76mm）；內盒 279×215×68mm（stinovlas Root insert 模型頁實測）",
+      "box_size_source": "https://www.nobleknight.com/P/2147733378/Root---A-Game-of-Woodland-Might-and-Right；https://www.printables.com/model/767646（描述：Inner box dimensions [215mm, 279mm, 68mm]）",
+      "first_batch_note": "多派系配件爆多 —— Reddit r/rootgame 原文「Imagine sorting through 23+ baggies」；Root 兩款可商用 insert 合共 1,976 下載（1,495＋481），係目錄入面大盒 insert 最高需求。"
     },
     {
       "id": "printables-721268",
@@ -532,7 +538,13 @@
       "can_modify": true,
       "downloads": 1268,
       "downloads_note": "Printables 顯示 1268 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=255982 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=255982 → downloadCount）",
+      "first_batch": true,
+      "box_class": "中盒",
+      "box_size_short": "241×241×71mm",
+      "box_size_mm": "外盒 24.1×24.1×7.0cm（Amazon AEG listing）；24×24×7.1cm（Board Game Almanac）",
+      "box_size_source": "https://www.amazon.com.be/-/en/Alderac-Entertainment-Group-AEG-Cascadia/dp/B093H8RGXX；https://boardgamealmanac.com/games/cascadia",
+      "first_batch_note": "Reddit 原文：廠盒 insert 拆完鉛紙後「no longer accommodates the game components properly」、冇鉛紙就「everything getting jumbled」；1,268 下載係目錄入面中盒 insert 最高。"
     },
     {
       "id": "printables-514619",
@@ -642,7 +654,7 @@
       "licence_note": "標作者 + 連結授權 + 註明有無改動；改作要同授權發佈（md §1 CC BY／CC BY-SA 欄）。",
       "license_cost_note": "",
       "size_mm": null,
-      "grams_estimate": 250,
+      "grams_estimate": 60,
       "design_note": "Startups",
       "status": "verified",
       "citation": {
@@ -663,7 +675,16 @@
       "can_modify": true,
       "downloads": 362,
       "downloads_note": "Printables 顯示 362 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=934802 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=934802 → downloadCount）",
+      "grams_range": "40–80",
+      "grams_flag": "待複核（細盒遊戲，原估算偏高）",
+      "grams_note": "原估算 250g 係粗估錯誤。Oink Games 細盒遊戲：正版盒外尺寸 11×6.5×3.8cm（Amazon.com.be 英文版 listing、Amazon.de 德文版）；模型頁作者量得內盒 103×58.5×34mm（Printables 模型描述原文）。按盒尺寸推算 insert 合理範圍 40–80g，未切片實測；報價前會先切片稱重。",
+      "first_batch": true,
+      "box_class": "細盒",
+      "box_size_short": "110×65×38mm",
+      "box_size_mm": "外盒 110×65×38mm；內盒 103×58.5×34mm（模型頁作者實測）",
+      "box_size_source": "https://www.amazon.com.be/-/en/Oink-Games-Startups-English-Box/dp/B06XGCPMJ4；https://www.printables.com/model/934802（描述：Inner box dimensions [103mm, 58.5mm, 34mm]）",
+      "first_batch_note": "細盒細卡零收納 —— Reddit 買家原文「The original game box is so tightly packed you'd never be able to fit sleeved cards in」；362 下載＋Etsy 有人賣實體 organizer，細盒一樣有人肯為收納付費。"
     },
     {
       "id": "printables-157358",
@@ -1419,6 +1440,47 @@
       "modification_note": "呢個授權禁止改編，所以唔可以為客人改尺寸；只能原樣印。",
       "downloads": null,
       "downloads_note": "Cults3D 平台模型，冇 Printables 下載數（Printables 查核日期 2026-12-25）"
+    },
+    {
+      "id": "printables-1114464",
+      "name": "Deep Sea Adventure: Boost Insert",
+      "source_platform": "Printables",
+      "source_url": "https://www.printables.com/model/1114464",
+      "license_type": "CC BY 4.0",
+      "license_kind": "CC-BY-SA",
+      "licence_note": "標作者 + 連結授權 + 註明有無改動；改作要同授權發佈（md §1 CC BY／CC BY-SA 欄）。",
+      "license_cost_note": "",
+      "size_mm": null,
+      "grams_estimate": 60,
+      "grams_range": "40–80",
+      "grams_flag": null,
+      "grams_note": "按盒尺寸推算：Oink 細盒（外盒 115×65×40mm），同類細盒 insert 合理範圍 40–80g，未切片實測；報價前會先切片稱重。",
+      "design_note": "Deep Sea Adventure: Boost（Oink Games 細盒擴充／獨立盒）",
+      "status": "verified",
+      "citation": {
+        "md_file": "（本檔 2026-12-25 新增）",
+        "md_row_no": null,
+        "md_section": "2.1 桌遊收納 insert（補充）",
+        "source_cell": "Printables GraphQL API print.id=1114464 查核 license/author/downloadCount"
+      },
+      "category": "insert",
+      "author": "Hedgeclipper_288051",
+      "author_source": "Printables GraphQL API（print.id=1114464 → user.handle）",
+      "api_license": "Creative Commons — Attribution",
+      "api_license_id": "1",
+      "attribution_text": "設計：Hedgeclipper_288051（來源：Printables，CC BY 4.0）",
+      "kind": "licensed",
+      "attribution_line": "Design: Hedgeclipper_288051 / Deep Sea Adventure: Boost Insert / License: CC BY 4.0 / https://www.printables.com/model/1114464",
+      "can_modify": true,
+      "downloads": 313,
+      "downloads_note": "Printables 顯示 313 次下載（查核日期 2026-12-25；2024-12-19 發佈）",
+      "downloads_source": "Printables GraphQL API（print.id=1114464 → downloadCount）",
+      "first_batch": true,
+      "box_class": "細盒",
+      "box_size_short": "115×65×40mm",
+      "box_size_mm": "外盒 115×65×40mm（Hachette Boardgames UK 官方分銷頁）；內下盒 103×59mm（模型頁作者卡尺實測）",
+      "box_size_source": "https://www.hachetteboardgames.co.uk/shop/ok-dsb-deep-sea-adventure-boost-1931；https://www.printables.com/model/1114464（描述：Inside of lower box 103mm x 59mm）",
+      "first_batch_note": "Reddit 自製 DSA Boost insert 帖 375 upvotes，留言追住要 STL 檔 —— 需求明確；而家有 CC BY 可商用檔可以直接印。註：DSA 基礎版 insert（model 147667）係 CC BY-NC 不可商用，已剔除。"
     }
   ],
   "_extractor": "board-game/scripts/extract_print_catalog.py（由 ObsidianVault 研究檔抽取）",
@@ -1536,5 +1598,33 @@
         "source_url": "https://www.printables.com/model/862952"
       }
     ]
+  },
+  "_grams_audit": {
+    "checked": "2026-12-25",
+    "method": "逐款核對遊戲類型 vs grams_estimate；Printables 模型頁描述嘅「Inner box dimensions」（GraphQL API description）做客觀依據。細盒遊戲但 >150g → flag，唔自己作新數（Startups 除外：有盒尺寸來源，按尺寸推算更新並標明）。",
+    "reviewed": 42,
+    "flagged": 1,
+    "flagged_items": [
+      {
+        "id": "printables-934802",
+        "name": "Board Game Insert: Startups / Startupy",
+        "old_grams": 250,
+        "new_grams": 60,
+        "range": "40–80g",
+        "reason": "Oink Games 細盒（外盒 110×65×38mm、內盒 103×58.5×34mm），原 250g 明顯偏高"
+      }
+    ],
+    "not_flagged_note": "其餘款類型同克重無明顯矛盾：卡牌托/token 全部 ≤100g；insert 款經 API 描述核對（Through the Desert 內盒 263×162×49、Root 內盒 279×215×68）都係中／大盒，260–375g 屬合理推算；dice/trpg 係塔／盒類唔受影響。"
+  },
+  "_first_batch": {
+    "selected": "2026-12-25",
+    "criteria": "邊個遊戲最需要收納 —— 三重證據：Printables 下載數（需求）＋ Reddit/BGG 痛點原文（痛點）＋ 可商用授權（CC BY/CC BY-SA/CC0）。細盒 ×2、中盒 ×1、大盒 ×1。",
+    "items": [
+      "printables-934802",
+      "printables-1114464",
+      "printables-255982",
+      "printables-271097"
+    ],
+    "note": "大盒揀 Root 而唔係 Terraforming Mars（913 下載，GPL v2）：Root 兩款可商用 insert 合共 1,976 下載更高。"
   }
 }

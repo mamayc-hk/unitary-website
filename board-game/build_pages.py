@@ -1687,6 +1687,7 @@ PRODUCTS_CSS = """
 .cat-item .f { font-size:.78rem; color:#9CA3AF; margin-bottom:2px; }
 .cat-item .v { font-size:.85rem; color:#B45309; font-weight:600; line-height:1.6; }
 .cat-item .v.ok { color:#166534; }
+.cat-item .v.warn { color:#B45309; background:#FFFBEB; border:1px solid #FDE68A; border-radius:6px; padding:2px 6px; }
 .cat-item .src { font-size:.8rem; margin-top:6px; }
 .cat-item .src a { color:#FF6B35; font-weight:600; text-decoration:none; }
 .cat-h3 { margin:18px 0 8px; font-size:.92rem; color:#1F2937; font-weight:700; }
@@ -1997,7 +1998,21 @@ def render_print_catalog_block(ps):
                    + escape_html(it.get('source_platform') or '原平台頁面') + '</a></div>')
         grams = ''
         price = ''
-        if verified and it.get('grams_estimate'):
+        if verified and it.get('grams_flag'):
+            # 克重待複核：唔顯示數字報價，避免誤導（有推算範圍就照列出，標明未實測）
+            flag_txt = str(it.get('grams_flag') or '')
+            if flag_txt.startswith('待複核'):
+                flag_txt = flag_txt[len('待複核'):]
+            if flag_txt.startswith('（'):
+                flag_html = escape_html(flag_txt)
+            else:
+                flag_html = ('（' + escape_html(flag_txt) + '）') if flag_txt else ''
+            grams = ('<div class="f">估算重量（未實測）</div>'
+                     '<div class="v warn">⚠️ 克重待複核' + flag_html + '</div>')
+            if it.get('grams_range'):
+                grams += ('<div class="f">推算範圍（按盒尺寸，未實測）</div><div class="v">'
+                          + escape_html(str(it['grams_range'])) + ' g</div>')
+        elif verified and it.get('grams_estimate'):
             g = int(it['grams_estimate'])
             grams = ('<div class="f">估算重量（未實測）</div><div class="v">'
                      + str(g) + ' g</div>')
@@ -2009,6 +2024,9 @@ def render_print_catalog_block(ps):
             if bits:
                 price = ('<div class="f">打印材料費（按每克價計，估算）</div><div class="v ok">'
                          + escape_html(' · '.join(bits)) + '</div>')
+        if verified and it.get('grams_note'):
+            grams += ('<div class="f">克重備註</div><div class="v">'
+                      + escape_html(it['grams_note']) + '</div>')
         dl = ''
         if verified and isinstance(it.get('downloads'), int):
             dl = ('<div class="f">下載數（玩家需求訊號）</div><div class="v ok">⬇ '
@@ -2025,7 +2043,18 @@ def render_print_catalog_block(ps):
         if verified and it.get('size_mm'):
             size = ('<div class="f">尺寸</div><div class="v ok">'
                     + escape_html(str(it['size_mm'])) + '</div>')
+        elif verified and it.get('box_size_mm'):
+            # 首批款：有來源嘅正版盒尺寸（盒類別 + 來源連結）
+            src_html = ''
+            if it.get('box_size_source'):
+                first_url = str(it['box_size_source']).split('；')[0].strip()
+                src_html = (' <a href="' + escape_html(first_url) + '"' + P_EXT + '>來源</a>')
+            size = ('<div class="f">正版盒尺寸（' + escape_html(str(it.get('box_class') or '盒')) + '）</div>'
+                    '<div class="v ok">' + escape_html(str(it['box_size_mm'])) + src_html + '</div>')
+        fb_badge = ('<div class="v ok" style="margin-top:2px;font-weight:700">🔥 首批</div>'
+                    if it.get('first_batch') else '')
         return ('<div class="cat-item"><h4>' + escape_html(str(it.get('name') or '（未上架模型）')) + '</h4>'
+                + fb_badge
                 + badge(it)
                 + src
                 + dl
@@ -2071,6 +2100,41 @@ def render_print_catalog_block(ps):
                      '<th>下載數</th><th>估算重量</th><th>材料費（PETG）</th></tr></thead>'
                      '<tbody>' + rank_rows + '</tbody></table></div>')
 
+    # 🔥 首批 4 款（細盒 ×2 · 中盒 ×1 · 大盒 ×1）—— 三重證據揀出（需求／痛點／可商用授權）
+    fb_items = [it for it in items if it.get('first_batch') and it.get('status') == 'verified']
+    fb_html = ''
+    if fb_items:
+        petg_rate = float(pg.get('petg') or 1.2)
+        fb_rows = ''
+        for it in fb_items:
+            if it.get('grams_flag') and it.get('grams_range'):
+                # 克重待複核：用推算範圍出價格區間
+                try:
+                    lo, hi = [float(x.strip()) for x in str(it['grams_range']).split('–')]
+                    price_txt = ('≈ HK$%.0f–%.0f' % (lo * petg_rate, hi * petg_rate)
+                                 + '（推算 ' + str(it['grams_range']) + ' g，待複核）')
+                except ValueError:
+                    price_txt = '待複核（切片後報價）'
+            elif it.get('grams_estimate'):
+                price_txt = '≈ HK$%.0f' % (float(it['grams_estimate']) * petg_rate)
+            else:
+                price_txt = '切片後報價'
+            dl_txt = (format(it['downloads'], ',') if isinstance(it.get('downloads'), int) else '—')
+            fb_rows += ('<tr><td><a href="' + escape_html(str(it.get('source_url') or '#')) + '"' + P_EXT + '>'
+                        + escape_html(str(it.get('name') or '')) + '</a></td>'
+                        '<td>' + escape_html(str(it.get('box_class') or '—'))
+                        + '（' + escape_html(str(it.get('box_size_short') or '未核實')) + '）</td>'
+                        '<td class="num">⬇ ' + dl_txt + '</td>'
+                        '<td class="num">' + escape_html(price_txt) + '</td>'
+                        '<td>' + escape_html(str(it.get('first_batch_note') or '')) + '</td></tr>')
+        fb_html = ('<div class="pg-ex" style="border:2px solid #FF6B35"><h4>🔥 首批 4 款'
+                   '（細盒 ×2 · 中盒 ×1 · 大盒 ×1）—— 按「邊個遊戲最需要收納」用三重證據揀出：'
+                   'Printables 下載數（需求）＋ Reddit/BGG 痛點原文（痛點）＋ 可商用授權</h4>'
+                   '<table class="pg-table"><thead><tr><th>模型</th><th>盒類別（正版盒尺寸）</th>'
+                   '<th>下載數</th><th>售價（PETG，估算）</th><th>點解佢最需要收納</th></tr></thead>'
+                   '<tbody>' + fb_rows + '</tbody></table></div>')
+
+
     body = ''
     if originals:
         body += ('<h3 class="cat-h3">🧩 我哋自己設計</h3>'
@@ -2102,7 +2166,7 @@ def render_print_catalog_block(ps):
             '<div class="cat-box">\n'
             '<p class="cat-intro">' + md_inline(cat.get('intro') or '') + '</p>\n'
             '<p class="cat-intro" style="font-weight:600">' + dl_note + '</p>\n'
-            + rank_html + body +
+            + fb_html + rank_html + body +
             (('<div class="pg-list" style="margin:12px 0 12px"><h4>授權類別點睇</h4><ul>'
               + kinds + '</ul></div>') if kinds else '') +
             '<p class="cat-scope">' + md_inline(cat.get('scope_note') or '') + '</p>\n'
