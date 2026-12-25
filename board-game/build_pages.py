@@ -735,6 +735,11 @@ def render_game_page(game, content_md):
 
     # === v4.3: 落單 CTA（統一兩個入口：Google Form + IG DM）===
     order_cta_html = order_cta(load_print_service())
+    # 每克價摘要（單一真相源 = print-service.json per_gram）—— 遊戲頁底代打印段落用
+    _pg_svc = load_print_service().get('per_gram') or {}
+    _rates_txt = ('黑色 PETG 結構件 HK$%s/g、白色 PLA 裝飾件 HK$%s/g'
+                  % ('%g' % float(_pg_svc.get('petg') or 0.6),
+                     '%g' % float(_pg_svc.get('pla') or 0.5)))
 
     complete_badge = '✅ 完整教學' if is_complete else '⚠️ 內容待補'
 
@@ -928,7 +933,7 @@ def render_game_page(game, content_md):
             <div class="cross-sell" style="text-align:center">
                 <p style="font-size:.9rem;color:#4B5563;line-height:1.7;margin:0 0 14px">
                     UNITARY 代打印：你講想要咩，我哋搵有商業授權嘅模型、用自己部打印機印實體，
-                    按切片後嘅實際重量報價（黑色 PETG 結構件 HK$1.2/g、白色 PLA 裝飾件 HK$1.0/g）。
+                    按切片後嘅實際重量報價（{_rates_txt}）。
                     唔使自己有打印機，組裝測試過先交收。
                 </p>
                 <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
@@ -1008,6 +1013,12 @@ def render_index_page():
         x for g in sorted_games for x in ([g['name']] + ([g['name_en']] if g.get('name_en') else []))
     )
     _legend = '合作遊戲' if all(g.get('category') and '合作' in g['category'] for g in sorted_games) else '規則、戰術、和局處理'
+    # 每克價摘要（單一真相源 = print-service.json per_gram）—— 主頁 hero／meta 用
+    _pg_svc = load_print_service().get('per_gram') or {}
+    _rates_short = ('黑色 PETG HK$%s/g、白色 PLA HK$%s/g'
+                    % ('%g' % float(_pg_svc.get('petg') or 0.6),
+                       '%g' % float(_pg_svc.get('pla') or 0.5)))
+    _rates_50g = 'HK$%d' % round(50 * float(_pg_svc.get('petg') or 0.6))
     _tp = (str(_n) + ' 個熱門桌遊完整教學') if _n > 1 else (sorted_games[0]['name'] + ' 完整教學')
 
     cards = []
@@ -1188,7 +1199,7 @@ def render_index_page():
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>代打印服務 ＋ 桌遊教學 — {_tp}, {_legend}規則一站通 | UNITARY</title>
-    <meta name="description" content="UNITARY 代打印服務：香港本地 3D 打印，黑色 PETG HK$1.2/g、白色 PLA HK$1.0/g，按實際重量報價。加 {_tp} 桌遊教學（規則、戰術、常見問題），睇完可以直接落單做收納。">
+    <meta name="description" content="UNITARY 代打印服務：香港本地 3D 打印，{_rates_short}，按實際重量報價。加 {_tp} 桌遊教學（規則、戰術、常見問題），睇完可以直接落單做收納。">
     <meta name="keywords" content="桌遊,教學,board game,香港桌遊,台灣桌遊,新手桌遊,繁體中文,{_names},UNITARY">
     <link rel="canonical" href="https://unitaryhk.com/board-game/">
     <meta property="og:title" content="桌遊教學網誌 — UNITARY">
@@ -1237,7 +1248,7 @@ def render_index_page():
         <div class="hero">
             <div class="hero-eyebrow">🖨️ UNITARY 代打印服務 ＋ 桌遊教學</div>
             <h1>你出需求，我印實體</h1>
-            <p>我哋揀有商業授權嘅模型，用自己部打印機印出嚟，組裝測試過先交收。黑色 PETG 結構件 HK$1.2/g、白色 PLA 裝飾件 HK$1.0/g（按切片後實際重量報價，50g 例約 HK$60）。下面嘅桌遊教學係免費內容，睇完可以直接落單做收納。</p>
+            <p>我哋揀有商業授權嘅模型，用自己部打印機印出嚟，組裝測試過先交收。黑色 PETG 結構件與白色 PLA 裝飾件每克價見價目表（{_rates_short}，按切片後實際重量報價，50g 例約 {_rates_50g}）。下面嘅桌遊教學係免費內容，睇完可以直接落單做收納。</p>
             <p style="margin-top:10px">
                 <a class="cb-btn" href="../print/">📋 價目表 ＋ 服務流程</a>
                 <a class="cb-btn alt" href="../print/upload/">📝 落單表</a>
@@ -1974,6 +1985,7 @@ def render_print_catalog_block(ps):
     labels = cat.get('license_kind_labels') or {}
     cat_names = cat.get('category_labels') or {}
     pg = ps.get('per_gram') or {}
+    _petg_rate = float(pg.get('petg') or 0.6)
     items = cat.get('items') or []
     originals = cat.get('original_items') or []
 
@@ -2072,7 +2084,8 @@ def render_print_catalog_block(ps):
         fb_badge = ('<div class="v ok" style="margin-top:2px;font-weight:700">🔥 首批</div>'
                     if it.get('first_batch') else '')
         order_btn = ''
-        if furl:
+        # pending／blocked 款唔出落單掣 —— 授權未核實（或者不可商用）唔會接單
+        if furl and it.get('status') == 'verified':
             q = urllib.parse.quote_plus(str(it.get('name') or ''))
             href = (furl + '?' + prefill_key + '=' + q) if prefill_key else furl
             order_btn = ('<div style="margin-top:10px">'
@@ -2130,7 +2143,7 @@ def render_print_catalog_block(ps):
                       '<td>' + escape_html(str(it.get('name') or '')) + '</td>'
                       '<td class="num">⬇ ' + format(it['downloads'], ',') + '</td>'
                       '<td class="num">' + (str(g_) + ' g' if g_ else '—') + '</td>'
-                      '<td class="num">' + (('≈ HK$' + ('%.0f' % (float(g_) * 1.2)))
+                      '<td class="num">' + (('≈ HK$' + ('%.0f' % (float(g_) * _petg_rate)))
                                             if g_ else '—') + '</td></tr>')
     rank_html = ''
     if rank_rows:
@@ -2166,8 +2179,8 @@ def render_print_catalog_block(ps):
                         '<td class="num">⬇ ' + dl_txt + '</td>'
                         '<td class="num">' + escape_html(price_txt) + '</td>'
                         '<td>' + escape_html(str(it.get('first_batch_note') or '')) + '</td></tr>')
-        fb_html = ('<div class="pg-ex" style="border:2px solid #FF6B35"><h4>🔥 首批 4 款'
-                   '（細盒 ×2 · 中盒 ×1 · 大盒 ×1）—— 按「邊個遊戲最需要收納」用三重證據揀出：'
+        fb_html = ('<div class="pg-ex" style="border:2px solid #FF6B35"><h4>🔥 首批 ' + str(len(fb_items)) + ' 款'
+                   ' —— 按「邊個遊戲最需要收納」用三重證據揀出：'
                    'Printables 下載數（需求）＋ Reddit/BGG 痛點原文（痛點）＋ 可商用授權</h4>'
                    '<table class="pg-table"><thead><tr><th>模型</th><th>盒類別（正版盒尺寸）</th>'
                    '<th>下載數</th><th>售價（PETG，估算）</th><th>點解佢最需要收納</th></tr></thead>'
@@ -2446,6 +2459,10 @@ def render_post_cta_block(post):
     """單篇文章底部：落單 CTA ＋ 相關遊戲頁內鏈（只連已上架遊戲頁）。"""
     ps = load_print_service()
     cta = order_cta(ps, cls='btn-cta', form_label='📝 填表落單（代打印）')
+    _pg_svc = (ps.get('per_gram') or {}) if isinstance(ps, dict) else {}
+    _rates_txt = ('黑色 PETG HK$%s/g、白色 PLA HK$%s/g'
+                  % ('%g' % float(_pg_svc.get('petg') or 0.6),
+                     '%g' % float(_pg_svc.get('pla') or 0.5)))
     pub = {g['id']: g for g in load_games()}
     games = []
     for gid in post.get('related_games', []):
@@ -2460,7 +2477,7 @@ def render_post_cta_block(post):
         'background:#FFF8F3;border:1px solid #FFE0CC;border-radius:10px;text-align:center">\n'
         '  <p style="font-size:.88rem;color:#4B5563;margin:0 0 12px;line-height:1.7">'
         '想用 3D 打印做呢類收納？UNITARY 代打印：你講想要咩，我哋搵有商業授權嘅模型印實體，'
-        '按切片後嘅實際重量報價（黑色 PETG HK$1.2/g、白色 PLA HK$1.0/g）。</p>\n'
+        '按切片後嘅實際重量報價（' + _rates_txt + '）。</p>\n'
         '  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'
         + cta + '</div>\n'
         '  <p style="font-size:.83rem;color:#6B7280;margin:12px 0 0">'

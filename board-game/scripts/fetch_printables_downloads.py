@@ -23,7 +23,7 @@ from pathlib import Path
 CATALOG = Path(__file__).resolve().parent.parent / 'print-catalog.json'
 API = 'https://api.printables.com/graphql/'
 BATCH = 15
-PRICE_PER_GRAM = 1.2  # HK$/g（黑色 PETG，同 print-service.json per_gram.petg 一致）
+PRICE_PER_GRAM = 0.6  # HK$/g（黑色 PETG，同 print-service.json per_gram.petg 一致）
 UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/126.0 Safari/537.36')
 

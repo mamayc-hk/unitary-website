@@ -10,7 +10,7 @@
       "**UNITARY 由一個問題開始：點解拆開一副新桌遊，入面係一嚿塞到爆嘅紙托？**",
       "我哋係香港嘅桌遊玩家。有日買咗第一部 3D 打印機，第一件印嘅唔係公仔，係自己成日開枱嗰款遊戲嘅收納 —— 印完，開枱快咗、收盒快咗，仲有空位放擴充。",
       "印得多，朋友開始問：「可唔可以幫我印一份？」就係咁，有咗呢個服務。",
-      "今日我哋淨係印**有商業授權**嘅模型（授權我哋處理，你唔使自己搵檔），香港本地打印，組裝測試過先交收。計價好簡單：**黑色 PETG HK$1.2/g、白色 PLA HK$1.0/g**，按切片後實際重量計。",
+      "今日我哋淨係印**有商業授權**嘅模型（授權我哋處理，你唔使自己搵檔），香港本地打印，組裝測試過先交收。計價好簡單：**黑色 PETG HK$0.6/g、白色 PLA HK$0.5/g**，按切片後實際重量計。",
       "冇倉庫、冇中間人 —— 每一件都係自己印、自己測、自己交。"
     ],
     "positioning": [
@@ -26,17 +26,17 @@
       "icon": "⚪",
       "name": "50 g 重量例子",
       "spec": "例如細件分隔牌、標籤牌",
-      "price_label": "PETG HK$60 ｜ PLA HK$50",
-      "price_hkd": 60,
-      "note": "用每克價計出嚟嘅例子（1.2/g、1.0/g），唔係固定分級價。"
+      "price_label": "PETG HK$30 ｜ PLA HK$25",
+      "price_hkd": 30,
+      "note": "用每克價計出嚟嘅例子（0.6/g、0.5/g），唔係固定分級價。"
     },
     {
       "id": "ex100",
       "icon": "🔘",
       "name": "100 g 重量例子",
       "spec": "例如中型卡牌托、token 盒",
-      "price_label": "PETG HK$120 ｜ PLA HK$100",
-      "price_hkd": 120,
+      "price_label": "PETG HK$60 ｜ PLA HK$50",
+      "price_hkd": 60,
       "note": "用每克價計出嚟嘅例子，唔係固定分級價。"
     },
     {
@@ -44,8 +44,8 @@
       "icon": "⬛",
       "name": "200 g 重量例子",
       "spec": "例如桌遊收納內膽、完整分格盤",
-      "price_label": "PETG HK$240 ｜ PLA HK$200",
-      "price_hkd": 200,
+      "price_label": "PETG HK$120 ｜ PLA HK$100",
+      "price_hkd": 100,
       "note": "用每克價計出嚟嘅例子，唔係固定分級價。"
     },
     {
@@ -58,7 +58,7 @@
       "note": "一樣按每克計，報價會按切片結果。"
     }
   ],
-  "tier_note": "價目以**每克**計：黑色 PETG HK$1.2/g、白色 PLA HK$1.0/g（已包括材料、包裝同該款 STL 授權成本），唔收起機費、唔收機時費。落單後我哋切片睇實際重量，再報實際價錢 —— 上面三個係重量例子，唔係固定分級價。",
+  "tier_note": "價目以**每克**計：黑色 PETG HK$0.6/g、白色 PLA HK$0.5/g（已包括材料、包裝同該款 STL 授權成本），唔收起機費、唔收機時費。落單後我哋切片睇實際重量，再報實際價錢 —— 上面三個係重量例子，唔係固定分級價。",
   "addons": [
     {
       "id": "finishing",
@@ -213,7 +213,7 @@
     },
     {
       "q": "點計價？",
-      "a": "純粹按重量：黑色 PETG HK$1.2/g、白色 PLA HK$1.0/g（已包括材料、包裝同該款 STL 授權成本），唔收起機費、唔收機時費。切片之後按實際重量報價。"
+      "a": "純粹按重量：黑色 PETG HK$0.6/g、白色 PLA HK$0.5/g（已包括材料、包裝同該款 STL 授權成本），唔收起機費、唔收機時費。切片之後按實際重量報價。"
     },
     {
       "q": "用咩物料？",
@@ -291,7 +291,7 @@
   },
   "seo": {
     "print_title": "代打印服務 — 3D 打印代印價目表同流程 | UNITARY",
-    "print_desc": "UNITARY 代打印服務：只印有商業授權嘅模型（Royalty-Free／CC-BY-SA），唔收上載檔案。按實際打印重量計價：黑色 PETG HK$1.2/g、白色 PLA HK$1.0/g（已包括材料、包裝同該款 STL 授權成本）。香港本地打印，1–2 個工作天報價。",
+    "print_desc": "UNITARY 代打印服務：只印有商業授權嘅模型（Royalty-Free／CC-BY-SA），唔收上載檔案。按實際打印重量計價：黑色 PETG HK$0.6/g、白色 PLA HK$0.5/g（已包括材料、包裝同該款 STL 授權成本）。香港本地打印，1–2 個工作天報價。",
     "print_canonical": "https://unitaryhk.com/print/",
     "upload_title": "落單 — 3D 打印代印落單流程同付款 | UNITARY",
     "upload_desc": "UNITARY 代打印服務落單頁：講明想印咩類型同用途，1–2 個工作天回覆報價（按實際重量計價），用 FPS（轉數快）或者 PayMe 付款，到店自取或者本地送貨。",
@@ -303,12 +303,12 @@
   "_material_cost_ref": "耗材成本明細（內部記錄，唔公開）：~/Documents/HerryMaStudio/耗材成本表.md —— 拓竹 Basic PETG 黑色 ¥179/6 卷 1kg；PolyMaker Panchroma Matte 白色 PLA ¥199/5 × 1kg。",
   "per_gram": {
     "currency": "HKD",
-    "petg": 1.2,
-    "pla": 1.0,
+    "petg": 0.6,
+    "pla": 0.5,
     "includes": [
-      "材料：黑色 PETG 約 HK$0.003/g（拓竹 Basic）、白色 PLA 約 HK$0.004/g（PolyMaker Panchroma Matte 啞光）—— 實際以當批料價為準",
-      "包裝：氣泡袋 + 外盒 + 膠袋",
-      "該款 STL 授權成本（按單購買）"
+      "材料：黑色 PETG 約 HK$0.003/g（拓竹 Basic，¥179/6 卷）、白色 PLA 約 HK$0.004/g（PolyMaker Panchroma Matte 啞光，¥199/5 卷）—— 淘寶/拼多多實際成交價；香港本地代理價約 HK$110–130/kg（HK3DTECH／DTSL／AIO Studio）",
+      "包裝：氣泡袋 + 外盒 + 膠袋（估算每件約 HK$5）",
+      "該款 STL 授權成本（按單購買；CC 授權免費，Royalty-Free 授權費喺報價時計入）"
     ],
     "excludes": [
       "加快（48 小時內）＋50%",
@@ -321,18 +321,18 @@
     "examples": [
       {
         "weight": "50 g",
+        "petg": "HK$30",
+        "pla": "HK$25"
+      },
+      {
+        "weight": "100 g",
         "petg": "HK$60",
         "pla": "HK$50"
       },
       {
-        "weight": "100 g",
+        "weight": "200 g",
         "petg": "HK$120",
         "pla": "HK$100"
-      },
-      {
-        "weight": "200 g",
-        "petg": "HK$240",
-        "pla": "HK$200"
       }
     ]
   },

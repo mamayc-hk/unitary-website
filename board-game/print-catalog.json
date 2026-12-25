@@ -539,12 +539,8 @@
       "downloads": 1268,
       "downloads_note": "Printables 顯示 1268 次下載（查核日期 2026-12-25）",
       "downloads_source": "Printables GraphQL API（print.id=255982 → downloadCount）",
-      "first_batch": true,
-      "box_class": "中盒",
-      "box_size_short": "241×241×71mm",
-      "box_size_mm": "外盒 24.1×24.1×7.0cm（Amazon AEG listing）；24×24×7.1cm（Board Game Almanac）",
-      "box_size_source": "https://www.amazon.com.be/-/en/Alderac-Entertainment-Group-AEG-Cascadia/dp/B093H8RGXX；https://boardgamealmanac.com/games/cascadia",
-      "first_batch_note": "Reddit 原文：廠盒 insert 拆完鉛紙後「no longer accommodates the game components properly」、冇鉛紙就「everything getting jumbled」；1,268 下載係目錄入面中盒 insert 最高。"
+      "first_batch": false,
+      "first_batch_note": "2026-12-25 移出首批（中盒位原定改由 Sky Team，但 Sky Team 授權核實未過 —— 首批暫時 3 款）。保留喺目錄：1,268 下載係目錄入面中盒 insert 最高，隨時可以返首批。Reddit 原文：廠盒 insert 拆完鉛紙後「no longer accommodates the game components properly」、冇鉛紙就「everything getting jumbled」。"
     },
     {
       "id": "printables-514619",
@@ -1475,12 +1471,86 @@
       "downloads": 313,
       "downloads_note": "Printables 顯示 313 次下載（查核日期 2026-12-25；2024-12-19 發佈）",
       "downloads_source": "Printables GraphQL API（print.id=1114464 → downloadCount）",
+      "first_batch": false,
+      "first_batch_note": "2026-12-25 移出首批（細盒位改由 Scout 接替 —— 同作者 Hedgeclipper、同細盒尺寸，但 Scout 2,862 下載需求訊號強過 DSA Boost 313）。Reddit 自製 DSA Boost insert 帖 375 upvotes，留言追住要 STL 檔 —— 需求明確；而家有 CC BY 可商用檔可以直接印。註：DSA 基礎版 insert（model 147667）係 CC BY-NC 不可商用，已剔除。"
+    },
+    {
+      "id": "printables-220978",
+      "name": "Scout Card Game Insert",
+      "source_platform": "Printables",
+      "source_url": "https://www.printables.com/model/220978",
+      "license_type": "CC BY 4.0",
+      "license_kind": "CC-BY-SA",
+      "licence_note": "標作者 + 連結授權；CC BY 唔使 share-alike，改咗尺寸都唔使開源。Printables API 核實為 Creative Commons — Attribution（license id=1，同作者另一款 DSA Boost insert 同一授權記錄為 CC BY 4.0）。",
+      "license_cost_note": "",
+      "size_mm": null,
+      "grams_estimate": 70,
+      "grams_range": "50–90",
+      "grams_flag": "推算範圍（同類細盒未切片）",
+      "grams_note": "按盒尺寸推算：Oink 細盒（內下盒 102.5×59.5mm，同 Startups 內盒 103×58.5mm 幾乎一樣），而 Startups insert 估算 60g；Scout insert 多咗 token 分格（scout/score/first player token 各有位），推算 50–90g，未切片實測；報價前會先切片稱重。",
+      "design_note": "Scout（Oink Games 細盒卡牌遊戲；Amazon.co.uk listing 標「Nominated For Game Of The Year」）—— 卡牌＋token 全收納，盒蓋可以閂埋",
+      "status": "verified",
+      "citation": {
+        "md_file": "（本檔 2026-12-25 新增）",
+        "md_row_no": null,
+        "md_section": "2.1 桌遊收納 insert（首批 2026-12-25 第二次修訂）",
+        "source_cell": "Printables GraphQL API print.id=220978 查核 license/author/downloadCount"
+      },
+      "category": "insert",
+      "author": "Hedgeclipper_288051",
+      "author_source": "Printables GraphQL API（print.id=220978 → user.handle）",
+      "api_license": "Creative Commons — Attribution",
+      "api_license_id": "1",
+      "attribution_text": "設計：Hedgeclipper_288051（來源：Printables，CC BY 4.0）",
+      "kind": "licensed",
+      "attribution_line": "Design: Hedgeclipper_288051 / Scout Card Game Insert / License: CC BY 4.0 / https://www.printables.com/model/220978",
+      "can_modify": true,
+      "downloads": 2862,
+      "downloads_note": "Printables 顯示 2,862 次下載（查核日期 2026-12-25）",
+      "downloads_source": "Printables GraphQL API（print.id=220978 → downloadCount）",
       "first_batch": true,
       "box_class": "細盒",
-      "box_size_short": "115×65×40mm",
-      "box_size_mm": "外盒 115×65×40mm（Hachette Boardgames UK 官方分銷頁）；內下盒 103×59mm（模型頁作者卡尺實測）",
-      "box_size_source": "https://www.hachetteboardgames.co.uk/shop/ok-dsb-deep-sea-adventure-boost-1931；https://www.printables.com/model/1114464（描述：Inside of lower box 103mm x 59mm）",
-      "first_batch_note": "Reddit 自製 DSA Boost insert 帖 375 upvotes，留言追住要 STL 檔 —— 需求明確；而家有 CC BY 可商用檔可以直接印。註：DSA 基礎版 insert（model 147667）係 CC BY-NC 不可商用，已剔除。"
+      "box_size_short": "109×66×36mm",
+      "box_size_mm": "外盒 109.2×66×35.6mm（Amazon.co.uk 官方 listing Product Dimensions 10.92×6.6×3.56cm）；內下盒 102.5×59.5mm（模型頁作者卡尺實測）",
+      "box_size_source": "https://www.amazon.co.uk/Oink-Games-Scout/dp/B09Q99T87T；https://www.printables.com/model/220978（描述：Inside of lower box 102.5mm x 59.5mm）",
+      "first_batch_note": "「Oink 新出遊戲」位嘅替代款（誠實註明）：Oink 2025–2026 新作（ループする40／カブラン／ばれたま／マジカルインサイダー／Wriggle Roulette／Tropichaos）查過 Printables／Cults3D／MyMiniFactory 都未有人做 insert —— 冇模型就唔上架。可商用 insert 而有嘅 Oink 款入面，Scout 需求最高（2,862⬇，CC BY 可商用；Maskmen insert 係 CC BY-NC 不可商用已剔除）。"
+    },
+    {
+      "id": "printables-805423",
+      "name": "Sky Team Insert + Removable tray",
+      "source_platform": "Printables",
+      "source_url": "https://www.printables.com/model/805423",
+      "license_type": "CC BY-NC-SA（API：Attribution — Noncommercial — Share Alike）",
+      "license_kind": null,
+      "licence_note": "⚠️ 不可商用（Noncommercial）—— 呢個模型唔可以印住賣。2026-12-25 調查：Printables 全部 Sky Team insert 經官方 API 核實都係 Noncommercial（805423 Kali 3,560⬇、644293 sgnurf 883⬇、1093512/1218518 Ivanovtae 459⬇、1051964 PatrickR、1529924 MoxieMan）；MakerWorld 1249815（Svafnir，3.1k⬇）係 Ivanovtae NC-SA 原作嘅 remix，衍生作品同樣受 NC 限制；Cults3D／MyMiniFactory 未搵到可商用授權版。未搵到可商用模型之前唔會上架印。",
+      "license_cost_note": "",
+      "size_mm": null,
+      "grams_estimate": null,
+      "grams_note": "未有可商用模型，唔會估克重；有授權乾淨嘅模型先會切片估算。",
+      "design_note": "Sky Team（Luc Rémond & Maxime Vachart，2023；Spiel des Jahres 2024 得獎；2 人合作）—— 目標中盒位，等可商用模型",
+      "status": "pending_verification",
+      "citation": {
+        "md_file": "（本檔 2026-12-25 新增）",
+        "md_row_no": null,
+        "md_section": "2.1 桌遊收納 insert（首批 2026-12-25 第二次修訂）",
+        "source_cell": "Printables GraphQL API print.id=805423/644293/1093512/1218518/1051964/1529924 逐一查核 license"
+      },
+      "category": "insert",
+      "author": "Kali",
+      "author_source": "Printables GraphQL API（print.id=805423 → user.handle）",
+      "api_license": "Creative Commons — Attribution — Noncommercial — Share Alike",
+      "attribution_text": "設計：Kali（來源：Printables，CC BY-NC-SA —— 不可商用）",
+      "kind": "blocked",
+      "can_modify": false,
+      "downloads": 3560,
+      "downloads_note": "Printables 顯示 3,560 次下載（查核日期 2026-12-25）—— 下載高但授權不可商用，唔會上架",
+      "downloads_source": "Printables GraphQL API（print.id=805423 → downloadCount）",
+      "first_batch": false,
+      "box_class": "中盒",
+      "box_size_short": "255×185×50mm",
+      "box_size_mm": "外盒 255×185×50mm（Hachette Boardgames US 7.28×10.04×1.97 吋；Made in Camelot 255×185×50mm；Hachette Canada 25.5×18.5×5.0cm）",
+      "box_size_source": "https://www.hachetteboardgames.com/products/sky-team；https://madeincamelot.co.uk/products/sky-team",
+      "first_batch_note": "2026-12-25 調查結論：冇可商用授權嘅 Sky Team insert → 標 pending、唔入首批、唔好上架。需求證據好足（SdJ 2024 得獎＋最高下載款 3,560⬇），一有可商用授權版本即刻補做中盒位。"
     }
   ],
   "_extractor": "board-game/scripts/extract_print_catalog.py（由 ObsidianVault 研究檔抽取）",
@@ -1510,8 +1580,8 @@
   "_downloads_ranking": {
     "checked": "2026-12-25",
     "source": "Printables 官方 GraphQL API（print(id){ downloadCount }，alias batch 查核）",
-    "price_per_gram_hkd": 1.2,
-    "total_items": 42,
+    "price_per_gram_hkd": 0.6,
+    "total_items": 45,
     "with_downloads": 37,
     "without_downloads": 5,
     "without_downloads_reason": "5 款非 Printables 平台（Cults3D，頁面畀 Cloudflare 擋）、0 款 Printables API 查唔到",
@@ -1521,7 +1591,7 @@
         "name": "Print in Place Dice Tower",
         "downloads": 5590,
         "grams_estimate": 180,
-        "price_hkd": 216,
+        "price_hkd": 108,
         "category": "dice",
         "source_url": "https://www.printables.com/model/291921"
       },
@@ -1529,7 +1599,7 @@
         "name": "Dice Tower - 2026 update",
         "downloads": 3409,
         "grams_estimate": 170,
-        "price_hkd": 204,
+        "price_hkd": 102,
         "category": "dice",
         "source_url": "https://www.printables.com/model/170817"
       },
@@ -1537,7 +1607,7 @@
         "name": "Cthulhu Dice Tower",
         "downloads": 3393,
         "grams_estimate": 180,
-        "price_hkd": 216,
+        "price_hkd": 108,
         "category": "dice",
         "source_url": "https://www.printables.com/model/4946"
       },
@@ -1545,7 +1615,7 @@
         "name": "D20 Slot Machine Dice Tower",
         "downloads": 2106,
         "grams_estimate": 150,
-        "price_hkd": 180,
+        "price_hkd": 90,
         "category": "dice",
         "source_url": "https://www.printables.com/model/863767"
       },
@@ -1553,7 +1623,7 @@
         "name": "Deck and Dice Box",
         "downloads": 1795,
         "grams_estimate": 120,
-        "price_hkd": 144,
+        "price_hkd": 72,
         "category": "dice",
         "source_url": "https://www.printables.com/model/204083"
       },
@@ -1561,7 +1631,7 @@
         "name": "Deck Box (60 and 100 cards)",
         "downloads": 1693,
         "grams_estimate": 50,
-        "price_hkd": 60,
+        "price_hkd": 30,
         "category": "卡牌托",
         "source_url": "https://www.printables.com/model/205011"
       },
@@ -1569,7 +1639,7 @@
         "name": "Root - Board Game Organizer (up to Marauders)",
         "downloads": 1495,
         "grams_estimate": 320,
-        "price_hkd": 384,
+        "price_hkd": 192,
         "category": "insert",
         "source_url": "https://www.printables.com/model/271097"
       },
@@ -1577,7 +1647,7 @@
         "name": "Flamecraft Board Game Organizer/Insert",
         "downloads": 1349,
         "grams_estimate": 350,
-        "price_hkd": 420,
+        "price_hkd": 210,
         "category": "insert",
         "source_url": "https://www.printables.com/model/514619"
       },
@@ -1585,7 +1655,7 @@
         "name": "Cascadia Board Game Insert Remix",
         "downloads": 1268,
         "grams_estimate": 320,
-        "price_hkd": 384,
+        "price_hkd": 192,
         "category": "insert",
         "source_url": "https://www.printables.com/model/255982"
       },
@@ -1593,11 +1663,12 @@
         "name": "Gotik Dice Tower",
         "downloads": 1252,
         "grams_estimate": 180,
-        "price_hkd": 216,
+        "price_hkd": 108,
         "category": "dice",
         "source_url": "https://www.printables.com/model/862952"
       }
-    ]
+    ],
+    "price_note": "price_hkd = grams_estimate × 0.6（黑色 PETG 每克價，2026-12-25 由 1.2 下調，單一真相源 = print-service.json per_gram.petg）"
   },
   "_grams_audit": {
     "checked": "2026-12-25",
