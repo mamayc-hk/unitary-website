@@ -1697,12 +1697,29 @@ def _form_cta(ps, label, pending_label, pending_note, cls='pcta'):
 
 
 def _payment_placeholder(ps):
-    """收款資料待填區塊：FPS identifier / PayMe code + 「QR 圖待上載」"""
-    ph = ps['payment']['placeholder']
-    return ('<div class="pending">⚠️ <strong>' + escape_html(ps['payment']['placeholder_label']) + '</strong>'
-            '<br>FPS identifier：<code>' + escape_html(ph['fps_identifier']) + '</code><br>'
-            'PayMe code：<code>' + escape_html(ph['payme_code']) + '</code><br>'
-            + escape_html(ph['qr_note']) + '</div>')
+    """收款資料區塊：FPS 只公開 ID（唔公開帳號）；PayMe 限時碼只喺報價 email 提供。"""
+    pay = ps['payment']
+    fps = next((m for m in pay['methods'] if m.get('id') == 'fps'), {})
+    pm = next((m for m in pay['methods'] if m.get('id') == 'payme'), {})
+    fp = fps.get('public') or {}
+    pp = pm.get('public') or {}
+    out = ['<div class="pending" style="font-size:.86rem;color:#4B5563;background:#F9FAFB;'
+           'border:1px solid #E5E7EB;border-radius:8px;padding:12px 14px;line-height:1.7">']
+    if fp.get('fps_id'):
+        bits = '輸入 FPS ID <code style="background:#fff;border:1px solid #E5E7EB;border-radius:4px;'
+        bits += 'padding:1px 6px">' + escape_html(fp['fps_id']) + '</code>'
+        if fp.get('payee_name'):
+            bits += '（收款人：' + escape_html(fp['payee_name']) + '）'
+        if fp.get('bank'):
+            bits += '，銀行：' + escape_html(fp['bank'])
+        bits += '，再填金額同你嘅落單名備註。'
+        out.append('<p style="margin:0 0 6px"><strong>⚡ FPS（轉數快）</strong>：' + bits + '</p>')
+    if pp.get('code_note'):
+        out.append('<p style="margin:0 0 6px"><strong>📱 PayMe</strong>：' + escape_html(pp['code_note']) + '</p>')
+    if fp.get('note'):
+        out.append('<p style="margin:0;color:#6B7280;font-size:.82rem">' + escape_html(fp['note']) + '</p>')
+    out.append('</div>')
+    return ''.join(out)
 
 
 def render_print_page(ps):
