@@ -495,32 +495,28 @@ def main():
     if r2.returncode != 0:
         fail(st, 6, f"push gh-pages 失敗：{r2.stderr[-300:]}")
 
-    # 驗證（90 秒預算；未生效 = PENDING 警告，唔算失敗）
+    # 驗證：local 生成檔 byte hash vs 線上頁面（100 秒預算；未生效 = PENDING 警告，唔算失敗）
     verify = "PENDING"
-    page_urls = [f"{SITE}/print/"]
+    targets = [(REPO / "print" / "index.html", f"{SITE}/print/")]
     for slug in re.findall(r"文章 (\S+) 更新", "；".join(changes)):
-        page_urls.append(f"{SITE}/post/{slug}.html")
+        targets.append((REPO / "post" / f"{slug}.html", f"{SITE}/post/{slug}.html"))
     for gid in re.findall(r"遊戲 (\S+) 內文更新", "；".join(changes)):
-        page_urls.append(f"{SITE}/board-game/{gid}.html")
-    gone_names = [n for n in markers.get("gone", []) if n]
-    blurb_marks = [_esc(b) for b in markers.get("blurbs", []) if b]
-    gone_marks = [_esc(n) for n in gone_names]
-    for _ in range(4):
-        time.sleep(22)
+        targets.append((REPO / "board-game" / f"{gid}.html", f"{SITE}/board-game/{gid}.html"))
+    for _ in range(5):
+        time.sleep(20)
         try:
             ok_all = True
-            pages = {}
-            for u in page_urls:
-                with urllib.request.urlopen(u, timeout=20) as resp:
-                    pages[u] = resp.read().decode("utf-8", "replace")
-            m_ = re.search(r'可印模型目錄(.|\n)*?授權類別點睇', pages.get(page_urls[0], ""), re.S)
-            cat_html = m_.group(0) if m_ else pages.get(page_urls[0], "")
-            for mk in blurb_marks:
-                if mk not in cat_html:
+            for f, u in targets:
+                if not f.exists():
+                    continue
+                want = hashlib.sha256(f.read_bytes()).hexdigest()
+                req = urllib.request.Request(u, headers={"User-Agent": "unitary-sync/1.0",
+                                                         "Cache-Control": "no-cache"})
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    got = hashlib.sha256(resp.read()).hexdigest()
+                if want != got:
                     ok_all = False
-            for nm in gone_marks:
-                if nm in cat_html:
-                    ok_all = False
+                    break
             if ok_all:
                 verify = "OK"
                 break
