@@ -2145,7 +2145,7 @@ def render_print_catalog_block(ps):
                       '<td>' + escape_html(str(it.get('name') or '')) + '</td>'
                       '<td class="num">⬇ ' + format(it['downloads'], ',') + '</td>'
                       '<td class="num">' + (str(g_) + ' g' if g_ else '—') + '</td>'
-                      '<td class="num">' + (('≈ HK$' + str(finished_price(ps, g_)))
+                      '<td class="num">' + (('≈ HK$' + str(item_price(ps, it)))
                                             if g_ else '—') + '</td></tr>')
     rank_html = ''
     if rank_rows:
