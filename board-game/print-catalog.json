@@ -539,8 +539,9 @@
       "downloads": 1268,
       "downloads_note": "Printables 顯示 1268 次下載（查核日期 2026-12-25）",
       "downloads_source": "Printables GraphQL API（print.id=255982 → downloadCount）",
-      "first_batch": false,
-      "first_batch_note": "2026-12-25 移出首批（中盒位原定改由 Sky Team，但 Sky Team 授權核實未過 —— 首批暫時 3 款）。保留喺目錄：1,268 下載係目錄入面中盒 insert 最高，隨時可以返首批。Reddit 原文：廠盒 insert 拆完鉛紙後「no longer accommodates the game components properly」、冇鉛紙就「everything getting jumbled」。"
+      "first_batch": true,
+      "first_batch_note": "首批中盒款。CC BY-SA remix：出處須同時列原作＋remix 作者（share-alike：改版要同授權公開）。克重推算未實測，售價按成品計。",
+      "box_class": "中"
     },
     {
       "id": "printables-514619",
@@ -1696,6 +1697,11 @@
       "printables-255982",
       "printables-271097"
     ],
-    "note": "大盒揀 Root 而唔係 Terraforming Mars（913 下載，GPL v2）：Root 兩款可商用 insert 合共 1,976 下載更高。"
+    "note": "大盒揀 Root 而唔係 Terraforming Mars（913 下載，GPL v2）：Root 兩款可商用 insert 合共 1,976 下載更高。",
+    "mid_box": {
+      "game": "Cascadia",
+      "model": "Cascadia Board Game Insert Remix",
+      "note": "2026-12-25 Herry 揀選"
+    }
   }
 }
