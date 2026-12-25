@@ -1857,10 +1857,16 @@ def _unit_rate(ps):
                  else (pg.get('pla') if pg.get('pla') is not None else 0.6))
 
 
-def finished_price(it):
+def finished_price(ps, grams):
+    """成品售價 = grams_estimate × 內部每克價，四捨五入到整數 HK$。"""
+    return int(float(grams) * _unit_rate(ps) + 0.5)
+
+def item_price(ps, it):
+    """price_override 優先（Herry 拍板價），否則克重 × 每克價。"""
     _ov = it.get('price_override')
     if _ov:
         return int(round(float(_ov)))
+    return finished_price(ps, int(it.get('grams_estimate') or 0))
     """成品售價 = grams_estimate × 內部每克價，四捨五入到整數 HK$。"""
     return int(float(grams) * _unit_rate(ps) + 0.5)
 
@@ -2049,7 +2055,7 @@ def render_print_catalog_block(ps):
         if verified and it.get('grams_estimate'):
             price = ('<div class="f">售價（按成品計，估算）</div>'
                      '<div class="v ok" style="font-weight:700">≈ HK$'
-                     + str(finished_price(ps, int(it['grams_estimate']))) + '</div>')
+                     + str(item_price(ps, it)) + '</div>')
         if verified and it.get('grams_note'):
             grams += ('<div class="f">克重備註</div><div class="v">'
                       + escape_html(it['grams_note']) + '</div>')
@@ -2156,7 +2162,7 @@ def render_print_catalog_block(ps):
         for it in fb_items:
             # 售價 = grams_estimate × 內部每克價（四捨五入）；有推算範圍就照列出標明未實測
             if it.get('grams_estimate'):
-                price_txt = ('≈ HK$' + str(finished_price(ps, int(it['grams_estimate'])))
+                price_txt = ('≈ HK$' + str(item_price(ps, it))
                              + (('（推算 ' + str(it['grams_range']) + ' g，未實測）')
                                 if it.get('grams_range') else ''))
             else:
@@ -2278,7 +2284,7 @@ def render_print_page(ps):
         offers.append({
             '@type': 'Offer',
             'name': str(it.get('name') or '') + ' 代打印（成品售價，估算）',
-            'price': str(finished_price(ps, int(it['grams_estimate']))),
+            'price': str(item_price(ps, it)),
             'priceCurrency': cur,
             'availability': 'https://schema.org/InStock',
             'url': seo['print_canonical'],
