@@ -471,7 +471,8 @@ def main():
     for ln in (r.stdout or "").split("\n"):
         if ln.strip():
             staged.append(ln[3:].strip().strip('"'))
-    if not staged and not changes:
+    if not changes:
+        # 冇實際改動（得 ?v= cache-bust 之類 churn）→ 唔出空 commit
         st["last_inputs_sha"] = sig
         st["fail_streak"] = 0
         save_state(st)
