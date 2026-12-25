@@ -1898,6 +1898,8 @@ def render_print_catalog_block(ps):
                 + badge(it)
                 + src
                 + cell(it, 'license_type', '授權類型', 'v ok')
+                + ('' if it.get('can_modify', True) else
+                   cell(it, 'modification_note', '改編限制', 'v warn'))
                 + size + grams + price
                 + cell(it, 'design_note', '用途／設計重點')
                 + cost + attr + '</div>')

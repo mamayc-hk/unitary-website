@@ -1298,34 +1298,6 @@
       "can_modify": false,
       "badge": "可商用・不可改尺寸（只可原樣印）",
       "modification_note": "呢個授權禁止改編，所以唔可以為客人改尺寸；只能原樣印。"
-    },
-    {
-      "id": "cults3d-board-game-toy-coins",
-      "name": "Board Game / Toy Coins",
-      "source_platform": "Cults3D",
-      "source_url": "https://cults3d.com/en/3d-model/game/board-game-toy-coins",
-      "license_type": "CULTS PU",
-      "license_kind": "Royalty-Free",
-      "licence_note": "依原平台授權書，唔准改圖（md §1 CULTS CU-ND 欄）；授權費會包喺報價入面，客人付款之後我哋先去買。",
-      "license_cost_note": "作者 deemoss 有「COMMERCIAL LICENSE for ALL my MODELS」US$1.07 + <https://cults3d.com/en/3d-model/various/commercial-license-for-all-my-models>",
-      "size_mm": null,
-      "grams_estimate": 60,
-      "design_note": "桌遊代用金幣",
-      "status": "verified",
-      "citation": {
-        "md_file": "2026-12-25-代打印-可商用模型清單.md",
-        "md_line": 116,
-        "md_row_no": 41,
-        "md_section": "2.6 Cults3D / MyMiniFactory / Thangs 可商用補充（4 個）",
-        "source_cell": "Cults3D [board-game-toy-coins](https://cults3d.com/en/3d-model/game/board-game-toy-coins)"
-      },
-      "category": "cults3d",
-      "kind": "licensed",
-      "author": "deemoss",
-      "author_source": "研究檔 §2 第 41 項（授權欄：作者 deemoss）",
-      "attribution_text": "設計：deemoss（來源：Cults3D，CULTS PU）",
-      "attribution_line": "Design: deemoss / Board Game / Toy Coins / License: CULTS PU / https://cults3d.com/en/3d-model/game/board-game-toy-coins",
-      "can_modify": true
     }
   ],
   "_extractor": "board-game/scripts/extract_print_catalog.py（由 ObsidianVault 研究檔抽取）",
@@ -1339,8 +1311,10 @@
   "_license_audit": {
     "checked": "2026-12-25",
     "total_before": 43,
-    "total_now": 43,
-    "removed_personal_use": [],
+    "total_now": 42,
+    "removed_personal_use": [
+      "Board Game / Toy Coins"
+    ],
     "no_derivatives": [
       "The Quacks of Quedlinburg MEGA BOX｜Board Game Organizer",
       "Odd Dice Pack ROYALTY FREE VERSION",

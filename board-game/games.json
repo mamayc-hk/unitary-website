@@ -86,7 +86,14 @@
         "catan"
       ],
       "hero_image": "assets/images/bohnanza-hero.jpg",
-      "published": false
+      "published": false,
+      "ai_facts": {
+        "one_line_play": "種豆、交易、收割豆田，賺最多金幣就贏；手牌順序鎖死，逼你不停同其他玩家交易。",
+        "age": null,
+        "cards": "每局 5 張手牌（牌序鎖死）＋豆卡牌庫；牌數未載明",
+        "card_size": null,
+        "app": null
+      }
     },
     {
       "id": "camel-up",
@@ -145,7 +152,14 @@
         "manila"
       ],
       "hero_image": "assets/images/camel-up-hero.jpg",
-      "published": false
+      "published": false,
+      "ai_facts": {
+        "one_line_play": "五隻駱駝喺埃及沙漠賽跑，玩家落注賭邊隻贏；後面嘅駱駝會疊羅漢，隨時反轉。",
+        "age": null,
+        "cards": "終點賽果牌 10 張（5 隻駱駝各 2 張）＋觀眾圖板 5 塊",
+        "card_size": null,
+        "app": null
+      }
     },
     {
       "id": "take-time",
@@ -244,7 +258,14 @@
           "alt_label": "背面 SVG",
           "alt_url": "../downloads/take-time-aid-back.svg"
         }
-      ]
+      ],
+      "ai_facts": {
+        "one_line_play": "先討論、再沉默出牌：每回合大家傾完計就閉嘴秘密出牌，靠默契砌啱時鐘圖版嘅數值。",
+        "age": "10 歲以上",
+        "cards": "24 張牌（12 張月牌 Lunar ＋ 12 張日牌 Solar），每次派 12 張",
+        "card_size": null,
+        "app": "內容冇提到 App；規則只用實體牌、實體時鐘圖版同實體標記"
+      }
     },
     {
       "id": "spots",
@@ -296,7 +317,14 @@
         "dnup"
       ],
       "hero_image": "assets/images/spots-hero.jpg",
-      "published": false
+      "published": false,
+      "ai_facts": {
+        "one_line_play": "擲骰落喺狗卡上完成訓練；擲唔落嘅骰埋入院院，累計過 7 就爆，turn 即刻完。",
+        "age": "4 歲以上（簡單版變體）",
+        "cards": "狗牌（每人 2 張起）＋ Trick Tile 22 張（首局用 6 張，其餘 16 張進階先用）",
+        "card_size": null,
+        "app": null
+      }
     },
     {
       "id": "catan",
@@ -356,7 +384,14 @@
         "project-l"
       ],
       "hero_image": "assets/images/catan-hero.jpg",
-      "published": false
+      "published": false,
+      "ai_facts": {
+        "one_line_play": "擲骰產資源、互相交易、建道路同村莊搶分；擲到 7 就觸發盜賊，先到 10 分贏。",
+        "age": null,
+        "cards": "發展卡 5 種（每局揀 7 張）；手上牌超過 7 張要丟一半",
+        "card_size": null,
+        "app": null
+      }
     },
     {
       "id": "project-l",
@@ -411,7 +446,14 @@
         "seti"
       ],
       "hero_image": "assets/images/project-l-hero.jpg",
-      "published": false
+      "published": false,
+      "ai_facts": {
+        "one_line_play": "收集 L 形、T 形等 polyomino 碎片，用有限嘅 3×3 空間砌到拼圖卡指定形狀。",
+        "age": null,
+        "cards": "每人 4 張拼圖卡（2 張 1 級、1 張 2 級、1 張 3 級）＋ 碎片塊",
+        "card_size": null,
+        "app": null
+      }
     },
     {
       "id": "dnup",
@@ -464,7 +506,14 @@
         "spots"
       ],
       "hero_image": "assets/images/dnup-hero.jpg",
-      "published": false
+      "published": false,
+      "ai_facts": {
+        "one_line_play": "出牌配對上下端數字，快啲清空手牌就贏；仲可以 Revolve 成把手牌反轉。",
+        "age": null,
+        "cards": "每人 5 張牌（2-3 人改 6 張），共用一個牌庫",
+        "card_size": null,
+        "app": null
+      }
     },
     {
       "id": "manila",
@@ -518,7 +567,14 @@
         "bohnanza"
       ],
       "hero_image": "assets/images/manila-hero.jpg",
-      "published": false
+      "published": false,
+      "ai_facts": {
+        "one_line_play": "競投船長、喺 6 個職位放工人、買股票；合法入貨定走私，睇航海結果賺定蝕。",
+        "age": null,
+        "cards": "內容冇提到卡牌；用 3 隻工人、3 種股票同 30 元起始資金",
+        "card_size": null,
+        "app": null
+      }
     },
     {
       "id": "seti",
@@ -573,7 +629,14 @@
         "manila"
       ],
       "hero_image": "assets/images/seti-hero.jpg",
-      "published": false
+      "published": false,
+      "ai_facts": {
+        "one_line_play": "喺自己嘅 Mothership 板規劃 5 回合行動：發訊號、探行星、收數據、升技術。",
+        "age": null,
+        "cards": "外星文明卡 5 疊 ＋ 每個行星區 1-3 張行星卡",
+        "card_size": null,
+        "app": "單人場用實體自動機對手（Automa），唔係 App"
+      }
     },
     {
       "id": "hitster",
@@ -622,7 +685,14 @@
         "繁中",
         "ENG",
         "荷蘭文"
-      ]
+      ],
+      "ai_facts": {
+        "one_line_play": "播一首歌，你估佢係邊年出，插喺自己嘅年份時間線；估唔中可以跳過。",
+        "age": "16 歲以上",
+        "cards": "每首歌 1 張 QR code 音樂牌，一盒收錄幾百首",
+        "card_size": null,
+        "app": "需要官方 Hitster App（掃卡上 QR code 播歌）；冇卡牌就玩唔到，免費版只播短 clip"
+      }
     }
   ],
   "metadata": {
