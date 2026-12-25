@@ -70,7 +70,8 @@
       "can_modify": true,
       "downloads": 1693,
       "downloads_note": "Printables 顯示 1693 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=205011 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=205011 → downloadCount）",
+      "sort_order": 5
     },
     {
       "id": "printables-590689",
@@ -103,7 +104,8 @@
       "can_modify": true,
       "downloads": 296,
       "downloads_note": "Printables 顯示 296 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=590689 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=590689 → downloadCount）",
+      "sort_order": 6
     },
     {
       "id": "printables-436340",
@@ -136,7 +138,8 @@
       "can_modify": true,
       "downloads": 224,
       "downloads_note": "Printables 顯示 224 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=436340 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=436340 → downloadCount）",
+      "sort_order": 7
     },
     {
       "id": "printables-762932",
@@ -169,7 +172,8 @@
       "can_modify": true,
       "downloads": 187,
       "downloads_note": "Printables 顯示 187 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=762932 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=762932 → downloadCount）",
+      "sort_order": 8
     },
     {
       "id": "printables-679611",
@@ -202,7 +206,8 @@
       "can_modify": true,
       "downloads": 33,
       "downloads_note": "Printables 顯示 33 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=679611 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=679611 → downloadCount）",
+      "sort_order": 9
     },
     {
       "id": "printables-730507",
@@ -235,7 +240,8 @@
       "can_modify": true,
       "downloads": 185,
       "downloads_note": "Printables 顯示 185 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=730507 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=730507 → downloadCount）",
+      "sort_order": 10
     },
     {
       "id": "printables-728259",
@@ -268,7 +274,8 @@
       "can_modify": true,
       "downloads": 98,
       "downloads_note": "Printables 顯示 98 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=728259 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=728259 → downloadCount）",
+      "sort_order": 11
     },
     {
       "id": "printables-1266983",
@@ -301,7 +308,8 @@
       "can_modify": true,
       "downloads": 45,
       "downloads_note": "Printables 顯示 45 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=1266983 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=1266983 → downloadCount）",
+      "sort_order": 12
     },
     {
       "id": "printables-1388624",
@@ -334,7 +342,8 @@
       "can_modify": true,
       "downloads": 105,
       "downloads_note": "Printables 顯示 105 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=1388624 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=1388624 → downloadCount）",
+      "sort_order": 13
     },
     {
       "id": "printables-704230",
@@ -367,7 +376,8 @@
       "can_modify": true,
       "downloads": 84,
       "downloads_note": "Printables 顯示 84 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=704230 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=704230 → downloadCount）",
+      "sort_order": 14
     },
     {
       "id": "printables-1077604",
@@ -400,7 +410,8 @@
       "can_modify": true,
       "downloads": 210,
       "downloads_note": "Printables 顯示 210 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=1077604 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=1077604 → downloadCount）",
+      "sort_order": 15
     },
     {
       "id": "printables-271097",
@@ -439,7 +450,8 @@
       "box_size_short": "286×248×76mm",
       "box_size_mm": "外盒 11.25×9.75×3 吋（Noble Knight，≈286×248×76mm）；內盒 279×215×68mm（stinovlas Root insert 模型頁實測）",
       "box_size_source": "https://www.nobleknight.com/P/2147733378/Root---A-Game-of-Woodland-Might-and-Right；https://www.printables.com/model/767646（描述：Inner box dimensions [215mm, 279mm, 68mm]）",
-      "first_batch_note": "多派系配件爆多 —— Reddit r/rootgame 原文「Imagine sorting through 23+ baggies」；Root 兩款可商用 insert 合共 1,976 下載（1,495＋481），係目錄入面大盒 insert 最高需求。"
+      "first_batch_note": "多派系配件爆多 —— Reddit r/rootgame 原文「Imagine sorting through 23+ baggies」；Root 兩款可商用 insert 合共 1,976 下載（1,495＋481），係目錄入面大盒 insert 最高需求。",
+      "sort_order": 3
     },
     {
       "id": "printables-721268",
@@ -472,7 +484,8 @@
       "can_modify": true,
       "downloads": 913,
       "downloads_note": "Printables 顯示 913 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=721268 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=721268 → downloadCount）",
+      "sort_order": 16
     },
     {
       "id": "printables-441134",
@@ -505,7 +518,8 @@
       "can_modify": true,
       "downloads": 454,
       "downloads_note": "Printables 顯示 454 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=441134 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=441134 → downloadCount）",
+      "sort_order": 17
     },
     {
       "id": "printables-255982",
@@ -541,7 +555,8 @@
       "downloads_source": "Printables GraphQL API（print.id=255982 → downloadCount）",
       "first_batch": true,
       "first_batch_note": "首批中盒款（2026-12-25 揀選）。CC BY 4.0：可商用，出處列作者即可。克重推算未實測（約 320g），售價按成品計。",
-      "box_class": "中"
+      "box_class": "中",
+      "sort_order": 2
     },
     {
       "id": "printables-514619",
@@ -574,7 +589,8 @@
       "can_modify": true,
       "downloads": 1349,
       "downloads_note": "Printables 顯示 1349 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=514619 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=514619 → downloadCount）",
+      "sort_order": 18
     },
     {
       "id": "printables-767646",
@@ -607,7 +623,8 @@
       "can_modify": true,
       "downloads": 481,
       "downloads_note": "Printables 顯示 481 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=767646 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=767646 → downloadCount）",
+      "sort_order": 19
     },
     {
       "id": "cults3d-the-quacks-of-quedlinburg-mega-box-board-game-organizer-complete-organizer",
@@ -639,7 +656,8 @@
       "badge": "可商用・不可改尺寸（只可原樣印）",
       "modification_note": "呢個授權禁止改編，所以唔可以為客人改尺寸；只能原樣印。",
       "downloads": null,
-      "downloads_note": "Cults3D 平台模型，冇 Printables 下載數（Printables 查核日期 2026-12-25）"
+      "downloads_note": "Cults3D 平台模型，冇 Printables 下載數（Printables 查核日期 2026-12-25）",
+      "sort_order": 20
     },
     {
       "id": "printables-934802",
@@ -681,7 +699,8 @@
       "box_size_short": "110×65×38mm",
       "box_size_mm": "外盒 110×65×38mm；內盒 103×58.5×34mm（模型頁作者實測）",
       "box_size_source": "https://www.amazon.com.be/-/en/Oink-Games-Startups-English-Box/dp/B06XGCPMJ4；https://www.printables.com/model/934802（描述：Inner box dimensions [103mm, 58.5mm, 34mm]）",
-      "first_batch_note": "細盒細卡零收納 —— Reddit 買家原文「The original game box is so tightly packed you'd never be able to fit sleeved cards in」；362 下載＋Etsy 有人賣實體 organizer，細盒一樣有人肯為收納付費。"
+      "first_batch_note": "細盒細卡零收納 —— Reddit 買家原文「The original game box is so tightly packed you'd never be able to fit sleeved cards in」；362 下載＋Etsy 有人賣實體 organizer，細盒一樣有人肯為收納付費。",
+      "sort_order": 1
     },
     {
       "id": "printables-157358",
@@ -714,7 +733,8 @@
       "can_modify": true,
       "downloads": 265,
       "downloads_note": "Printables 顯示 265 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=157358 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=157358 → downloadCount）",
+      "sort_order": 21
     },
     {
       "id": "printables-566513",
@@ -747,7 +767,8 @@
       "can_modify": true,
       "downloads": 112,
       "downloads_note": "Printables 顯示 112 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=566513 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=566513 → downloadCount）",
+      "sort_order": 22
     },
     {
       "id": "printables-548759",
@@ -780,7 +801,8 @@
       "can_modify": true,
       "downloads": 232,
       "downloads_note": "Printables 顯示 232 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=548759 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=548759 → downloadCount）",
+      "sort_order": 23
     },
     {
       "id": "printables-985016",
@@ -813,7 +835,8 @@
       "can_modify": true,
       "downloads": 62,
       "downloads_note": "Printables 顯示 62 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=985016 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=985016 → downloadCount）",
+      "sort_order": 24
     },
     {
       "id": "printables-1408569",
@@ -846,7 +869,8 @@
       "can_modify": true,
       "downloads": 15,
       "downloads_note": "Printables 顯示 15 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=1408569 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=1408569 → downloadCount）",
+      "sort_order": 25
     },
     {
       "id": "printables-1652260",
@@ -879,7 +903,8 @@
       "can_modify": true,
       "downloads": 45,
       "downloads_note": "Printables 顯示 45 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=1652260 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=1652260 → downloadCount）",
+      "sort_order": 26
     },
     {
       "id": "printables-1193386",
@@ -912,7 +937,8 @@
       "can_modify": true,
       "downloads": 96,
       "downloads_note": "Printables 顯示 96 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=1193386 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=1193386 → downloadCount）",
+      "sort_order": 27
     },
     {
       "id": "printables-1680542",
@@ -945,7 +971,8 @@
       "can_modify": true,
       "downloads": 100,
       "downloads_note": "Printables 顯示 100 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=1680542 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=1680542 → downloadCount）",
+      "sort_order": 28
     },
     {
       "id": "printables-1548187",
@@ -978,7 +1005,8 @@
       "can_modify": true,
       "downloads": 29,
       "downloads_note": "Printables 顯示 29 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=1548187 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=1548187 → downloadCount）",
+      "sort_order": 29
     },
     {
       "id": "printables-291921",
@@ -1011,7 +1039,8 @@
       "can_modify": true,
       "downloads": 5590,
       "downloads_note": "Printables 顯示 5590 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=291921 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=291921 → downloadCount）",
+      "sort_order": 30
     },
     {
       "id": "printables-4946",
@@ -1044,7 +1073,8 @@
       "can_modify": true,
       "downloads": 3393,
       "downloads_note": "Printables 顯示 3393 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=4946 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=4946 → downloadCount）",
+      "sort_order": 31
     },
     {
       "id": "printables-863767",
@@ -1077,7 +1107,8 @@
       "can_modify": true,
       "downloads": 2106,
       "downloads_note": "Printables 顯示 2106 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=863767 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=863767 → downloadCount）",
+      "sort_order": 32
     },
     {
       "id": "printables-170817",
@@ -1110,7 +1141,8 @@
       "can_modify": true,
       "downloads": 3409,
       "downloads_note": "Printables 顯示 3409 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=170817 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=170817 → downloadCount）",
+      "sort_order": 33
     },
     {
       "id": "printables-862952",
@@ -1143,7 +1175,8 @@
       "can_modify": true,
       "downloads": 1252,
       "downloads_note": "Printables 顯示 1252 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=862952 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=862952 → downloadCount）",
+      "sort_order": 34
     },
     {
       "id": "printables-557569",
@@ -1176,7 +1209,8 @@
       "can_modify": true,
       "downloads": 1229,
       "downloads_note": "Printables 顯示 1229 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=557569 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=557569 → downloadCount）",
+      "sort_order": 35
     },
     {
       "id": "printables-204083",
@@ -1209,7 +1243,8 @@
       "can_modify": true,
       "downloads": 1795,
       "downloads_note": "Printables 顯示 1795 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=204083 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=204083 → downloadCount）",
+      "sort_order": 36
     },
     {
       "id": "printables-141156",
@@ -1242,7 +1277,8 @@
       "can_modify": true,
       "downloads": 248,
       "downloads_note": "Printables 顯示 248 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=141156 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=141156 → downloadCount）",
+      "sort_order": 37
     },
     {
       "id": "printables-428297",
@@ -1275,7 +1311,8 @@
       "can_modify": true,
       "downloads": 253,
       "downloads_note": "Printables 顯示 253 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=428297 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=428297 → downloadCount）",
+      "sort_order": 38
     },
     {
       "id": "printables-180355",
@@ -1308,7 +1345,8 @@
       "can_modify": true,
       "downloads": 222,
       "downloads_note": "Printables 顯示 222 次下載（查核日期 2026-12-25）",
-      "downloads_source": "Printables GraphQL API（print.id=180355 → downloadCount）"
+      "downloads_source": "Printables GraphQL API（print.id=180355 → downloadCount）",
+      "sort_order": 39
     },
     {
       "id": "cults3d-odd-dice-pack-royalty-free-version",
@@ -1340,7 +1378,8 @@
       "badge": "可商用・不可改尺寸（只可原樣印）",
       "modification_note": "呢個授權禁止改編，所以唔可以為客人改尺寸；只能原樣印。",
       "downloads": null,
-      "downloads_note": "Cults3D 平台模型，冇 Printables 下載數（Printables 查核日期 2026-12-25）"
+      "downloads_note": "Cults3D 平台模型，冇 Printables 下載數（Printables 查核日期 2026-12-25）",
+      "sort_order": 40
     },
     {
       "id": "cults3d-turn-tracker-tokens-mansions-of-madness",
@@ -1372,7 +1411,8 @@
       "badge": "可商用・不可改尺寸（只可原樣印）",
       "modification_note": "呢個授權禁止改編，所以唔可以為客人改尺寸；只能原樣印。",
       "downloads": null,
-      "downloads_note": "Cults3D 平台模型，冇 Printables 下載數（Printables 查核日期 2026-12-25）"
+      "downloads_note": "Cults3D 平台模型，冇 Printables 下載數（Printables 查核日期 2026-12-25）",
+      "sort_order": 41
     },
     {
       "id": "cults3d-ruby-sack-the-quacks-of-quedlinburg",
@@ -1404,7 +1444,8 @@
       "badge": "可商用・不可改尺寸（只可原樣印）",
       "modification_note": "呢個授權禁止改編，所以唔可以為客人改尺寸；只能原樣印。",
       "downloads": null,
-      "downloads_note": "Cults3D 平台模型，冇 Printables 下載數（Printables 查核日期 2026-12-25）"
+      "downloads_note": "Cults3D 平台模型，冇 Printables 下載數（Printables 查核日期 2026-12-25）",
+      "sort_order": 42
     },
     {
       "id": "cults3d-base-game-organizer-the-quacks-of-quedlinburg-complete-organizer",
@@ -1436,7 +1477,8 @@
       "badge": "可商用・不可改尺寸（只可原樣印）",
       "modification_note": "呢個授權禁止改編，所以唔可以為客人改尺寸；只能原樣印。",
       "downloads": null,
-      "downloads_note": "Cults3D 平台模型，冇 Printables 下載數（Printables 查核日期 2026-12-25）"
+      "downloads_note": "Cults3D 平台模型，冇 Printables 下載數（Printables 查核日期 2026-12-25）",
+      "sort_order": 43
     },
     {
       "id": "printables-1114464",
@@ -1473,7 +1515,8 @@
       "downloads_note": "Printables 顯示 313 次下載（查核日期 2026-12-25；2024-12-19 發佈）",
       "downloads_source": "Printables GraphQL API（print.id=1114464 → downloadCount）",
       "first_batch": false,
-      "first_batch_note": "2026-12-25 移出首批（細盒位改由 Scout 接替 —— 同作者 Hedgeclipper、同細盒尺寸，但 Scout 2,862 下載需求訊號強過 DSA Boost 313）。Reddit 自製 DSA Boost insert 帖 375 upvotes，留言追住要 STL 檔 —— 需求明確；而家有 CC BY 可商用檔可以直接印。註：DSA 基礎版 insert（model 147667）係 CC BY-NC 不可商用，已剔除。"
+      "first_batch_note": "2026-12-25 移出首批（細盒位改由 Scout 接替 —— 同作者 Hedgeclipper、同細盒尺寸，但 Scout 2,862 下載需求訊號強過 DSA Boost 313）。Reddit 自製 DSA Boost insert 帖 375 upvotes，留言追住要 STL 檔 —— 需求明確；而家有 CC BY 可商用檔可以直接印。註：DSA 基礎版 insert（model 147667）係 CC BY-NC 不可商用，已剔除。",
+      "sort_order": 44
     },
     {
       "id": "printables-220978",
@@ -1516,7 +1559,8 @@
       "box_size_source": "https://www.amazon.co.uk/Oink-Games-Scout/dp/B09Q99T87T；https://www.printables.com/model/220978（描述：Inside of lower box 102.5mm x 59.5mm）",
       "first_batch_note": "「Oink 新出遊戲」位嘅替代款（誠實註明）：Oink 2025–2026 新作（ループする40／カブラン／ばれたま／マジカルインサイダー／Wriggle Roulette／Tropichaos）查過 Printables／Cults3D／MyMiniFactory 都未有人做 insert —— 冇模型就唔上架。可商用 insert 而有嘅 Oink 款入面，Scout 需求最高（2,862⬇，CC BY 可商用；Maskmen insert 係 CC BY-NC 不可商用已剔除）。",
       "price_override": 50,
-      "price_note": "Herry 拍板 HK$50（克重推算 50–90g 未實測；印後上磅再校正）"
+      "price_note": "Herry 拍板 HK$50（克重推算 50–90g 未實測；印後上磅再校正）",
+      "sort_order": 4
     },
     {
       "id": "printables-805423",
@@ -1553,7 +1597,8 @@
       "box_size_short": "255×185×50mm",
       "box_size_mm": "外盒 255×185×50mm（Hachette Boardgames US 7.28×10.04×1.97 吋；Made in Camelot 255×185×50mm；Hachette Canada 25.5×18.5×5.0cm）",
       "box_size_source": "https://www.hachetteboardgames.com/products/sky-team；https://madeincamelot.co.uk/products/sky-team",
-      "first_batch_note": "2026-12-25 調查結論：冇可商用授權嘅 Sky Team insert → 標 pending、唔入首批、唔好上架。需求證據好足（SdJ 2024 得獎＋最高下載款 3,560⬇），一有可商用授權版本即刻補做中盒位。"
+      "first_batch_note": "2026-12-25 調查結論：冇可商用授權嘅 Sky Team insert → 標 pending、唔入首批、唔好上架。需求證據好足（SdJ 2024 得獎＋最高下載款 3,560⬇），一有可商用授權版本即刻補做中盒位。",
+      "sort_order": 45
     }
   ],
   "_extractor": "board-game/scripts/extract_print_catalog.py（由 ObsidianVault 研究檔抽取）",
@@ -1707,5 +1752,6 @@
       "licence": "CC BY 4.0 (gexgecko)"
     },
     "scout_price": 50
-  }
+  },
+  "_sheet_synced_at": "2026-12-25T21:23:46"
 }
