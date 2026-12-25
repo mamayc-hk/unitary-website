@@ -12,6 +12,7 @@ import json
 import re
 import os
 import subprocess
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path('/Users/herry/Documents/Cherry/unitary-website/board-game')
@@ -1240,7 +1241,6 @@ def render_index_page():
             <p style="margin-top:10px">
                 <a class="cb-btn" href="../print/">📋 價目表 ＋ 服務流程</a>
                 <a class="cb-btn alt" href="../print/upload/">📝 落單表</a>
-                <a class="cb-btn alt" href="https://instagram.com/unitary.hk" target="_blank" rel="noopener">📷 IG DM 問價</a>
             </p>
         </div>
 
@@ -1255,7 +1255,7 @@ def render_index_page():
 {cards_html}
         </div>
 
-        <!-- v4.3: 落單 CTA（統一：Google Form + IG DM 兩個入口）-->
+        <!-- v4.3: 落單 CTA（統一：Google Form 單一入口；IG DM 問價已移除）-->
         <div class="collect-band">
             <div class="cb-text">
                 <strong>🖨️ 想印嘢？填表落單</strong>
@@ -1794,7 +1794,7 @@ def render_products_page():
             '<div class="band"><h3>✏️ 想訂製你嘅個人特色棋子？</h3>\n'
             '<p>話我知係邊隻遊戲，我幫你設計 —— 按你嗰盒嘅實際尺寸做，一體成型、零螺絲零膠水，唔使扔原盒。</p>\n'
             '<div class="row"><a href="custom.html">睇訂製流程 →</a>'
-            '<a class="alt" href="' + IG_DM + '"' + P_EXT + '>📷 IG DM</a>' + demand + '</div></div>\n\n'
+            + demand + '</div></div>\n\n'
             '<h2 class="p-h2">設計取向</h2>\n<div class="story">\n'
             '<div><h4>🧩 一體成型（方向）</h4><p>設計方向係盡量一件過，印完拎出嚟就即用，唔使砌。未建模、未打印測試。</p></div>\n'
             '<div><h4>🎲 可拆托盤（方向）</h4><p>設計方向係整盤拎出嚟即刻上枱玩，放返入原盒唔會散。未實測。</p></div>\n'
@@ -1827,8 +1827,8 @@ def render_custom_page():
             '<h2 class="p-h2">訂製流程</h2>\n<div class="steps">' + steps + '</div>\n\n'
             '<h2 class="p-h2">要準備咩</h2>\n<div class="need"><ul>' + need + '</ul></div>\n\n'
             '<div class="band"><h3>準備好未？</h3>\n'
-            '<p>有齊資料就 DM 我，或者填表。我通常 1–2 日內回覆報價。</p>\n'
-            '<div class="row"><a href="' + IG_DM + '"' + P_EXT + '>📷 IG DM</a>' + demand + '</div></div>\n\n'
+            '<p>填表就有齊所需資料。我通常 1–2 日內回覆報價。</p>\n'
+            '<div class="row">' + demand + '</div></div>\n\n'
             '<h2 class="p-h2">常見問題</h2>\n' + faq + '\n</div>')
     return _p_head('訂製桌遊收納盒 — 流程同報價 | UNITARY',
                    'UNITARY 訂製個人特色棋子：按你嘅角色造型客製 3D 打印公仔，一體成型、零螺絲零膠水，香港製造。落單經 Google Form，回覆報價 1–2 個工作天。',
@@ -1851,21 +1851,17 @@ def print_order_form_url(ps=None):
     return None if _is_placeholder(u) else u
 
 
-def order_cta(ps=None, cls='btn-cta', form_label='📝 填表落單（代打印）',
-              dm_label='📷 IG DM 問價'):
-    """全站統一落單 CTA：只有兩個入口 —— Google Form ＋ IG DM。"""
+def order_cta(ps=None, cls='btn-cta', form_label='📝 填表落單（代打印）'):
+    """全站統一落單 CTA：只有一個入口 —— Google Form。
+    （2026-12-25 Herry 指示：IG DM 問價 CTA 全站移除，唔准作為落單／問價入口。）"""
     if ps is None:
         ps = load_print_service()
     url = print_order_form_url(ps)
     if url:
-        form_btn = ('<a class="' + cls + '" href="' + escape_html(url) + '"' + P_EXT + '>'
-                    + escape_html(form_label) + '</a>')
-    else:
-        form_btn = ('<span class="' + cls + ' off">' + escape_html(form_label)
-                    + '（連結待設定）</span>')
-    return (form_btn
-            + '<a class="' + cls + ' btn-secondary" href="https://instagram.com/unitary.hk"'
-              + P_EXT + '>' + escape_html(dm_label) + '</a>')
+        return ('<a class="' + cls + '" href="' + escape_html(url) + '"' + P_EXT + '>'
+                + escape_html(form_label) + '</a>')
+    return ('<span class="' + cls + ' off">' + escape_html(form_label)
+            + '（連結待設定）</span>')
 
 
 def _is_placeholder(url):
@@ -1956,7 +1952,7 @@ def render_pricing_block(ps):
     if scope_items:
         scope_html = ('<div class="pg-scope"><h4>🧭 服務範圍</h4><ul>'
                       + scope_items + '</ul></div>')
-    return ('<h2 class="p-h2">💰 點計價（按重量）</h2>\n'
+    return ('<h2 class="p-h2" id="pricing">💰 價目：點計價（按重量）</h2>\n'
             + head +
             '<div class="pg-box">\n'
             '<div class="pg-rates">' + rates + '</div>\n'
@@ -1980,6 +1976,13 @@ def render_print_catalog_block(ps):
     pg = ps.get('per_gram') or {}
     items = cat.get('items') or []
     originals = cat.get('original_items') or []
+
+    # 2026-12-25: 每款加「落單印呢款 →」掣 —— 連落單表，嘗試帶 Google Form 預填
+    # （prefill_entry = 表單「你想打印咩？」欄位嘅 entry id，單一真相源 = print-service.json）
+    form_cfg = (ps.get('upload') or {}).get('form') or {}
+    furl = print_order_form_url(ps)
+    prefill_key = form_cfg.get('prefill_entry') or ''
+    order_btn_label = form_cfg.get('order_btn_label') or '落單印呢款 →'
 
     def rate(key, label):
         v = pg.get(key)
@@ -2068,6 +2071,13 @@ def render_print_catalog_block(ps):
                     '<div class="v ok">' + escape_html(str(it['box_size_mm'])) + src_html + '</div>')
         fb_badge = ('<div class="v ok" style="margin-top:2px;font-weight:700">🔥 首批</div>'
                     if it.get('first_batch') else '')
+        order_btn = ''
+        if furl:
+            q = urllib.parse.quote_plus(str(it.get('name') or ''))
+            href = (furl + '?' + prefill_key + '=' + q) if prefill_key else furl
+            order_btn = ('<div style="margin-top:10px">'
+                         '<a class="pbtn" href="' + escape_html(href) + '"' + P_EXT + '>'
+                         + escape_html(order_btn_label) + '</a></div>')
         return ('<div class="cat-item"><h4>' + escape_html(str(it.get('name') or '（未上架模型）')) + '</h4>'
                 + fb_badge
                 + badge(it)
@@ -2078,21 +2088,35 @@ def render_print_catalog_block(ps):
                    cell(it, 'modification_note', '改編限制', 'v warn'))
                 + size + grams + price
                 + cell(it, 'design_note', '用途／設計重點')
-                + cost + attr + '</div>')
+                + cost + attr + order_btn + '</div>')
 
-    # 第三方款：按分類分組（卡牌托 → token → insert → TRPG → 骰塔 → Cults3D），
-    # 組內按 Printables 下載數降序（查唔到嘅排後）—— 下載數係玩家需求嘅公開訊號。
-    order = cat.get('category_order') or []
-    groups = []
-    for key in order:
-        g = [it for it in items if it.get('category') == key]
-        g.sort(key=lambda x: (0, -x['downloads']) if isinstance(x.get('downloads'), int)
-               else (1, 0))
-        if g:
-            groups.append((key, g))
-    if not groups and items:
-        groups = [(None, sorted(items, key=lambda x: (0, -x['downloads'])
-                                if isinstance(x.get('downloads'), int) else (1, 0)))]
+    # 第三方款：網店格式分組（2026-12-25 Herry 拍板組序）——
+    # 🔥 首批 4 款已喺頂部獨立區塊；之後：
+    #   🃏 卡牌托＆通用件（主力）→ 🎲 遊戲專用收納（遊戲名 A-Z）→ 🐉 TRPG／DnD（試驗區）→ 📦 其他
+    # 通用／TRPG 組內按 Printables 下載數降序（查唔到嘅排後）—— 下載數係玩家需求嘅公開訊號。
+    group_defs = [
+        {'title': '🃏 卡牌托＆通用件', 'tag': '唔限邊款遊戲 —— 任何有卡嘅人都用得（主力）',
+         'cats': ('卡牌托', 'token'), 'sort': 'downloads'},
+        {'title': '🎲 遊戲專用收納', 'tag': '按正版盒設計嘅收納（尺寸按官方盒標示，未實測）',
+         'cats': ('insert',), 'sort': 'name'},
+        {'title': '🐉 TRPG／DnD', 'tag': '骰塔・骰盅・token（試驗中 —— 下載多但 DIY maker 客多，我哋想睇下代印需求）',
+         'cats': ('trpg', 'dice'), 'sort': 'downloads'},
+        {'title': '📦 其他', 'tag': 'Cults3D 補充款（授權需按落單購買）',
+         'cats': ('cults3d',), 'sort': 'downloads'},
+    ]
+    group_html = ''
+    for gd in group_defs:
+        g = [it for it in items if it.get('category') in gd['cats']]
+        if not g:
+            continue
+        if gd['sort'] == 'name':
+            g.sort(key=lambda x: str(x.get('name') or '').lower())
+        else:
+            g.sort(key=lambda x: (0, -x['downloads']) if isinstance(x.get('downloads'), int)
+                   else (1, 0))
+        group_html += ('<h3 class="cat-h3">' + escape_html(gd['title']) + '（' + str(len(g)) + ' 款）</h3>'
+                       '<p class="cat-intro" style="font-weight:600">' + escape_html(gd['tag']) + '</p>'
+                       '<div class="cat-grid">' + ''.join(card(it) for it in g) + '</div>')
 
     # 🔥 下載數排行（top 10，全域降序；資料來自 print-catalog.json _downloads_ranking）
     dl_checked = ((cat.get('_downloads_ranking') or {}).get('checked')
@@ -2160,11 +2184,7 @@ def render_print_catalog_block(ps):
                  '我哋自己嘅原創設計仲未有可代印嘅模型上架（原創款零授權包袱，日後可以授權出去收版稅）。</div>')
 
     body += '<h3 class="cat-h3">📦 第三方設計（有授權，可代印）</h3>'
-    for key, g in groups:
-        if key:
-            body += ('<h4 class="cat-h4">' + escape_html(cat_names.get(key, key))
-                     + '（' + str(len(g)) + ' 款）</h4>')
-        body += '<div class="cat-grid">' + ''.join(card(it) for it in g) + '</div>'
+    body += group_html
 
     kinds = ''
     for kind in ('CC-BY-SA', 'CC0', 'Royalty-Free'):
@@ -2175,8 +2195,8 @@ def render_print_catalog_block(ps):
                   + escape_html(lab.get('label') or '') + '：'
                   + escape_html(lab.get('note') or '') + '</li>')
 
-    dl_note = ('以下按 Printables 下載數排序（查核日期 ' + escape_html(dl_checked)
-               + '）—— 下載數係玩家需求嘅公開訊號。')
+    dl_note = ('卡牌托／通用件同 TRPG／DnD 組內按 Printables 下載數排序，遊戲專用收納按遊戲名 A-Z 排'
+               '（下載數查核日期 ' + escape_html(dl_checked) + '）—— 下載數係玩家需求嘅公開訊號。')
     return ('<h2 class="p-h2">📦 可印模型目錄</h2>\n'
             '<div class="cat-box">\n'
             '<p class="cat-intro">' + md_inline(cat.get('intro') or '') + '</p>\n'
@@ -2288,46 +2308,42 @@ def render_print_page(ps):
     }, ensure_ascii=False, indent=2)
 
     form = ps['upload']['form']
+    # 2026-12-25: 網店格式重排 —— Hero（標題＋起源故事＋CTA）→ 點樣運作 → 價目 → 目錄 → FAQ → 落單
+    story_html = ''.join('<p>' + md_inline(p) + '</p>' for p in (svc.get('story') or []))
     body = ('<div class="p-wrap">\n'
-            '<div class="p-hero"><h1>' + escape_html(svc['h1']) + '</h1>\n'
-            '<p>' + escape_html(svc['intro']) + '</p>\n'
-            '<p class="quote">「' + escape_html(svc['tagline']) + '」</p></div>\n\n'
-            '<div class="band" style="text-align:left;margin:0 0 26px">'
-            '<h3>⚡ 一眼睇晒：價目 ＋ 流程 ＋ 落單</h3>'
-            '<p style="font-size:.9rem;line-height:1.75">' + render_rates_line(ps) + '</p>'
-            '<p style="font-size:.88rem;line-height:1.75">落單流程 '
-            + ' → '.join(escape_html(s['title']) for s in ps['order_flow'])
-            + '（1–2 個工作天回覆報價）。</p>'
-            '<div class="row">'
+            '<div class="p-hero" id="story"><h1>' + escape_html(svc['h1']) + '</h1>\n'
+            + story_html + '\n'
+            '<div class="row" style="margin-top:18px">'
+            '<a class="pbtn" href="#pricing">💰 價目表</a>'
+            '<a class="pbtn" href="#how">⚙️ 服務流程</a>'
             + _form_cta(ps, form['label'], form['pending_label'], form['pending_note'])
-            + '<a class="pbtn" href="upload/">📋 落單流程</a>'
-            + '<a class="pbtn" href="' + IG_DM + '"' + P_EXT + '>📷 IG DM 問價</a></div></div>\n\n'
+            + '</div></div>\n\n'
             '<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 18px;'
             'margin-bottom:24px;font-size:.87rem;color:#4B5563;line-height:1.7">'
             '<ul style="margin:0 0 10px;padding-left:18px">' + pos + '</ul>'
             + svc['scope_note'] + '</div>\n\n'
-            + render_pricing_block(ps)
-            + render_print_catalog_block(ps) +
-            '<h2 class="p-h2">價目表（重量例子）</h2>\n<div class="tier-row">' + tiers + '</div>\n'
+            '<h2 class="p-h2" id="how">⚙️ 點樣運作</h2>\n<div class="steps">' + steps + '</div>\n\n'
+            + render_pricing_block(ps) +
+            '<div class="tier-row">' + tiers + '</div>\n'
             '<p style="font-size:.83rem;color:#6B7280;line-height:1.7;margin-top:12px">'
             + md_inline(ps['tier_note']) + '</p>\n\n'
             '<h2 class="p-h2">加購項目</h2>\n<div class="addons">' + addons + '</div>\n\n'
             '<h2 class="p-h2">材質</h2>\n<div class="tier-row">' + mats + '</div>\n'
             '<p style="font-size:.85rem;color:#6B7280;margin-top:12px">'
             + escape_html(ps['materials_note']) + '</p>\n\n'
-            '<h2 class="p-h2">落單流程</h2>\n<div class="steps">' + steps + '</div>\n\n'
-            '<h2 class="p-h2">付款</h2>\n<div class="paybox">\n'
+            + render_print_catalog_block(ps) +
+            '<h2 class="p-h2" id="faq">常見問題</h2>\n' + faq + '\n\n'
+            '<div class="band" id="order"><h3>準備好就落單</h3>\n'
+            '<p>講明想印咩類型同用途，我哋切片睇實際重量，1–2 個工作天內回覆報價。</p>\n'
+            '<div class="row">'
+            + _form_cta(ps, form['label'], form['pending_label'], form['pending_note'])
+            + '<a class="pbtn" href="upload/">📋 睇落單流程</a></div>\n\n'
+            '<h2 class="p-h2" style="margin-top:26px">付款</h2>\n<div class="paybox">\n'
             '<div class="pay-methods">' + methods + '</div>\n'
             '<p style="font-size:.87rem;color:#4B5563;line-height:1.7;margin:0 0 4px">'
             + escape_html(ps['payment']['note']) + '</p>\n'
             + _payment_placeholder(ps) + '</div>\n\n'
-            '<h2 class="p-h2">聲明</h2>\n' + discls + '\n\n'
-            '<h2 class="p-h2">常見問題</h2>\n' + faq + '\n\n'
-            '<div class="band"><h3>準備好就落單</h3>\n'
-            '<p>講明想印咩類型同用途，我哋切片睇實際重量，1–2 個工作天內回覆報價。</p>\n'
-            '<div class="row">'
-            + _form_cta(ps, form['label'], form['pending_label'], form['pending_note'])
-            + '<a class="pbtn" href="upload/">📋 睇落單流程</a></div></div>\n'
+            '<h2 class="p-h2">聲明</h2>\n' + discls + '\n</div>\n'
             '</div>')
     return _p_head(seo['print_title'], seo['print_desc'], seo['print_canonical'],
                    depth=1, jsonld=ld) + body + _p_foot(1)
@@ -2429,8 +2445,7 @@ def load_blog_posts():
 def render_post_cta_block(post):
     """單篇文章底部：落單 CTA ＋ 相關遊戲頁內鏈（只連已上架遊戲頁）。"""
     ps = load_print_service()
-    cta = order_cta(ps, cls='btn-cta', form_label='📝 填表落單（代打印）',
-                    dm_label='📷 IG DM 問價')
+    cta = order_cta(ps, cls='btn-cta', form_label='📝 填表落單（代打印）')
     pub = {g['id']: g for g in load_games()}
     games = []
     for gid in post.get('related_games', []):
