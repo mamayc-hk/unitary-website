@@ -1,0 +1,344 @@
+{
+ "_comment": "2026-12-25 網店格式規格修訂（Herry 逐字版）— 每款中英命名（規則 4：主要中文、英文細字）＋ tag 遊戲分類（規則 2）＋一句介紹（規則 2）＋封面相槽（規則 1，BGG 被擋 → cover 全部 null = 待補）。cn_note = 譯名來源：官方中文名／常見譯名（附來源）／暫譯。game = 相容遊戲（規則 4 命名＋封面相待補清單用）。",
+ "_cover_note": "封面相（規則 1）來源原定 BoardGameGeek；2026-12-25 BGG 全線 Cloudflare 403（網頁／XML API 需 auth／第三方 proxy 全死），按指示全部走「產品相單圖＋封面相待補」，冇抄第二來源。cover 欄位留空，日後拎到 BGG 圖 URL 填返 print/img/cover/<id>.jpg 並填 cover：\"img/cover/<id>.jpg\" 就自動出。",
+ "items": {
+  "printables-205011": {
+   "name_cn": "60／100 卡牌盒",
+   "cn_note": "暫譯（原名 Deck Box (60 and 100 cards)，無官方中文名）",
+   "tag": "卡牌盒",
+   "intro": "60／100 張牌堆都裝得落，一枚通用卡盒。",
+   "cover": null
+  },
+  "printables-590689": {
+   "name_cn": "套卡卡牌盒（60 張）",
+   "cn_note": "暫譯（原名 deck box for sleeved card，無官方中文名）",
+   "tag": "卡牌盒",
+   "intro": "套咗卡套嘅 60 張牌照樣入得，開合順手。",
+   "cover": null
+  },
+  "printables-436340": {
+   "name_cn": "遊戲王卡牌盒",
+   "cn_note": "遊戲名：官方中文名「遊戲王」（Yu-Gi-Oh!）",
+   "tag": "卡牌盒",
+   "intro": "遊戲王卡專用細盒，CC0 免署名授權。",
+   "game": {"cn": "遊戲王", "en": "Yu-Gi-Oh! Trading Card Game", "cn_src": "官方中文名"},
+   "cover": null
+  },
+  "printables-762932": {
+   "name_cn": "免鉸鏈骰盒",
+   "cn_note": "暫譯（原名 Hingeless dice box，無官方中文名）",
+   "tag": "骰盒",
+   "intro": "一體成型免鉸鏈骰盒，印完即用。",
+   "cover": null
+  },
+  "printables-679611": {
+   "name_cn": "桌遊卡牌架",
+   "cn_note": "暫譯（原名 Board Game Card Holder，無官方中文名）",
+   "tag": "卡牌架",
+   "intro": "開枱用卡牌架，卡企理易攞。",
+   "cover": null
+  },
+  "printables-730507": {
+   "name_cn": "六角 Token 托盤",
+   "cn_note": "暫譯（原名 Board Game Hex Token Trays，無官方中文名）",
+   "tag": "Token 盤",
+   "intro": "六角分格，token／籌碼逐格擺好。",
+   "cover": null
+  },
+  "printables-728259": {
+   "name_cn": "可疊 Token 托盤",
+   "cn_note": "暫譯（原名 Stackable token trays，無官方中文名）",
+   "tag": "Token 盤",
+   "intro": "可以疊高嘅 token 盤，收納唔嘥位。",
+   "cover": null
+  },
+  "printables-1266983": {
+   "name_cn": "桌遊 Token 托盤",
+   "cn_note": "暫譯（原名 Board Game Token Trays，無官方中文名）",
+   "tag": "Token 盤",
+   "intro": "通用 token 分格盤，開枱派籌碼快。",
+   "cover": null
+  },
+  "printables-1388624": {
+   "name_cn": "HexTray 磁吸六角 Token 托盤",
+   "cn_note": "暫譯（保留品牌名 HexTray；原名 HexTray - Magnetic and Configurable）",
+   "tag": "Token 盤",
+   "intro": "磁吸六角盤，自由砌形狀。",
+   "cover": null
+  },
+  "printables-704230": {
+   "name_cn": "桌遊 Token 托盤（Pocahontius 版）",
+   "cn_note": "暫譯（原名 Token tray for board games，無官方中文名）",
+   "tag": "Token 盤",
+   "intro": "經典通用 token 盤，開枱必備。",
+   "cover": null
+  },
+  "printables-1077604": {
+   "name_cn": "鼠國冒險（Mausritter）Token 托盤",
+   "cn_note": "遊戲名「鼠國冒險」為暫譯（Mausritter 無官方中文名）",
+   "tag": "Token 盤",
+   "intro": "Mausritter 裝備 token 專用盤。",
+   "game": {"cn": "鼠國冒險", "en": "Mausritter", "cn_src": "暫譯（無官方中文名）"},
+   "cover": null
+  },
+  "printables-271097": {
+   "name_cn": "茂林源記（Root）全擴充收納內膽",
+   "cn_note": "遊戲名：官方中文名「茂林源記」（Root）",
+   "tag": "收納內膽",
+   "intro": "Root 全派系＋擴充一格一款，開局唔使拆密實袋。",
+   "game": {"cn": "茂林源記", "en": "Root", "cn_src": "官方中文名"},
+   "cover": null
+  },
+  "printables-721268": {
+   "name_cn": "殖民火星（Terraforming Mars）收納內膽",
+   "cn_note": "遊戲名：官方中文名「殖民火星」（Terraforming Mars）",
+   "tag": "收納內膽",
+   "intro": "殖民火星牌庫＋資源全收，開局十分鐘搞掂。",
+   "game": {"cn": "殖民火星", "en": "Terraforming Mars", "cn_src": "官方中文名"},
+   "cover": null
+  },
+  "printables-441134": {
+   "name_cn": "皇輿爭霸（Dominion）收納內膽",
+   "cn_note": "遊戲名：官方中文名「皇輿爭霸」（Dominion）",
+   "tag": "收納內膽",
+   "intro": "皇輿爭霸王國牌直豎排，逐疊攞牌唔散。",
+   "game": {"cn": "皇輿爭霸", "en": "Dominion", "cn_src": "官方中文名"},
+   "cover": null
+  },
+  "printables-255982": {
+   "name_cn": "卡斯卡迪亞之旅（Cascadia）收納內膽",
+   "cn_note": "遊戲名：官方中文名「卡斯卡迪亞之旅」（香港 WOB／MonsterGeek／Capstone 繁中版同名）",
+   "tag": "收納內膽",
+   "intro": "Cascadia 板塊動物 token 分好格，開局快。",
+   "game": {"cn": "卡斯卡迪亞之旅", "en": "Cascadia", "cn_src": "官方中文名（繁中版）"},
+   "cover": null
+  },
+  "printables-514619": {
+   "name_cn": "龍焰魔法鎮（Flamecraft）收納內膽",
+   "cn_note": "遊戲名：官方中文名「龍焰魔法鎮」（Flamecraft 官方中文）",
+   "tag": "收納內膽",
+   "intro": "龍焰魔法鎮龍卡＋寶石分格，開枱企理。",
+   "game": {"cn": "龍焰魔法鎮", "en": "Flamecraft", "cn_src": "官方中文名"},
+   "cover": null
+  },
+  "printables-767646": {
+   "name_cn": "茂林源記（Root）收納內膽",
+   "cn_note": "遊戲名：官方中文名「茂林源記」（Root）",
+   "tag": "收納內膽",
+   "intro": "stinovlas 官方庫版 Root 內膽，逐派系一格。",
+   "game": {"cn": "茂林源記", "en": "Root", "cn_src": "官方中文名"},
+   "cover": null
+  },
+  "cults3d-the-quacks-of-quedlinburg-mega-box-board-game-organizer-complete-organizer": {
+   "name_cn": "郎中闖江湖 大盒版收納內膽",
+   "cn_note": "遊戲名：官方中文名「郎中闖江湖」（新天鵝堡繁中版；大盒版官方名「郎中闖江湖 大盒版」）",
+   "tag": "收納內膽",
+   "intro": "郎中闖江湖大盒版 50＋件全收，一件唔漏。",
+   "game": {"cn": "郎中闖江湖", "en": "The Quacks of Quedlinburg MEGA BOX", "cn_src": "官方中文名（新天鵝堡）"},
+   "cover": null
+  },
+  "printables-934802": {
+   "name_cn": "創業（Startups／Startupy）收納內膽",
+   "cn_note": "遊戲名「創業」為暫譯（Startups 無官方中文名）",
+   "tag": "收納內膽",
+   "intro": "細盒都企理：股份幣 10 個一筒，開局即派。",
+   "game": {"cn": "創業", "en": "Startups / Startupy", "cn_src": "暫譯（無官方中文名）"},
+   "cover": null
+  },
+  "printables-157358": {
+   "name_cn": "瘟疫危機（Pandemic）收納內膽",
+   "cn_note": "遊戲名：官方中文名「瘟疫危機」（Pandemic）",
+   "tag": "收納內膽",
+   "intro": "瘟疫危機角色牌＋病毒方塊全收好。",
+   "game": {"cn": "瘟疫危機", "en": "Pandemic", "cn_src": "官方中文名"},
+   "cover": null
+  },
+  "printables-566513": {
+   "name_cn": "藍星（Earth）收納內膽",
+   "cn_note": "遊戲名：Board Game Arena 繁中版名「藍星」（簡中社群常稱「地球」）",
+   "tag": "收納內膽",
+   "intro": "藍星 4×4 卡陣＋資源標記企理收納。",
+   "game": {"cn": "藍星", "en": "Earth", "cn_src": "BGA 繁中版名"},
+   "cover": null
+  },
+  "printables-548759": {
+   "name_cn": "阿瓦隆（The Resistance: Avalon）收納內膽",
+   "cn_note": "遊戲名：官方中文名「抵抗組織：阿瓦隆」",
+   "tag": "收納內膽",
+   "intro": "阿瓦隆任務牌＋角色牌分格，開局快。",
+   "game": {"cn": "抵抗組織：阿瓦隆", "en": "The Resistance: Avalon", "cn_src": "官方中文名"},
+   "cover": null
+  },
+  "printables-985016": {
+   "name_cn": "穿越荒漠（Through the Desert）收納內膽",
+   "cn_note": "遊戲名「穿越荒漠」為常見譯名（台灣桌遊社群；簡中百度百科譯「穿越沙漠」）",
+   "tag": "收納內膽",
+   "intro": "穿越荒漠駱駝逐色分格，開局快。",
+   "game": {"cn": "穿越荒漠", "en": "Through the Desert", "cn_src": "常見譯名（台灣桌遊社群）"},
+   "cover": null
+  },
+  "printables-1114464": {
+   "name_cn": "海底探險 Boost（Deep Sea Adventure: Boost）收納內膽",
+   "cn_note": "遊戲名「海底探險」為常見譯名（台灣桌遊社群；日文原名「海底探険」）",
+   "tag": "收納內膽",
+   "intro": "海底探險 Boost 細盒擴充專用內膽。",
+   "game": {"cn": "海底探險", "en": "Deep Sea Adventure: Boost", "cn_src": "常見譯名（台灣桌遊社群）"},
+   "cover": null
+  },
+  "printables-220978": {
+   "name_cn": "馬戲星探（SCOUT）收納內膽",
+   "cn_note": "遊戲名：官方中文名「馬戲星探」（SCOUT 繁中版，高雄龐奇桌遊）",
+   "tag": "收納內膽",
+   "intro": "SCOUT 卡＋token 全收，盒蓋閂得埋仲帶得出。",
+   "game": {"cn": "馬戲星探", "en": "SCOUT", "cn_src": "官方中文名（繁中版）"},
+   "cover": null
+  },
+  "printables-805423": {
+   "name_cn": "天合小隊（Sky Team）收納內膽",
+   "cn_note": "遊戲名：官方中文名「天合小隊」（Sky Team 繁中版，玩樂小子）",
+   "tag": "收納內膽",
+   "intro": "天合小隊可拆托盤版內膽（授權核實中）。",
+   "game": {"cn": "天合小隊", "en": "Sky Team", "cn_src": "官方中文名（繁中版）"},
+   "cover": null
+  },
+  "printables-1408569": {
+   "name_cn": "龍與地下城磁吸模型盒",
+   "cn_note": "遊戲名：官方中文名「龍與地下城」（D&D）；型名為暫譯",
+   "tag": "模型盒",
+   "intro": "磁吸模型盒，D&D 迷你模型唔怕散。",
+   "game": {"cn": "龍與地下城", "en": "Dungeons & Dragons", "cn_src": "官方中文名"},
+   "cover": null
+  },
+  "printables-1652260": {
+   "name_cn": "龍與地下城模型盒（參數化）",
+   "cn_note": "遊戲名：官方中文名「龍與地下城」（D&D）；型名為暫譯",
+   "tag": "模型盒",
+   "intro": "參數化格仔，大細模型都有位。",
+   "game": {"cn": "龍與地下城", "en": "Dungeons & Dragons", "cn_src": "官方中文名"},
+   "cover": null
+  },
+  "printables-1193386": {
+   "name_cn": "Gridfinity 模型旅行盒",
+   "cn_note": "暫譯（原名 Gridfinity Miniature travel/storage case）",
+   "tag": "模型盒",
+   "intro": "Gridfinity 格仔盒，旅行帶模型方便。",
+   "cover": null
+  },
+  "printables-1680542": {
+   "name_cn": "HexiVault 參數化模型盒",
+   "cn_note": "暫譯（保留品牌名 HexiVault）",
+   "tag": "模型盒",
+   "intro": "六角模型盒，參數化格仔配任何 minis。",
+   "cover": null
+  },
+  "printables-1548187": {
+   "name_cn": "龍與地下城 Gridfinity 模型格",
+   "cn_note": "遊戲名：官方中文名「龍與地下城」（D&D）；型名為暫譯",
+   "tag": "模型格",
+   "intro": "Gridfinity 小格仔，D&D 細模型逐格擺。",
+   "game": {"cn": "龍與地下城", "en": "Dungeons & Dragons", "cn_src": "官方中文名"},
+   "cover": null
+  },
+  "printables-291921": {
+   "name_cn": "免組裝骰塔",
+   "cn_note": "暫譯（原名 Print in Place Dice Tower）",
+   "tag": "骰塔",
+   "intro": "印完即刻用嘅骰塔，零組裝。",
+   "cover": null
+  },
+  "printables-4946": {
+   "name_cn": "克蘇魯骰塔",
+   "cn_note": "暫譯（原名 Cthulhu Dice Tower）",
+   "tag": "骰塔",
+   "intro": "克蘇魯造型骰塔，擲骰都有儀式感。",
+   "cover": null
+  },
+  "printables-863767": {
+   "name_cn": "D20 老虎機骰塔",
+   "cn_note": "暫譯（原名 D20 Slot Machine Dice Tower）",
+   "tag": "骰塔",
+   "intro": "D20 老虎機骰塔，擲骰唔會飛落枱底。",
+   "cover": null
+  },
+  "printables-170817": {
+   "name_cn": "骰塔（2026 改良版）",
+   "cn_note": "暫譯（原名 Dice Tower - 2026 update）",
+   "tag": "骰塔",
+   "intro": "經典骰塔 2026 改良版，出骰更順。",
+   "cover": null
+  },
+  "printables-862952": {
+   "name_cn": "哥特骰塔",
+   "cn_note": "暫譯（原名 Gotik Dice Tower）",
+   "tag": "骰塔",
+   "intro": "哥特式骰塔，暗黑風開枱必備。",
+   "cover": null
+  },
+  "printables-557569": {
+   "name_cn": "低多邊形龍骰塔",
+   "cn_note": "暫譯（原名 Low Poly Dragon Dice Tower）",
+   "tag": "骰塔",
+   "intro": "低多邊形龍型骰塔，龍口出骰。",
+   "cover": null
+  },
+  "printables-204083": {
+   "name_cn": "卡牌＋骰二用盒",
+   "cn_note": "暫譯（原名 Deck and Dice Box）",
+   "tag": "牌骰盒",
+   "intro": "牌堆＋骰仔一盒裝齊，帶出街一夾就走。",
+   "cover": null
+  },
+  "printables-141156": {
+   "name_cn": "骰子保險箱",
+   "cn_note": "暫譯（原名 Dice Vault）",
+   "tag": "骰盒",
+   "intro": "骰子保險箱，收骰帶骰兩用。",
+   "cover": null
+  },
+  "printables-428297": {
+   "name_cn": "六角紋磁吸骰盒",
+   "cn_note": "暫譯（原名 Hex-pattern Hinged Dice Box）",
+   "tag": "骰盒",
+   "intro": "六角紋磁吸骰盒，閂蓋骰唔會瀉。",
+   "cover": null
+  },
+  "printables-180355": {
+   "name_cn": "磁吸骰盒・托盤・骰塔三合一",
+   "cn_note": "暫譯（原名 Magnetic Dice Box, Tray, and Tower）",
+   "tag": "骰盒組合",
+   "intro": "骰盒＋托盤＋骰塔三合一磁吸組合。",
+   "cover": null
+  },
+  "cults3d-odd-dice-pack-royalty-free-version": {
+   "name_cn": "怪奇骰組（Royalty-Free 版）",
+   "cn_note": "暫譯（原名 Odd Dice Pack ROYALTY FREE VERSION）",
+   "tag": "骰組",
+   "intro": "TRPG 奇獸風骰組，一次印齊成套。",
+   "cover": null
+  },
+  "cults3d-turn-tracker-tokens-mansions-of-madness": {
+   "name_cn": "瘋狂詭宅回合指示 Token 座",
+   "cn_note": "遊戲名：官方中文名「瘋狂詭宅」（Mansions of Madness 繁中版）；型名為暫譯",
+   "tag": "Token 座",
+   "intro": "回合指示 token 座，邊個行過一目了然。",
+   "game": {"cn": "瘋狂詭宅", "en": "Mansions of Madness: Second Edition", "cn_src": "官方中文名（繁中版）"},
+   "cover": null
+  },
+  "cults3d-ruby-sack-the-quacks-of-quedlinburg": {
+   "name_cn": "郎中闖江湖紅寶石袋",
+   "cn_note": "遊戲名：官方中文名「郎中闖江湖」（新天鵝堡繁中版）；型名「紅寶石袋」為暫譯",
+   "tag": "配件袋",
+   "intro": "紅寶石逐粒袋好，計分唔會碌散。",
+   "game": {"cn": "郎中闖江湖", "en": "The Quacks of Quedlinburg", "cn_src": "官方中文名（新天鵝堡）"},
+   "cover": null
+  },
+  "cults3d-base-game-organizer-the-quacks-of-quedlinburg-complete-organizer": {
+   "name_cn": "郎中闖江湖基本版收納內膽",
+   "cn_note": "遊戲名：官方中文名「郎中闖江湖」（新天鵝堡繁中版）",
+   "tag": "收納內膽",
+   "intro": "基本版 50＋件收齊，開局即刻開藥。",
+   "game": {"cn": "郎中闖江湖", "en": "The Quacks of Quedlinburg", "cn_src": "官方中文名（新天鵝堡）"},
+   "cover": null
+  }
+ }
+}

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>皇輿爭霸（Dominion）收納內膽｜Dominion Board Game Insert — UNITARY 3D 打印代印</title>
+<meta name="description" content="皇輿爭霸（Dominion）收納內膽（Dominion Board Game Insert）3D 打印代印。皇輿爭霸王國牌直豎排，逐疊攞牌唔散。 ≈HK$180。按成品計估算，唔包遊戲本身；相容尺寸同授權詳情見內文。">
+<link rel="canonical" href="https://unitaryhk.com/print/item/printables-441134.html">
+<link rel="stylesheet" href="../../blog.css">
+<style>
+.p-wrap { max-width: 900px; margin: 0 auto; padding: 30px 20px 60px; }
+.p-hero { border-left: 4px solid #FF6B35; background: linear-gradient(135deg,#FFF8F3 0%,#FFF1E6 100%);
+  padding: 20px 22px; border-radius: 0 10px 10px 0; margin-bottom: 30px; }
+.p-hero h1 { margin: 0 0 8px; font-size: 1.55rem; color: #1F2937; }
+.p-hero .quote { margin: 10px 0 0; font-size: .9rem; color: #B45309; font-style: italic; }
+.p-hero p { margin: 6px 0 0; color: #6B7280; font-size: .92rem; line-height: 1.6; }
+.p-h2 { font-size: 1.15rem; margin: 34px 0 14px; border-bottom: 2px solid #FF6B35; padding-bottom: 6px; }
+.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 14px; }
+.tier { background:#fff; border:1px solid #E5E7EB; border-radius:12px; padding:18px;
+  display:flex; flex-direction:column; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+.tier.hi { border-color:#FF6B35; box-shadow:0 2px 10px rgba(255,107,53,.15); }
+.tier .ic { font-size:1.6rem; }
+.tier h3 { margin:6px 0 2px; font-size:1.05rem; color:#1F2937; }
+.tier .tag { font-size:.78rem; color:#9CA3AF; margin-bottom:8px; }
+.tier .price { font-size:1.1rem; font-weight:700; color:#FF6B35; margin:8px 0; }
+.tier .desc { font-size:.85rem; color:#6B7280; line-height:1.55; flex:1; }
+.tier ul { margin:10px 0 14px; padding-left:18px; font-size:.83rem; color:#4B5563; }
+.tier li { margin-bottom:3px; }
+.p-btn { display:block; text-align:center; background:#FF6B35; color:#fff; padding:10px 16px;
+  border-radius:8px; font-size:.88rem; font-weight:600; text-decoration:none; }
+.p-btn:hover { background:#E85A26; }
+.items { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
+.item { background:#fff; border:1px solid #E5E7EB; border-radius:12px; padding:16px; }
+.item h3 { margin:0 0 6px; font-size:1rem; color:#1F2937; }
+.item .meta { font-size:.78rem; color:#9CA3AF; margin-bottom:8px; }
+.item .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:.72rem;
+  background:#DCFCE7; color:#166534; margin-right:6px; }
+.item .badge.dev { background:#FEF3C7; color:#92400E; }
+.item p { font-size:.85rem; color:#6B7280; line-height:1.55; margin:8px 0; }
+.item a { font-size:.85rem; color:#FF6B35; font-weight:600; text-decoration:none; }
+.band { background:linear-gradient(135deg,#FFF8F3 0%,#FFF1E6 100%); border:1px solid #FFE0CC;
+  border-radius:12px; padding:20px; margin:30px 0; text-align:center; }
+.band h3 { margin:0 0 8px; font-size:1.05rem; color:#1F2937; }
+.band p { margin:0 0 14px; font-size:.9rem; color:#6B7280; }
+.band .row { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.band .row a { display:inline-block; padding:10px 20px; border-radius:8px; font-size:.9rem;
+  font-weight:600; text-decoration:none; background:#FF6B35; color:#fff; }
+.band .row a.alt { background:#1F2937; }
+.story { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+.story div { background:#FAFAFA; border:1px solid #EEE; border-radius:10px; padding:16px; }
+.story h4 { margin:0 0 6px; font-size:.95rem; color:#1F2937; }
+.story p { margin:0; font-size:.83rem; color:#6B7280; line-height:1.55; }
+.step { display:flex; gap:14px; padding:14px 0; border-bottom:1px solid #F0F0F0; }
+.step .n { flex:0 0 34px; height:34px; border-radius:50%; background:#FF6B35; color:#fff;
+  display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.9rem; }
+.step h4 { margin:0 0 4px; font-size:.95rem; color:#1F2937; }
+.step p { margin:0; font-size:.85rem; color:#6B7280; line-height:1.55; }
+.faq { border:1px solid #EEE; border-radius:10px; padding:14px 18px; margin-bottom:10px; background:#fff; }
+.faq h4 { margin:0 0 6px; font-size:.92rem; color:#1F2937; }
+.faq p { margin:0; font-size:.85rem; color:#6B7280; line-height:1.55; }
+.need { background:#FAFAFA; border:1px solid #EEE; border-radius:10px; padding:16px 20px; }
+.need li { font-size:.86rem; color:#4B5563; margin-bottom:5px; }
+/* ── v4.0: /print/ 代打印服務頁 ── */
+.tier-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+.tier-row .tier .spec { font-size:.8rem; color:#6B7280; line-height:1.6; margin:2px 0 6px; }
+.tier-row .tier .price { font-size:1.35rem; }
+.addons { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+.addon { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #FF6B35;
+  border-radius:10px; padding:14px 16px; }
+.addon h4 { margin:0 0 4px; font-size:.95rem; color:#1F2937; }
+.addon .price { font-size:.9rem; font-weight:700; color:#FF6B35; margin:0 0 5px; }
+.addon p { margin:0; font-size:.83rem; color:#6B7280; line-height:1.6; }
+.mat { background:#fff; border:1px solid #E5E7EB; border-radius:12px; padding:18px; }
+.mat .swatch { display:inline-block; width:22px; height:22px; border-radius:5px;
+  border:1px solid #D1D5DB; vertical-align:-4px; margin-right:6px; }
+.mat h3 { margin:0 0 2px; font-size:1.02rem; color:#1F2937; }
+.mat .role { font-size:.8rem; color:#B45309; font-weight:600; margin-bottom:8px; }
+.mat p { font-size:.86rem; color:#6B7280; line-height:1.65; margin:0 0 8px; }
+.mat .warn { font-size:.8rem; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A;
+  border-radius:8px; padding:8px 10px; line-height:1.6; }
+.discl { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #991B1B;
+  border-radius:12px; padding:16px 20px; margin-bottom:12px; }
+.discl h3 { margin:0 0 6px; font-size:.98rem; color:#1F2937; }
+.discl p { margin:0; font-size:.87rem; color:#4B5563; line-height:1.7; }
+.paybox { background:#F9FAFB; border:1px dashed #D1D5DB; border-radius:12px; padding:18px 20px; }
+.paybox .pending { font-size:.85rem; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A;
+  border-radius:8px; padding:10px 12px; line-height:1.65; margin-top:12px; }
+.paybox .pending code { background:#fff; border:1px solid #E5E7EB; border-radius:4px;
+  padding:1px 5px; font-size:.8rem; color:#6B7280; }
+.pay-methods { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;
+  margin-bottom:14px; }
+.pay-method { background:#fff; border:1px solid #E5E7EB; border-radius:10px; padding:14px 16px; }
+.pay-method h4 { margin:0 0 4px; font-size:.92rem; color:#1F2937; }
+.pay-method p { margin:0; font-size:.82rem; color:#6B7280; line-height:1.6; }
+.pcta { display:inline-block; background:#FF6B35; color:#fff; padding:12px 24px; border-radius:8px;
+  font-size:.95rem; font-weight:600; text-decoration:none; }
+.pcta:hover { background:#E85A26; }
+.pcta.off { background:#9CA3AF; cursor:not-allowed; }
+.pbtn { display:inline-block; background:#1F2937; color:#fff; padding:10px 20px; border-radius:8px;
+  font-size:.88rem; font-weight:600; text-decoration:none; }
+.pbtn:hover { background:#374151; }
+/* ── v4.1: /print/ 成品價計價區塊 + 可商用模型目錄 ── */
+.pg-box { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #FF6B35;
+  border-radius:12px; padding:18px 20px; margin-bottom:14px; }
+.pg-rates { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:14px; }
+.pg-rate { background:#FFF8F3; border:1px solid #FFE0CC; border-radius:10px; padding:14px 16px; }
+.pg-rate .k { font-size:.85rem; font-weight:600; color:#4B5563; }
+.pg-rate .v { font-size:1.45rem; font-weight:700; color:#FF6B35; margin:4px 0 2px; }
+.pg-rate .v .u { font-size:.9rem; color:#6B7280; font-weight:600; }
+.pg-rate .h { font-size:.78rem; color:#9CA3AF; }
+.pg-cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin-bottom:12px; }
+.pg-list { background:#FAFAFA; border:1px solid #EEE; border-radius:10px; padding:12px 16px; }
+.pg-list h4 { margin:0 0 6px; font-size:.9rem; color:#1F2937; }
+.pg-list li { font-size:.83rem; color:#4B5563; line-height:1.65; margin-bottom:4px; }
+.pg-list.excl { background:#FFF7ED; border-color:#FED7AA; }
+.pg-min { font-size:.87rem; color:#92400E; background:#FFFBEB; border:1px solid #FDE68A;
+  border-radius:8px; padding:10px 12px; line-height:1.65; margin:0 0 14px; }
+.pg-ex h4 { margin:16px 0 6px; font-size:.9rem; color:#1F2937; }
+.pg-table { width:100%; border-collapse:collapse; font-size:.86rem; }
+.pg-table th, .pg-table td { border:1px solid #E5E7EB; padding:8px 10px; text-align:left; }
+.pg-table th { background:#F9FAFB; font-size:.8rem; color:#4B5563; }
+.pg-table td.num { font-weight:700; color:#FF6B35; }
+.pg-note { font-size:.85rem; color:#4B5563; background:#F9FAFB; border:1px solid #E5E7EB;
+  border-left:4px solid #9CA3AF; border-radius:10px; padding:12px 14px; line-height:1.7; margin:0 0 14px; }
+.pg-scope { background:#fff; border:1px solid #E5E7EB; border-radius:12px; padding:16px 20px; }
+.pg-scope h4 { margin:0 0 8px; font-size:.95rem; color:#1F2937; }
+.pg-scope li { font-size:.86rem; color:#4B5563; line-height:1.7; margin-bottom:6px; }
+.mat .dry { font-size:.8rem; color:#4B5563; background:#F9FAFB; border:1px solid #E5E7EB;
+  border-radius:8px; padding:8px 10px; line-height:1.6; margin:0 0 8px; }
+/* 可商用模型目錄 */
+.cat-box { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #991B1B;
+  border-radius:12px; padding:18px 20px; }
+.cat-intro { font-size:.87rem; color:#4B5563; line-height:1.7; margin:0 0 12px; }
+.cat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin-bottom:12px; }
+.cat-item { background:#FAFAFA; border:1px dashed #D1D5DB; border-radius:10px; padding:12px 14px; }
+.cat-item h4 { margin:0 0 6px; font-size:.95rem; color:#1F2937; }
+.cat-item .f { font-size:.78rem; color:#9CA3AF; margin-bottom:2px; }
+.cat-item .v { font-size:.85rem; color:#B45309; font-weight:600; line-height:1.6; }
+.cat-item .v.ok { color:#166534; }
+.cat-item .v.warn { color:#B45309; background:#FFFBEB; border:1px solid #FDE68A; border-radius:6px; padding:2px 6px; }
+.cat-item .src { font-size:.8rem; margin-top:6px; }
+.cat-item .src a { color:#FF6B35; font-weight:600; text-decoration:none; }
+.cat-h3 { margin:18px 0 8px; font-size:.92rem; color:#1F2937; font-weight:700; }
+.cat-h3:first-child { margin-top:0; }
+.cat-h4 { margin:14px 0 6px; font-size:.86rem; color:#4B5563; font-weight:600; }
+.cat-note { font-size:.83rem; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A;
+  border-radius:8px; padding:10px 12px; line-height:1.65; margin:0 0 12px; }
+.cat-scope { font-size:.85rem; color:#4B5563; line-height:1.7; margin:0; }
+/* ── v4.4: 網店格式產品卡（shop spec：Folded Space／TowerRex／烏鴉盒子／MonsterGeek）── */
+.shop-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(232px,1fr)); gap:14px; margin-bottom:16px; }
+.shop-grid.feat { grid-template-columns:repeat(auto-fill,minmax(258px,1fr)); }
+.feat-intro { font-size:.87rem; color:#4B5563; line-height:1.7; margin:-6px 0 12px; }
+.shop-card { display:flex; flex-direction:column; background:#fff; border:1px solid #E5E7EB;
+  border-radius:12px; overflow:hidden; transition:box-shadow .15s ease, transform .15s ease; }
+.shop-card:hover { box-shadow:0 4px 14px rgba(0,0,0,.12); transform:translateY(-2px); }
+.shop-card .ph { position:relative; display:block; aspect-ratio:4/3; background:#F3F4F6; }
+.shop-card .ph img { width:100%; height:100%; object-fit:cover; display:block; }
+.shop-card .ph .noimg { width:100%; height:100%; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:6px; color:#9CA3AF; font-size:.8rem;
+  background:repeating-linear-gradient(45deg,#FAFAFA,#FAFAFA 12px,#F3F4F6 12px,#F3F4F6 24px); }
+.shop-card .ph .noimg .ic { font-size:2rem; }
+.shop-card .credit { position:absolute; left:0; right:0; bottom:0; font-size:.68rem; color:#fff;
+  background:rgba(17,24,39,.55); padding:3px 8px; }
+.shop-card a.credit:hover { background:rgba(17,24,39,.8); }
+.shop-card .bd { display:flex; flex-direction:column; gap:8px; flex:1; padding:12px 14px 14px; }
+.shop-card h4 { margin:0; font-size:.98rem; line-height:1.4; color:#1F2937; }
+.shop-card .note { margin:0; font-size:.8rem; color:#6B7280; line-height:1.6; }
+.shop-card .badges { display:flex; flex-wrap:wrap; gap:6px; }
+.shop-card .b { font-size:.72rem; font-weight:600; border-radius:999px; padding:3px 9px;
+  background:#F3F4F6; color:#4B5563; white-space:nowrap; }
+.shop-card .b.fire { background:#FFF7ED; color:#C2410C; border:1px solid #FED7AA; }
+.shop-card .b.ok { background:#F0FDF4; color:#166534; border:1px solid #BBF7D0; }
+.shop-card .b.dl { background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; }
+.shop-card .b.warn { background:#FFFBEB; color:#92400E; border:1px solid #FDE68A; }
+.shop-card .spec { margin:0; font-size:.78rem; color:#6B7280; line-height:1.7; }
+.shop-card .spec a { color:#FF6B35; font-weight:600; text-decoration:none; }
+.shop-card .price-row { margin-top:auto; display:flex; align-items:center;
+  justify-content:space-between; gap:8px; border-top:1px dashed #E5E7EB; padding-top:10px; }
+.shop-card .price .n { font-size:1.18rem; font-weight:700; color:#FF6B35; }
+.shop-card .price .h { display:block; font-size:.66rem; color:#9CA3AF; }
+.shop-card .obtn { background:#1F2937; color:#fff; font-size:.8rem; font-weight:600;
+  padding:8px 12px; border-radius:8px; text-decoration:none; white-space:nowrap; }
+.shop-card .obtn:hover { background:#FF6B35; }
+.shop-card .meta { margin:0; font-size:.74rem; color:#9CA3AF; line-height:1.6; }
+.shop-card .meta a { color:#FF6B35; font-weight:600; text-decoration:none; }
+/* v4.5 網店卡（Herry 逐字修訂版）：中主英細命名＋tag＋短 badge */
+.shop-card h4 a { color:#1F2937; text-decoration:none; }
+.shop-card h4 a:hover { color:#FF6B35; }
+.shop-card h4 .en { display:block; font-size:.74rem; font-weight:400; color:#9CA3AF; margin-top:2px; }
+.shop-card .tag-chip, .item-title .tag-chip { align-self:flex-start; font-size:.7rem; font-weight:700;
+  letter-spacing:.4px; color:#7C3AED; background:#F5F3FF; border:1px solid #DDD6FE;
+  border-radius:6px; padding:2px 8px; }
+/* v4.5 badge 樣式通用化（shop-card 同詳情頁共用） */
+.badges { display:flex; flex-wrap:wrap; gap:6px; }
+.item-title + .badges { margin:0 0 14px; }
+.badges .b { font-size:.74rem; font-weight:600; border-radius:999px; padding:3px 10px;
+  background:#F3F4F6; color:#4B5563; white-space:nowrap; }
+.badges .b.fire { background:#FFF7ED; color:#C2410C; border:1px solid #FED7AA; }
+.badges .b.ok { background:#F0FDF4; color:#166534; border:1px solid #BBF7D0; }
+.badges .b.dl { background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; }
+.badges .b.warn { background:#FFFBEB; color:#92400E; border:1px solid #FDE68A; }
+/* v4.5 詳情頁 print/item/<id>.html */
+.crumb { font-size:.86rem; margin:0 0 14px; }
+.crumb a { color:#FF6B35; font-weight:600; text-decoration:none; }
+.item-gal { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 18px; }
+.item-gal figure { margin:0; background:#F9FAFB; border:1px solid #E5E7EB; border-radius:12px; overflow:hidden; }
+.item-gal .gal-main { grid-column:1 / -1; }
+.item-gal img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+.item-gal figcaption { font-size:.72rem; color:#9CA3AF; padding:6px 10px; line-height:1.5; }
+.item-gal figcaption a { color:#FF6B35; }
+.item-title { margin:0 0 10px; }
+.item-title h1 { margin:6px 0 4px; font-size:1.5rem; line-height:1.35; color:#111827; }
+.item-title .en { font-size:.95rem; color:#9CA3AF; font-weight:400; }
+.cn-note { font-size:.78rem; color:#6B7280; line-height:1.7; margin:4px 0 0; }
+.item-buyrow { display:flex; align-items:center; justify-content:space-between; gap:12px;
+  flex-wrap:wrap; background:#fff; border:1px dashed #E5E7EB; border-radius:10px;
+  padding:12px 16px; margin:0 0 18px; }
+.item-buyrow .price .n { font-size:1.35rem; font-weight:700; color:#FF6B35; }
+.item-buyrow .price .h { display:block; font-size:.68rem; color:#9CA3AF; }
+.item-buyrow .obtn { background:#FF6B35; color:#fff; font-weight:700; font-size:.95rem;
+  padding:12px 20px; border-radius:9px; text-decoration:none; white-space:nowrap; }
+.item-buyrow .obtn:hover { background:#E85A26; }
+.item-sec { background:#fff; border:1px solid #E5E7EB; border-radius:12px; padding:16px 18px; margin:0 0 16px; }
+.item-sec h3 { margin:0 0 10px; font-size:1rem; color:#111827; }
+.item-sec ul { margin:0; padding-left:18px; font-size:.88rem; color:#4B5563; line-height:1.8; }
+.item-sec ul li { margin-bottom:4px; }
+.item-sec p { font-size:.88rem; color:#4B5563; line-height:1.8; margin:0 0 8px; }
+.item-sec .lic-line { font-size:.84rem; color:#6B7280; line-height:1.8; margin:6px 0; }
+.item-sec .lic-line strong { color:#374151; }
+.item-sec code { font-size:.78rem; background:#F9FAFB; border:1px solid #E5E7EB;
+  border-radius:4px; padding:1px 6px; word-break:break-all; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "皇輿爭霸（Dominion）收納內膽（Dominion Board Game Insert）",
+  "url": "https://unitaryhk.com/print/item/printables-441134.html",
+  "sku": "printables-441134",
+  "brand": {
+    "@type": "Brand",
+    "name": "UNITARY"
+  },
+  "description": "皇輿爭霸王國牌直豎排，逐疊攞牌唔散。 UNITARY 3D 打印代印，香港製作。",
+  "image": [
+    "https://unitaryhk.com/print/img/printables-441134.jpg"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "180",
+    "priceCurrency": "HKD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://unitaryhk.com/print/item/printables-441134.html",
+    "priceValidUntil": "2027-12-31"
+  }
+}
+</script>
+</head>
+<body>
+<div class="nav"><div class="nav-inner"><a href="../../board-game/"><img src="../../logo.png" alt="UNITARY"></a></div></div><div class="p-wrap">
+<p class="crumb"><a href="../">← 返代打印目錄</a></p>
+<div class="item-gal"><figure class="gal-main"><img src="../img/printables-441134.jpg" alt="皇輿爭霸（Dominion）收納內膽 產品相"><figcaption>產品相：Printables @Jarcec · <a href="https://www.printables.com/model/441134" target="_blank" rel="noopener">模型原頁</a></figcaption></figure></div>
+<div class="item-title"><span class="tag-chip">收納內膽</span>
+<h1>皇輿爭霸（Dominion）收納內膽</h1>
+<div class="en">Dominion Board Game Insert</div>
+<p class="cn-note">譯名：遊戲名：官方中文名「皇輿爭霸」（Dominion）</p><p class="cn-note">相容遊戲：皇輿爭霸（Dominion）</p></div>
+<div class="badges"><span class="b ok">可商用</span><span class="b ok">CC BY/SA</span><span class="b dl">⬇ 454 下載</span></div>
+<div class="item-buyrow"><div class="price"><span class="n">≈ HK$180</span><span class="h">按成品計・估算（切片核實後報實價）</span></div><a class="obtn" href="https://docs.google.com/forms/d/e/1FAIpQLSeg_CrMrBn3ACg5mzbz3QGrhzcXiAtE3PTzY473mUiozG0mOQ/viewform?entry.205110882=%E7%9A%87%E8%BC%BF%E7%88%AD%E9%9C%B8%EF%BC%88Dominion%EF%BC%89%E6%94%B6%E7%B4%8D%E5%85%A7%E8%86%BD%EF%BC%88Dominion+Board+Game+Insert%EF%BC%89" target="_blank" rel="noopener">📝 落單印呢款（Google Form）</a></div>
+<div class="item-sec"><h3>📋 買前資訊</h3><ul><li>📏 <strong>相容尺寸</strong>：<em>未核實</em> —— 印之前我哋會同你隻盒核對，唔會亂寫數。落單時講明你隻盒嘅牌型／尺寸就得。</li><li>📦 <strong>唔包遊戲本身</strong>：呢個係收納／配件打印成品，遊戲盒、卡、token 同所有原廠配件都唔包。</li><li>🧱 <strong>重量</strong>：估算 300 g（<strong>未實測</strong>）—— 印之前會先切片稱重再報實價</li></ul></div>
+<div class="item-sec"><h3>🔑 授權（全文字）</h3><p class="lic-line"><strong>授權</strong>：CC BY 4.0</p><p class="lic-line"><strong>平台原始標示</strong>：Creative Commons — Attribution</p><p class="lic-line"><strong>呢類授權點睇</strong>（CC-BY-SA）：免費可商用授權（CC BY／CC BY-SA／GPL v2）：唔使另外買授權檔，付咗打印費就可以印。CC BY 要標作者、連結授權同話明有無改動。</p><p class="lic-line"><strong>合規做法</strong>：標作者 + 連結授權 + 註明有無改動；改作要同授權發佈（md §1 CC BY／CC BY-SA 欄）。</p><p class="lic-line"><strong>署名行（印喺商品說明）</strong>：<code>Design: jarcec_81825 / Dominion Board Game Insert / License: CC BY 4.0 / https://www.printables.com/model/441134</code></p><p class="lic-line"><strong>改作</strong>：可以改作（改咗要照同一類授權發佈）。</p></div>
+<div class="item-sec"><h3>👤 設計者同出處</h3><p class="lic-line"><strong>設計者</strong>：jarcec_81825</p><p class="lic-line"><strong>出處</strong>：<a href="https://www.printables.com/model/441134" target="_blank" rel="noopener">Printables 模型頁</a></p><p class="lic-line"><strong>需求訊號</strong>：Printables 顯示 454 次下載（查核日期 2026-12-25）</p></div>
+
+<div class="band"><h3>呢款啱你？即刻落單</h3>
+<p>價錢按成品計（視乎用料重量），1–2 個工作天內回覆報價；落單前我哋會同你核對隻盒尺寸。</p>
+<div class="row"><a class="obtn" href="https://docs.google.com/forms/d/e/1FAIpQLSeg_CrMrBn3ACg5mzbz3QGrhzcXiAtE3PTzY473mUiozG0mOQ/viewform?entry.205110882=%E7%9A%87%E8%BC%BF%E7%88%AD%E9%9C%B8%EF%BC%88Dominion%EF%BC%89%E6%94%B6%E7%B4%8D%E5%85%A7%E8%86%BD%EF%BC%88Dominion+Board+Game+Insert%EF%BC%89" target="_blank" rel="noopener">📝 落單印呢款（Google Form）</a><a class="pbtn" href="../">← 睇其他款</a></div></div>
+</div><div class="blog-footer"><p>© 2026 UNITARY &nbsp;·&nbsp; <a href="../../board-game/">← 開枱指南</a> &nbsp;·&nbsp; <a href="../../print/">🖨️ 代打印服務</a> &nbsp;·&nbsp; <a href="../../downloads/">📥 免費資源</a> &nbsp;·&nbsp; <a href="../../blog/">📖 部落格</a> &nbsp;·&nbsp; <a href="../../products/">🛒 產品</a> &nbsp;·&nbsp; <a href="https://instagram.com/unitary.hk">Instagram</a> &nbsp;·&nbsp; <a href="../../sitemap.xml">Sitemap</a></p></div></body></html>

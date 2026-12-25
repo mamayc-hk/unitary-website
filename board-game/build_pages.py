@@ -1758,6 +1758,52 @@ PRODUCTS_CSS = """
 .shop-card .obtn:hover { background:#FF6B35; }
 .shop-card .meta { margin:0; font-size:.74rem; color:#9CA3AF; line-height:1.6; }
 .shop-card .meta a { color:#FF6B35; font-weight:600; text-decoration:none; }
+/* v4.5 網店卡（Herry 逐字修訂版）：中主英細命名＋tag＋短 badge */
+.shop-card h4 a { color:#1F2937; text-decoration:none; }
+.shop-card h4 a:hover { color:#FF6B35; }
+.shop-card h4 .en { display:block; font-size:.74rem; font-weight:400; color:#9CA3AF; margin-top:2px; }
+.shop-card .tag-chip, .item-title .tag-chip { align-self:flex-start; font-size:.7rem; font-weight:700;
+  letter-spacing:.4px; color:#7C3AED; background:#F5F3FF; border:1px solid #DDD6FE;
+  border-radius:6px; padding:2px 8px; }
+/* v4.5 badge 樣式通用化（shop-card 同詳情頁共用） */
+.badges { display:flex; flex-wrap:wrap; gap:6px; }
+.item-title + .badges { margin:0 0 14px; }
+.badges .b { font-size:.74rem; font-weight:600; border-radius:999px; padding:3px 10px;
+  background:#F3F4F6; color:#4B5563; white-space:nowrap; }
+.badges .b.fire { background:#FFF7ED; color:#C2410C; border:1px solid #FED7AA; }
+.badges .b.ok { background:#F0FDF4; color:#166534; border:1px solid #BBF7D0; }
+.badges .b.dl { background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; }
+.badges .b.warn { background:#FFFBEB; color:#92400E; border:1px solid #FDE68A; }
+/* v4.5 詳情頁 print/item/<id>.html */
+.crumb { font-size:.86rem; margin:0 0 14px; }
+.crumb a { color:#FF6B35; font-weight:600; text-decoration:none; }
+.item-gal { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 18px; }
+.item-gal figure { margin:0; background:#F9FAFB; border:1px solid #E5E7EB; border-radius:12px; overflow:hidden; }
+.item-gal .gal-main { grid-column:1 / -1; }
+.item-gal img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+.item-gal figcaption { font-size:.72rem; color:#9CA3AF; padding:6px 10px; line-height:1.5; }
+.item-gal figcaption a { color:#FF6B35; }
+.item-title { margin:0 0 10px; }
+.item-title h1 { margin:6px 0 4px; font-size:1.5rem; line-height:1.35; color:#111827; }
+.item-title .en { font-size:.95rem; color:#9CA3AF; font-weight:400; }
+.cn-note { font-size:.78rem; color:#6B7280; line-height:1.7; margin:4px 0 0; }
+.item-buyrow { display:flex; align-items:center; justify-content:space-between; gap:12px;
+  flex-wrap:wrap; background:#fff; border:1px dashed #E5E7EB; border-radius:10px;
+  padding:12px 16px; margin:0 0 18px; }
+.item-buyrow .price .n { font-size:1.35rem; font-weight:700; color:#FF6B35; }
+.item-buyrow .price .h { display:block; font-size:.68rem; color:#9CA3AF; }
+.item-buyrow .obtn { background:#FF6B35; color:#fff; font-weight:700; font-size:.95rem;
+  padding:12px 20px; border-radius:9px; text-decoration:none; white-space:nowrap; }
+.item-buyrow .obtn:hover { background:#E85A26; }
+.item-sec { background:#fff; border:1px solid #E5E7EB; border-radius:12px; padding:16px 18px; margin:0 0 16px; }
+.item-sec h3 { margin:0 0 10px; font-size:1rem; color:#111827; }
+.item-sec ul { margin:0; padding-left:18px; font-size:.88rem; color:#4B5563; line-height:1.8; }
+.item-sec ul li { margin-bottom:4px; }
+.item-sec p { font-size:.88rem; color:#4B5563; line-height:1.8; margin:0 0 8px; }
+.item-sec .lic-line { font-size:.84rem; color:#6B7280; line-height:1.8; margin:6px 0; }
+.item-sec .lic-line strong { color:#374151; }
+.item-sec code { font-size:.78rem; background:#F9FAFB; border:1px solid #E5E7EB;
+  border-radius:4px; padding:1px 6px; word-break:break-all; }
 """
 
 P_NAV = ('<div class="nav"><div class="nav-inner">'
@@ -2010,106 +2056,296 @@ def _print_img_rel(images, it):
     return None
 
 
-def _shop_card(ps, cat, images, it, featured_note=None):
-    """v4.4: 網店格式產品卡（shop spec：Folded Space／TowerRex／烏鴉盒子／MonsterGeek）——
-    相 → 遊戲名／款名 → 授權 badge → ⬇下載 → 售價 → 落單掣。
-    誠實標示原樣保留：克重係估算（未實測）、授權逐款標、唔包遊戲本身見聲明區。"""
+def load_print_item_meta():
+    """v4.5: 每款中英命名／tag／一句介紹／譯名來源／封面相槽（board-game/print-item-meta.json）。
+    規則 4 命名：主要中文、英文細字（官方中文名／常見譯名附來源／暫譯都標明 cn_note）；
+    規則 2：tag（遊戲分類）＋一句介紹；規則 1：封面相（BGG 2026-12-25 全線 Cloudflare 擋 → 全部待補，冇抄第二來源）。"""
+    p = ROOT / 'print-item-meta.json'
+    if not p.exists():
+        return {}
+    return json.loads(p.read_text(encoding='utf-8')).get('items') or {}
+
+
+def _shop_card(ps, cat, images, metas, it):
+    """v4.5: 網店格式產品卡（2026-12-25 Herry 逐字修訂版 8 條規則）——
+    相 → 遊戲名（中主英細）→ tag（遊戲分類）→ 一句介紹 → badge（簡短）→ 售價明碼 → 購買掣。
+    買前資訊（相容尺寸／唔包遊戲本身／未實測／授權全文）移入詳情頁 item/<id>.html（規則 6）；
+    卡上購買掣＋卡名連去詳情頁，詳情頁先有落單掣直接開 Form（兩層都有掣，方便直接落單）。"""
+    verified = (it.get('status') == 'verified')
+    m_ = metas.get(str(it.get('id') or '')) or {}
+    name = escape_html(str(m_.get('name_cn') or it.get('name') or '（未上架模型）'))
+    name_en = escape_html(str(it.get('name') or ''))
+    tag = escape_html(str(m_.get('tag') or ''))
+    detail_href = 'item/' + str(it.get('id')) + '.html'
+
+    # ① 相（產品相為主；封面相待補 —— BGG 全線擋，唔好亂抄第二來源。相連去詳情頁）
+    img_src = _print_img_rel(images, it)
+    if verified and img_src:
+        im_ = images.get(str(it.get('id') or '')) or {}
+        who = im_.get('username') or str(it.get('author') or '?')
+        credit = '圖：Printables @' + who
+        ph = ('<a class="ph" href="' + detail_href + '">'
+              '<img src="' + img_src + '" loading="lazy" alt="' + name + ' 產品相">'
+              '<span class="credit">' + escape_html(credit) + '</span></a>')
+    else:
+        ph = ('<a class="ph" href="' + detail_href + '"><div class="noimg"><span class="ic">📦</span>'
+              '<span>' + ('相片整理中' if verified else '資料核實中') + '</span></div></a>')
+
+    # ② 遊戲名（中主英細，規則 4）→ ③ tag 遊戲分類（規則 2）→ ④ 一句介紹（規則 2）
+    bd = ('<h4><a href="' + detail_href + '">' + name + '</a>'
+          '<span class="en">' + name_en + '</span></h4>')
+    if tag:
+        bd += '<span class="tag-chip">' + tag + '</span>'
+    intro = m_.get('intro')
+    if intro:
+        bd += '<p class="note">' + escape_html(str(intro)) + '</p>'
+
+    # ⑤ badges（規則 3：狀態一眼見到，全部簡短；詳細授權文字移入詳情頁）
+    b = []
+    if it.get('first_batch'):
+        b.append('<span class="b fire">🔥 首批</span>')
+    if verified:
+        b.append('<span class="b ok">可商用</span>')
+        lic_short = {'CC-BY-SA': 'CC BY/SA', 'CC0': 'CC0', 'Royalty-Free': '按單購買'}.get(
+            str(it.get('license_kind') or ''), '')
+        if lic_short:
+            b.append('<span class="b ok">' + escape_html(lic_short) + '</span>')
+        if isinstance(it.get('downloads'), int):
+            b.append('<span class="b dl">⬇ ' + format(it['downloads'], ',') + '</span>')
+        if it.get('grams_flag'):
+            b.append('<span class="b warn">未實測</span>')
+        if it.get('can_modify') is False:
+            b.append('<span class="b warn">不可改</span>')
+    else:
+        b.append('<span class="b warn">核實中</span>')
+        b.append('<span class="b warn">不可商用</span>')
+    bd += '<div class="badges">' + ''.join(b) + '</div>'
+
+    # ⑥ 售價（規則 2：明碼擺卡上；規則 7：卡上只出總價＋「估算」細字）
+    if verified and it.get('grams_estimate'):
+        price_html = ('<div class="price"><span class="n">≈ HK$' + str(item_price(ps, it))
+                      + '</span><span class="h">按成品計・估算</span></div>')
+    elif verified:
+        price_html = '<div class="price"><span class="h">切片後報價</span></div>'
+    else:
+        price_html = '<div class="price"><span class="h">核實後報價</span></div>'
+    # ⑦ 購買掣（連詳情頁 —— 詳情頁先有落單掣直接開 Form）
+    btn_label = '詳情・落單 →' if verified else '睇詳情 →'
+    obtn = ('<a class="obtn" href="' + detail_href + '">' + btn_label + '</a>')
+    bd += '<div class="price-row">' + price_html + obtn + '</div>'
+    return '<div class="shop-card">' + ph + '<div class="bd">' + bd + '</div></div>'
+
+
+def _item_buy_info_html(it):
+    """詳情頁「買前資訊」一節（規則 6：相容尺寸＋唔包遊戲本身聲明＋未實測標明，唔准收埋）。"""
+    lis = []
+    if it.get('box_size_mm'):
+        s = '📏 <strong>相容正版盒尺寸</strong>：' + escape_html(str(it['box_size_mm']))
+        if it.get('box_class'):
+            s += '（' + escape_html(str(it['box_class'])) + '）'
+        if it.get('box_size_source'):
+            first_url = str(it['box_size_source']).split('；')[0].strip()
+            s += ' <a href="' + escape_html(first_url) + '"' + P_EXT + '>來源</a>'
+        lis.append('<li>' + s + '</li>')
+    elif it.get('box_size_short'):
+        lis.append('<li>📏 <strong>相容正版盒尺寸</strong>：' + escape_html(str(it['box_size_short']))
+                   + '（未逐項核實 —— 印之前我哋會同你隻盒核對）</li>')
+    elif it.get('size_mm'):
+        lis.append('<li>📏 <strong>成品尺寸</strong>：' + escape_html(str(it['size_mm']))
+                   + '（未逐項核實）</li>')
+    else:
+        lis.append('<li>📏 <strong>相容尺寸</strong>：<em>未核實</em> —— 印之前我哋會同你隻盒核對，'
+                   '唔會亂寫數。落單時講明你隻盒嘅牌型／尺寸就得。</li>')
+    lis.append('<li>📦 <strong>唔包遊戲本身</strong>：呢個係收納／配件打印成品，'
+               '遊戲盒、卡、token 同所有原廠配件都唔包。</li>')
+    if it.get('grams_estimate'):
+        g = '🧱 <strong>重量</strong>：估算 ' + str(int(it['grams_estimate'])) + ' g（<strong>未實測</strong>'
+        if it.get('grams_range'):
+            g += '，推算範圍 ' + escape_html(str(it['grams_range'])) + ' g'
+        g += '）—— 印之前會先切片稱重再報實價'
+        if it.get('grams_note'):
+            g += '；' + escape_html(str(it['grams_note']))
+        lis.append('<li>' + g + '</li>')
+    else:
+        lis.append('<li>🧱 <strong>重量</strong>：未有估算 —— 會喺報價前切片稱重（未實測）。</li>')
+    if it.get('can_modify') is False:
+        m_ = '✋ <strong>改編限制</strong>：' + escape_html(
+            str(it.get('modification_note') or '呢個授權禁止改編，唔可以為客人改尺寸；只能原樣印。'))
+        lis.append('<li>' + m_ + '</li>')
+    return '<ul>' + ''.join(lis) + '</ul>'
+
+
+def _item_license_html(it, labels):
+    """詳情頁「授權」一節（規則 6：授權全文字移入內頁，逐款誠實標示）。"""
+    out = []
+    if it.get('license_type'):
+        out.append('<p class="lic-line"><strong>授權</strong>：' + escape_html(str(it['license_type'])) + '</p>')
+    if it.get('api_license') and it.get('api_license') != it.get('license_type'):
+        out.append('<p class="lic-line"><strong>平台原始標示</strong>：' + escape_html(str(it['api_license'])) + '</p>')
+    kind = it.get('license_kind')
+    if kind and (labels.get(kind) or {}).get('note'):
+        out.append('<p class="lic-line"><strong>呢類授權點睇</strong>（' + escape_html(kind) + '）：'
+                   + escape_html(str((labels.get(kind) or {}).get('note') or '')) + '</p>')
+    if it.get('licence_note'):
+        out.append('<p class="lic-line"><strong>合規做法</strong>：' + escape_html(str(it['licence_note'])) + '</p>')
+    if it.get('attribution_line'):
+        out.append('<p class="lic-line"><strong>署名行（印喺商品說明）</strong>：<code>'
+                   + escape_html(str(it['attribution_line'])) + '</code></p>')
+    if it.get('license_cost_note'):
+        out.append('<p class="lic-line"><strong>授權費</strong>：包喺報價（'
+                   + escape_html(str(it['license_cost_note'])) + '）。</p>')
+    if it.get('can_modify') is not None:
+        out.append('<p class="lic-line"><strong>改作</strong>：'
+                   + ('可以改作（改咗要照同一類授權發佈）。' if it.get('can_modify')
+                      else '唔可以改作 —— 只可以原樣印。') + '</p>')
+    return ''.join(out)
+
+
+def render_print_item_page(ps, cat, images, metas, it):
+    """v4.5: /print/item/<id>.html 每款詳情頁（規則 6：買前資訊要齊，放內頁唔准收埋）——
+    相集（產品相＋封面相如果有）→ 中英命名＋譯名來源 → tag/badge → 售價 → 買前資訊
+    （相容尺寸・唔包遊戲本身・未實測）→ 授權全文字 → 設計者出處 → 落單掣（Form 預填 entry.205110882）。"""
     labels = cat.get('license_kind_labels') or {}
     form_cfg = (ps.get('upload') or {}).get('form') or {}
     furl = print_order_form_url(ps)
     prefill_key = form_cfg.get('prefill_entry') or ''
-    order_btn_label = form_cfg.get('order_btn_label') or '落單印呢款 →'
     verified = (it.get('status') == 'verified')
-    name = escape_html(str(it.get('name') or '（未上架模型）'))
+    iid = str(it.get('id'))
+    m_ = metas.get(iid) or {}
+    game = m_.get('game') or {}
+    name_cn = str(m_.get('name_cn') or it.get('name') or iid)
+    name_en = str(it.get('name') or '')
+    tag = str(m_.get('tag') or '')
+    cn_note = str(m_.get('cn_note') or '')
+    intro = str(m_.get('intro') or it.get('design_note') or '')
+    canonical = 'https://unitaryhk.com/print/item/' + iid + '.html'
+    price_txt = str(item_price(ps, it)) if (verified and it.get('grams_estimate')) else ''
 
-    # ① 相（Printables 官方封面，credit 印喺相底；冇圖 = 統一 placeholder 方塊）
-    img_src = _print_img_rel(images, it)
-    if verified and img_src:
-        m_ = images.get(str(it.get('id') or '')) or {}
-        who = m_.get('username') or str(it.get('author') or '?')
-        credit = '圖：Printables @' + who
-        ph = ('<a class="ph" href="' + escape_html(str(it['source_url'])) + '"' + P_EXT + '>'
-              '<img src="' + img_src + '" loading="lazy" alt="' + name + '（Printables 封面）">'
-              '<span class="credit">' + escape_html(credit) + '</span></a>')
-    else:
-        ph = ('<div class="ph"><div class="noimg"><span class="ic">📦</span>'
-              '<span>' + ('相片整理中' if verified else '資料核實中') + '</span></div></div>')
+    # 相集（規則 1：產品相為主；封面相槽 —— BGG 被擋待補，冇抄第二來源）
+    img_rel = _print_img_rel(images, it)
+    im_ = images.get(iid) or {}
+    gal = []
+    if verified and img_rel:
+        gal.append('<figure class="gal-main"><img src="../' + img_rel + '" alt="'
+                   + escape_html(name_cn) + ' 產品相">'
+                   '<figcaption>產品相：Printables @' + escape_html(str(im_.get('username') or it.get('author') or '?'))
+                   + ' · <a href="' + escape_html(str(it.get('source_url') or '')) + '"' + P_EXT + '>模型原頁</a></figcaption></figure>')
+    cover_rel = m_.get('cover')
+    if cover_rel and (ROOT.parent / 'print' / cover_rel).exists():
+        gal.append('<figure class="gal-cover"><img src="../' + escape_html(str(cover_rel)) + '" alt="'
+                   + escape_html(name_cn) + ' 遊戲封面相">'
+                   '<figcaption>遊戲封面相：BoardGameGeek（封面版權屬出版社，零售頁面按行業慣例標示出處）</figcaption></figure>')
+    if not gal:
+        gal.append('<div class="noimg"><span class="ic">📦</span><span>相片整理中</span></div>')
+    gallery = '<div class="item-gal">' + ''.join(gal) + '</div>'
 
-    # ② 名＋簡介（首批款用 first_batch_note：點解佢最需要收納）
-    bd = '<h4>' + name + '</h4>'
-    note = featured_note or ((it.get('blurb') or it.get('design_note')) if verified else None)
-    if note:
-        bd += '<p class="note">' + escape_html(str(note)) + '</p>'
+    # 命名（規則 4：中主英細；譯名來源／暫譯標明）＋ tag
+    title_html = ('<div class="item-title"><span class="tag-chip">' + escape_html(tag) + '</span>\n'
+                  '<h1>' + escape_html(name_cn) + '</h1>\n'
+                  '<div class="en">' + escape_html(name_en) + '</div>\n'
+                  + ('<p class="cn-note">譯名：' + escape_html(cn_note) + '</p>' if cn_note else '')
+                  + ('<p class="cn-note">相容遊戲：' + escape_html(str(game.get('cn') or ''))
+                     + '（' + escape_html(str(game.get('en') or '')) + '）</p>' if game else '')
+                  + '</div>')
 
-    # ③ badges：🔥首批／授權（可商用標示）／⬇下載數／⚠️未實測或核實中
+    # badge（同一組簡短 badge）
     b = []
     if it.get('first_batch'):
         b.append('<span class="b fire">🔥 首批</span>')
-    if verified and it.get('license_kind'):
-        lab = (labels.get(it['license_kind']) or {}).get('label') or it['license_kind']
-        b.append('<span class="b ok">🏷️ ' + escape_html(lab) + '</span>')
-    if verified and isinstance(it.get('downloads'), int):
-        b.append('<span class="b dl">⬇ ' + format(it['downloads'], ',') + ' 下載</span>')
-    if verified and it.get('grams_flag'):
-        b.append('<span class="b warn">⚠️ 克重估算未實測</span>')
-    if verified and it.get('can_modify') is False:
-        b.append('<span class="b warn">✋ 唔可改作</span>')
-    if not verified:
-        b.append('<span class="b warn">⚠️ 資料核實中</span>')
-    bd += '<div class="badges">' + ''.join(b) + '</div>'
-
-    # 買前資訊（相容尺寸照 FS／TowerRex sizing 格式；重量全部標明估算未實測）
-    spec = ''
     if verified:
-        if it.get('box_size_mm'):
-            spec += ('📏 相容正版盒 ' + escape_html(str(it['box_size_mm']))
-                     + '（' + escape_html(str(it.get('box_class') or '盒')) + '）')
-            if it.get('box_size_source'):
-                first_url = str(it['box_size_source']).split('；')[0].strip()
-                spec += ' <a href="' + escape_html(first_url) + '"' + P_EXT + '>來源</a>'
-            spec += '<br>'
-        elif it.get('size_mm'):
-            spec += '📏 尺寸 ' + escape_html(str(it['size_mm'])) + '<br>'
-        if it.get('grams_estimate'):
-            spec += '🧱 估算重量 ' + str(int(it['grams_estimate'])) + ' g（未實測'
-            if it.get('grams_range'):
-                spec += '，推算範圍 ' + escape_html(str(it['grams_range'])) + ' g'
-            spec += '）'
-        if it.get('grams_note'):
-            spec += escape_html(' · ' + str(it['grams_note']))
-        if it.get('can_modify') is False and it.get('modification_note'):
-            spec += '<br>✋ 改編限制：' + escape_html(str(it['modification_note']))
-    if spec:
-        bd += '<p class="spec">' + spec + '</p>'
+        b.append('<span class="b ok">可商用</span>')
+        lic_short = {'CC-BY-SA': 'CC BY/SA', 'CC0': 'CC0', 'Royalty-Free': '按單購買'}.get(
+            str(it.get('license_kind') or ''), '')
+        if lic_short:
+            b.append('<span class="b ok">' + escape_html(lic_short) + '</span>')
+        if isinstance(it.get('downloads'), int):
+            b.append('<span class="b dl">⬇ ' + format(it['downloads'], ',') + ' 下載</span>')
+        if it.get('grams_flag'):
+            b.append('<span class="b warn">未實測</span>')
+        if it.get('can_modify') is False:
+            b.append('<span class="b warn">不可改</span>')
+    else:
+        b.append('<span class="b warn">核實中</span>')
+        b.append('<span class="b warn">不可商用</span>')
+    badges_html = '<div class="badges">' + ''.join(b) + '</div>'
 
-    # ④ 售價（≈ HK$，按成品計估算）＋ ⑤ 落單掣（Google Form 預填 entry 不變）
+    # 售價＋落單掣（規則 8：詳情頁有直接開 Form 嘅落單掣；預填 entry.205110882）
     if verified and it.get('grams_estimate'):
-        price_html = ('<div class="price"><span class="n">≈ HK$' + str(item_price(ps, it))
-                      + '</span><span class="h">按成品計・估算</span></div>')
-    else:
+        price_html = ('<div class="price"><span class="n">≈ HK$' + price_txt + '</span>'
+                      '<span class="h">按成品計・估算（切片核實後報實價）</span></div>')
+        if it.get('price_note'):
+            price_html += '<p class="cn-note" style="margin:6px 0 0">' + escape_html(str(it['price_note'])) + '</p>'
+    elif verified:
         price_html = '<div class="price"><span class="h">切片後報價</span></div>'
-    obtn = ''
-    if furl and verified:
-        q = urllib.parse.quote_plus(str(it.get('name') or ''))
-        href = (furl + '?' + prefill_key + '=' + q) if prefill_key else furl
-        obtn = ('<a class="obtn" href="' + escape_html(href) + '"' + P_EXT + '>'
-                + escape_html(order_btn_label) + '</a>')
-    bd += '<div class="price-row">' + price_html + obtn + '</div>'
-
-    # meta：設計者／出處＋授權類型（SKU 資料原樣保留，逐款誠實標示）
-    if verified and it.get('source_url'):
-        meta = ('設計者 <strong>' + escape_html(str(it.get('author') or '未查到')) + '</strong> · '
-                '<a href="' + escape_html(str(it['source_url'])) + '"' + P_EXT + '>'
-                + escape_html(it.get('source_platform') or '原平台頁面') + '</a>'
-                + ' · ' + escape_html(str(it.get('license_type') or '')))
-        if it.get('license_cost_note'):
-            meta += ' · 授權費包喺報價（' + escape_html(str(it['license_cost_note'])) + '）'
-        if it.get('attribution_text'):
-            meta += '<br>署名（印喺商品說明）：' + escape_html(str(it['attribution_text']))
     else:
-        meta = '授權資料核實中 —— 核實前唔接單'
-    bd += '<p class="meta">' + meta + '</p>'
-    return '<div class="shop-card">' + ph + '<div class="bd">' + bd + '</div></div>'
+        price_html = ('<div class="price"><span class="h">授權核實中 —— 核實前唔接單，未有售價</span></div>')
+    order_btn = ''
+    if furl and verified:
+        q = urllib.parse.quote_plus(name_cn + '（' + name_en + '）')
+        href = (furl + '?' + prefill_key + '=' + q) if prefill_key else furl
+        order_btn = ('<a class="obtn" href="' + escape_html(href) + '"' + P_EXT + '>'
+                     '📝 落單印呢款（Google Form）</a>')
+    buyrow = '<div class="item-buyrow">' + price_html + order_btn + '</div>'
+
+    # 買前資訊＋授權＋出處（規則 6：全部內頁直出）
+    buy_sec = ('<div class="item-sec"><h3>📋 買前資訊</h3>' + _item_buy_info_html(it) + '</div>')
+    lic_sec = ('<div class="item-sec"><h3>🔑 授權（全文字）</h3>' + _item_license_html(it, labels) + '</div>')
+    src_bits = []
+    if it.get('author'):
+        src_bits.append('<p class="lic-line"><strong>設計者</strong>：' + escape_html(str(it['author'])) + '</p>')
+    if it.get('source_url'):
+        src_bits.append('<p class="lic-line"><strong>出處</strong>：<a href="'
+                        + escape_html(str(it['source_url'])) + '"' + P_EXT + '>'
+                        + escape_html(str(it.get('source_platform') or '原平台')) + ' 模型頁</a></p>')
+    if it.get('downloads_note'):
+        src_bits.append('<p class="lic-line"><strong>需求訊號</strong>：' + escape_html(str(it['downloads_note'])) + '</p>')
+    if not verified:
+        src_bits.append('<p class="lic-line">⚠️ <strong>狀態</strong>：授權資料核實中（現有標示係 NC 非商用授權）'
+                        '—— 核實前唔接單。</p>')
+    src_sec = ('<div class="item-sec"><h3>👤 設計者同出處</h3>' + ''.join(src_bits) + '</div>') if src_bits else ''
+    fb_note = ''
+    if it.get('first_batch_note'):
+        fb_note = ('<div class="item-sec"><h3>🔥 點解首批？</h3><p>'
+                   + escape_html(str(it['first_batch_note'])) + '</p></div>')
+
+    # JSON-LD Product（詳情頁先有價格結構化資料）
+    ld_dict = {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        'name': name_cn + '（' + name_en + '）',
+        'url': canonical,
+        'sku': iid,
+        'brand': {'@type': 'Brand', 'name': 'UNITARY'},
+        'description': (intro + ' UNITARY 3D 打印代印，香港製作。') if intro else 'UNITARY 3D 打印代印收納配件。',
+    }
+    if img_rel:
+        ld_dict['image'] = ['https://unitaryhk.com/print/' + img_rel]
+    if verified and it.get('grams_estimate'):
+        ld_dict['offers'] = {
+            '@type': 'Offer', 'price': price_txt, 'priceCurrency': 'HKD',
+            'availability': 'https://schema.org/InStock', 'url': canonical,
+            'priceValidUntil': '2027-12-31',
+        }
+    ld = json.dumps(ld_dict, ensure_ascii=False, indent=2)
+
+    body = ('<div class="p-wrap">\n'
+            '<p class="crumb"><a href="../">← 返代打印目錄</a></p>\n'
+            + gallery + '\n' + title_html + '\n' + badges_html + '\n' + buyrow + '\n'
+            + buy_sec + '\n' + lic_sec + '\n' + src_sec + '\n' + fb_note + '\n'
+            '<div class="band"><h3>呢款啱你？即刻落單</h3>\n'
+            '<p>價錢按成品計（視乎用料重量），1–2 個工作天內回覆報價；'
+            '落單前我哋會同你核對隻盒尺寸。</p>\n'
+            '<div class="row">'
+            + (order_btn if order_btn else
+               '<span class="pending" style="font-size:.86rem;color:#B45309;background:#FFFBEB;'
+               'border:1px solid #FDE68A;border-radius:8px;padding:10px 14px">⚠️ 授權核實中 —— 核實前唔接單</span>')
+            + '<a class="pbtn" href="../">← 睇其他款</a></div></div>\n'
+            '</div>')
+    desc = (name_cn + '（' + name_en + '）3D 打印代印。' + intro
+            + (' ≈HK$' + price_txt if price_txt else '')
+            + '。按成品計估算，唔包遊戲本身；相容尺寸同授權詳情見內文。')
+    return _p_head(name_cn + '｜' + name_en + ' — UNITARY 3D 打印代印', desc[:300], canonical,
+                   depth=2, jsonld=ld) + body + _p_foot(2)
 
 
 def render_featured_batch(ps):
@@ -2117,11 +2353,12 @@ def render_featured_batch(ps):
     前置（主打款放最前，唔再收喺目錄入面做表）。三重證據揀款說明照搬。"""
     cat = load_print_catalog()
     images = load_print_images()
+    metas = load_print_item_meta()
     fb = [it for it in (cat.get('items') or [])
           if it.get('first_batch') and it.get('status') == 'verified']
     if not fb:
         return ''
-    cards = ''.join(_shop_card(ps, cat, images, it, featured_note=it.get('first_batch_note'))
+    cards = ''.join(_shop_card(ps, cat, images, metas, it)
                     for it in fb)
     return ('<h2 class="p-h2" id="featured">🔥 首批 ' + str(len(fb)) + ' 款 —— 最需要收納嘅遊戲</h2>\n'
             '<p class="feat-intro">按「邊個遊戲最需要收納」用三重證據揀出：'
@@ -2183,6 +2420,7 @@ def render_print_catalog_block(ps):
 
     # 2026-12-25: 每款「落單印呢款 →」掣 —— Google Form 預填由 _shop_card 統一處理
     images = load_print_images()
+    metas = load_print_item_meta()
 
     # 第三方款：網店格式分組（2026-12-25 Herry 拍板組序）——
     # 🔥 首批 4 款已喺頂部獨立區塊；之後：
@@ -2217,7 +2455,7 @@ def render_print_catalog_block(ps):
                    else (1, 0),))
         group_html += ('<h3 class="cat-h3">' + escape_html(gd['title']) + '（' + str(len(g)) + ' 款）</h3>'
                        '<p class="cat-intro" style="font-weight:600">' + escape_html(gd['tag']) + '</p>'
-                       '<div class="shop-grid">' + ''.join(_shop_card(ps, cat, images, it) for it in g) + '</div>')
+                       '<div class="shop-grid">' + ''.join(_shop_card(ps, cat, images, metas, it) for it in g) + '</div>')
 
     # 🔥 下載數排行（top 10，全域降序；資料來自 print-catalog.json _downloads_ranking）
     dl_checked = ((cat.get('_downloads_ranking') or {}).get('checked')
@@ -2245,7 +2483,7 @@ def render_print_catalog_block(ps):
     body = ''
     if originals:
         body += ('<h3 class="cat-h3">🧩 我哋自己設計</h3>'
-                 '<div class="shop-grid">' + ''.join(_shop_card(ps, cat, images, it) for it in originals) + '</div>')
+                 '<div class="shop-grid">' + ''.join(_shop_card(ps, cat, images, metas, it) for it in originals) + '</div>')
     else:
         body += ('<h3 class="cat-h3">🧩 我哋自己設計</h3>'
                  '<div class="cat-note">⚠️ <strong>暫時未有</strong> —— '
@@ -2463,7 +2701,7 @@ def render_print_upload_page(ps):
 
 
 def build_print_service():
-    """v4.0: 產生 /print/ 同 /print/upload/"""
+    """v4.0: 產生 /print/ 同 /print/upload/；v4.5: 加 /print/item/<id>.html 每款詳情頁"""
     ps = load_print_service()
     pdir = ROOT.parent / 'print'
     (pdir / 'upload').mkdir(parents=True, exist_ok=True)
@@ -2473,6 +2711,26 @@ def build_print_service():
     (pdir / 'upload' / 'index.html').write_text(uh, encoding='utf-8')
     print(f"  ✓ print/index.html ({len(ph)} chars)")
     print(f"  ✓ print/upload/index.html ({len(uh)} chars)")
+
+    # v4.5: 每款一個詳情頁（規則 6：買前資訊／授權全文／落單掣移入內頁）
+    cat = load_print_catalog()
+    images = load_print_images()
+    metas = load_print_item_meta()
+    items = [it for it in (cat.get('items') or [])
+             if not (it.get('skip_render') or it.get('hidden'))]
+    idir = pdir / 'item'
+    idir.mkdir(parents=True, exist_ok=True)
+    for it in items:
+        ih = render_print_item_page(ps, cat, images, metas, it)
+        (idir / (str(it['id']) + '.html')).write_text(ih, encoding='utf-8')
+    keep = {str(it['id']) + '.html' for it in items}
+    stale_n = 0
+    for f in idir.glob('*.html'):
+        if f.name not in keep:
+            f.unlink()
+            stale_n += 1
+            print(f"  🗑 item/{f.name} 已移除（無對應款）")
+    print(f"  ✓ print/item/ 詳情頁 x {len(items)}（清走 {stale_n} 隻舊檔）")
 
 
 
