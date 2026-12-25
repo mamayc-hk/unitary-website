@@ -540,7 +540,7 @@
       "downloads_note": "Printables 顯示 1268 次下載（查核日期 2026-12-25）",
       "downloads_source": "Printables GraphQL API（print.id=255982 → downloadCount）",
       "first_batch": true,
-      "first_batch_note": "首批中盒款。CC BY-SA remix：出處須同時列原作＋remix 作者（share-alike：改版要同授權公開）。克重推算未實測，售價按成品計。",
+      "first_batch_note": "首批中盒款（2026-12-25 揀選）。CC BY 4.0：可商用，出處列作者即可。克重推算未實測（約 320g），售價按成品計。",
       "box_class": "中"
     },
     {
@@ -1701,7 +1701,8 @@
     "mid_box": {
       "game": "Cascadia",
       "model": "Cascadia Board Game Insert Remix",
-      "note": "2026-12-25 Herry 揀選"
+      "note": "2026-12-25 Herry 揀選",
+      "licence": "CC BY 4.0 (gexgecko)"
     }
   }
 }
