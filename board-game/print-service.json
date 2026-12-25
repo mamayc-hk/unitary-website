@@ -15,43 +15,43 @@
   },
   "service_tiers": [
     {
-      "id": "small",
-      "icon": "🔹",
-      "name": "細件",
-      "spec": "打印重量 < 50g、機時 < 2 小時",
-      "price_label": "HK$60",
+      "id": "ex50",
+      "icon": "⚪",
+      "name": "50 g  example",
+      "spec": "例如細件分隔牌、標籤牌",
+      "price_label": "PETG HK$60｜PLA HK$50",
       "price_hkd": 60,
-      "note": "例如細配件、分隔牌、卡套位小件。"
+      "note": "按實際重量計，唔係固定價。"
     },
     {
-      "id": "standard",
-      "icon": "🔸",
-      "name": "標準件",
-      "spec": "打印重量 50–150g、機時 2–6 小時",
-      "price_label": "HK$120",
+      "id": "ex100",
+      "icon": "🔘",
+      "name": "100 g example",
+      "spec": "例如中型卡牌托、token 盒",
+      "price_label": "PETG HK$120｜PLA HK$100",
       "price_hkd": 120,
-      "note": "例如一般收納內膽、卡磚保護框。"
+      "note": "按實際重量計。"
     },
     {
-      "id": "large",
-      "icon": "🔺",
-      "name": "大件",
-      "spec": "打印重量 150–300g、機時 6–12 小時",
-      "price_label": "HK$200",
+      "id": "ex200",
+      "icon": "⬛",
+      "name": "200 g example",
+      "spec": "例如桌遊收納內膽、完整分格盤",
+      "price_label": "PETG HK$240｜PLA HK$200",
       "price_hkd": 200,
-      "note": "例如整盒式收納內膽、大件公仔。"
+      "note": "按實際重量計。"
     },
     {
-      "id": "oversize",
-      "icon": "❓",
-      "name": "超重",
-      "spec": "打印重量 > 300g，或機時 > 12 小時",
+      "id": "over",
+      "icon": "📐",
+      "name": "超過 300 g 或需特殊處理",
+      "spec": "實物大件、需拆件、特殊後處理",
       "price_label": "需報價",
       "price_hkd": null,
-      "note": "體積大或者要分幾日先印得晒，我睇完切片先報價，唔會夾硬收個標準價。"
+      "note": "報價會按切片結果。"
     }
   ],
-  "tier_note": "分級同時睇打印重量同機時，兩樣都計 —— 淨係睇重量會低估大而薄嘅件（例如 120g 但要印 8 小時），淨係睇時間會低估重而密嘅件（例如 250g 但只需 3 小時）。報價會寫明當時用咗邊一級。",
+  "tier_note": "價目以**每克**計：黑色 PETG HK$1.2/g、白色 PLA HK$1.0/g（含材料、包裝、STL 授權副本成本）。你交檔案（或者揀目錄入面嘅款）之後，我哋切片睇實際重量，再報實際價錢。",
   "addons": [
     {
       "id": "finishing",
@@ -272,5 +272,47 @@
     "upload_canonical": "https://unitaryhk.com/print/upload/",
     "area": "Hong Kong",
     "currency": "HKD"
-  }
+  },
+  "pricing_model": "按重量計價（每克）—— 唔收起機費、唔收機時費",
+  "per_gram": {
+    "currency": "HKD",
+    "petg": 1.2,
+    "pla": 1.0,
+    "includes": [
+      "材料：黑色 PETG 約 HK$0.003/g、白色 PLA 約 HK$0.004/g（實際以當批料價為準）",
+      "包裝：氣泡袋 + 外盒 + 膠袋",
+      "STL 授權副本成本：Royalty-Free 授權檔按件攤分；CC-BY-SA 免費模型唔計"
+    ],
+    "excludes": [
+      "加快（48 小時內）＋50%",
+      "組裝／打磨／上色 ＋HK$40 起",
+      "同一 STL 第 2 件起 −30%",
+      "到店自取 −HK$20"
+    ],
+    "minimum_spend": 30,
+    "minimum_spend_note": "最小消費 HK$30（覆蓋切片、包裝同第一次溝通等固定成本；太細嘅件唔會收少過呢個數）",
+    "examples": [
+      {
+        "weight": "50 g",
+        "petg": "HK$60",
+        "pla": "HK$50"
+      },
+      {
+        "weight": "100 g",
+        "petg": "HK$120",
+        "pla": "HK$100"
+      },
+      {
+        "weight": "200 g",
+        "petg": "HK$240",
+        "pla": "HK$200"
+      }
+    ]
+  },
+  "size_disclaimer": "尺寸係按正版盒（官方盒）標示，唔係按你手上嗰一盒實測 —— 同一款遊戲唔同版次／唔同地區版嘅盒身可能略有差異，落單前可以先問我哋你嗰款嘅實際尺寸。",
+  "service_scope": [
+    "我哋只做**搵到有商業授權嘅模型**（Royalty-Free 或 CC-BY-SA），唔接受客人上載檔案 —— 授權唔乾淨就唔會上架印。",
+    "每款只標「尺寸 ＋ 按正版盒設計」，唔會寫「實測」—— 未實測就唔會當實測賣。",
+    "你交嘅會係成品：印好、組裝、測試過先交收。"
+  ]
 }
