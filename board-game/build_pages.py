@@ -1882,6 +1882,10 @@ def render_print_catalog_block(ps):
             if bits:
                 price = ('<div class="f">打印材料費（按每克價計，估算）</div><div class="v ok">'
                          + escape_html(' · '.join(bits)) + '</div>')
+        dl = ''
+        if verified and isinstance(it.get('downloads'), int):
+            dl = ('<div class="f">下載數（玩家需求訊號）</div><div class="v ok">⬇ '
+                  + format(it['downloads'], ',') + ' 次下載</div>')
         cost = ''
         if verified and it.get('license_cost_note'):
             cost = ('<div class="f">授權費（包喺報價）</div><div class="v">'
@@ -1897,6 +1901,7 @@ def render_print_catalog_block(ps):
         return ('<div class="cat-item"><h4>' + escape_html(str(it.get('name') or '（未上架模型）')) + '</h4>'
                 + badge(it)
                 + src
+                + dl
                 + cell(it, 'license_type', '授權類型', 'v ok')
                 + ('' if it.get('can_modify', True) else
                    cell(it, 'modification_note', '改編限制', 'v warn'))
@@ -1904,15 +1909,40 @@ def render_print_catalog_block(ps):
                 + cell(it, 'design_note', '用途／設計重點')
                 + cost + attr + '</div>')
 
-    # 第三方款：按分類分組（卡牌托 → token → insert → TRPG → 骰塔 → Cults3D）
+    # 第三方款：按分類分組（卡牌托 → token → insert → TRPG → 骰塔 → Cults3D），
+    # 組內按 Printables 下載數降序（查唔到嘅排後）—— 下載數係玩家需求嘅公開訊號。
     order = cat.get('category_order') or []
     groups = []
     for key in order:
         g = [it for it in items if it.get('category') == key]
+        g.sort(key=lambda x: (0, -x['downloads']) if isinstance(x.get('downloads'), int)
+               else (1, 0))
         if g:
             groups.append((key, g))
     if not groups and items:
-        groups = [(None, items)]
+        groups = [(None, sorted(items, key=lambda x: (0, -x['downloads'])
+                                if isinstance(x.get('downloads'), int) else (1, 0)))]
+
+    # 🔥 下載數排行（top 10，全域降序；資料來自 print-catalog.json _downloads_ranking）
+    dl_checked = ((cat.get('_downloads_ranking') or {}).get('checked')
+                  or cat.get('_verified_on') or '2026-12-25')
+    ranked = sorted((it for it in items if isinstance(it.get('downloads'), int)),
+                    key=lambda x: -x['downloads'])[:10]
+    rank_rows = ''
+    for n, it in enumerate(ranked, 1):
+        g_ = it.get('grams_estimate')
+        rank_rows += ('<tr><td class="num">' + str(n) + '</td>'
+                      '<td>' + escape_html(str(it.get('name') or '')) + '</td>'
+                      '<td class="num">⬇ ' + format(it['downloads'], ',') + '</td>'
+                      '<td class="num">' + (str(g_) + ' g' if g_ else '—') + '</td>'
+                      '<td class="num">' + (('≈ HK$' + ('%.0f' % (float(g_) * 1.2)))
+                                            if g_ else '—') + '</td></tr>')
+    rank_html = ''
+    if rank_rows:
+        rank_html = ('<div class="pg-ex"><h4>🔥 下載數 Top 10（玩家需求訊號，按下載數排名）</h4>'
+                     '<table class="pg-table"><thead><tr><th>#</th><th>模型</th>'
+                     '<th>下載數</th><th>估算重量</th><th>材料費（PETG）</th></tr></thead>'
+                     '<tbody>' + rank_rows + '</tbody></table></div>')
 
     body = ''
     if originals:
@@ -1939,10 +1969,13 @@ def render_print_catalog_block(ps):
                   + escape_html(lab.get('label') or '') + '：'
                   + escape_html(lab.get('note') or '') + '</li>')
 
+    dl_note = ('以下按 Printables 下載數排序（查核日期 ' + escape_html(dl_checked)
+               + '）—— 下載數係玩家需求嘅公開訊號。')
     return ('<h2 class="p-h2">📦 可印模型目錄</h2>\n'
             '<div class="cat-box">\n'
             '<p class="cat-intro">' + md_inline(cat.get('intro') or '') + '</p>\n'
-            + body +
+            '<p class="cat-intro" style="font-weight:600">' + dl_note + '</p>\n'
+            + rank_html + body +
             (('<div class="pg-list" style="margin:12px 0 12px"><h4>授權類別點睇</h4><ul>'
               + kinds + '</ul></div>') if kinds else '') +
             '<p class="cat-scope">' + md_inline(cat.get('scope_note') or '') + '</p>\n'
