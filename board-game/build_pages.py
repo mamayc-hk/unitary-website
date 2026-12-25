@@ -1209,6 +1209,13 @@ def render_index_page():
     .cb-btn.alt {{ background:#1F2937; }}
     /* v4.3: 遊戲卡結構（div 包住 inner link + 落單 CTA；filter 仍用 .game-card 嘅 data-*）*/
     .game-grid .game-card {{ display:block; }}
+.game-grid{{align-items:stretch}}
+.game-card{{display:flex;flex-direction:column}}
+.game-card-inner{{flex:1 1 auto;display:flex;flex-direction:column}}
+.game-card-body{{flex:1 1 auto;display:flex;flex-direction:column}}
+.game-card-meta{{margin-top:auto}}
+.game-card-cta{{margin-top:auto}}
+/* 等高卡 */
     .game-card-inner {{ display:flex; align-items:stretch; color:inherit; text-decoration:none; }}
     .game-card-play {{ font-size:.82rem; color:#4B5563; line-height:1.55; margin:0 0 8px; }}
     .game-card-cta {{ display:block; text-align:center; background:#FF6B35; color:#fff;

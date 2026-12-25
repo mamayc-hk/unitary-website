@@ -26,6 +26,13 @@
     .cb-btn.alt { background:#1F2937; }
     /* v4.3: 遊戲卡結構（div 包住 inner link + 落單 CTA；filter 仍用 .game-card 嘅 data-*）*/
     .game-grid .game-card { display:block; }
+.game-grid{align-items:stretch}
+.game-card{display:flex;flex-direction:column}
+.game-card-inner{flex:1 1 auto;display:flex;flex-direction:column}
+.game-card-body{flex:1 1 auto;display:flex;flex-direction:column}
+.game-card-meta{margin-top:auto}
+.game-card-cta{margin-top:auto}
+/* 等高卡 */
     .game-card-inner { display:flex; align-items:stretch; color:inherit; text-decoration:none; }
     .game-card-play { font-size:.82rem; color:#4B5563; line-height:1.55; margin:0 0 8px; }
     .game-card-cta { display:block; text-align:center; background:#FF6B35; color:#fff;
@@ -101,7 +108,7 @@
         <div class="game-grid" id="game-grid">
         <div class="game-card" data-players="2-4 5+ 6+" data-time="30" data-diff="easy" data-type="party" data-cn="繁中">
             <a class="game-card-inner" href="hitster.html">
-                <div class="game-card-box"><img src="images/hitster-box.png?v=fdbd6f4" alt="歌迷序會 盒面" loading="lazy"></div>
+                <div class="game-card-box"><img src="images/hitster-box.png?v=5103c86" alt="歌迷序會 盒面" loading="lazy"></div>
                 <div class="game-card-body">
                     <h3 class="game-card-name-zh">歌迷序會</h3>
                     <p class="game-card-name-en">Hitster</p>
@@ -117,7 +124,7 @@
         </div>
         <div class="game-card" data-players="2-4" data-time="30" data-diff="easy" data-type="coop" data-cn="繁中 簡中">
             <a class="game-card-inner" href="take-time.html">
-                <div class="game-card-box"><img src="images/take-time-box.jpg?v=fdbd6f4" alt="掌握時刻 盒面" loading="lazy"></div>
+                <div class="game-card-box"><img src="images/take-time-box.jpg?v=5103c86" alt="掌握時刻 盒面" loading="lazy"></div>
                 <div class="game-card-body">
                     <h3 class="game-card-name-zh">掌握時刻</h3>
                     <p class="game-card-name-en">Take Time</p>
