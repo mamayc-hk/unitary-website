@@ -1491,6 +1491,7 @@ P_FOOT = ('<div class="blog-footer"><p>© 2026 UNITARY &nbsp;·&nbsp; '
           '<a href="../board-game/">← 開枱指南</a> &nbsp;·&nbsp; '
           '<a href="../organizer/">🗂️ 收納庫</a> &nbsp;·&nbsp; '
           '<a href="../downloads/">📥 免費資源</a> &nbsp;·&nbsp; '
+          '<a href="../blog/">📖 部落格</a> &nbsp;·&nbsp; '
           '<a href="../products/">🛒 產品</a> &nbsp;·&nbsp; '
           '<a href="https://instagram.com/unitary.hk">Instagram</a> &nbsp;·&nbsp; '
           '<a href="../sitemap.xml">Sitemap</a></p></div></body></html>')
