@@ -257,7 +257,7 @@
     ],
     "payment_summary": "確認報價之後先付款，方法得兩個：FPS（轉數快）或者 PayMe。只接受已核實戶口；收款碼同帳戶資料喺確認嗰陣傳畀你，唔會公開喺網站上。",
     "form": {
-      "url": "HER_EDIT_PRINT_FORM_URL",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSeg_CrMrBn3ACg5mzbz3QGrhzcXiAtE3PTzY473mUiozG0mOQ/viewform",
       "label": "📝 填表落單",
       "pending_label": "📝 填表落單（連結待設定）",
       "pending_note": "⚠️ 落單表連結仲未設定 —— 呢個位等 Herry 填入新 Google Form 之後就會自動生效。"
