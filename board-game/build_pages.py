@@ -827,12 +827,12 @@ def render_game_page(game, content_md):
     .ai-answer p {{ font-size:.92rem; line-height:1.75; color:#374151; margin:0; }}
     
 /* 等高卡：全部 game-card 同高，CTA 釘底 */
-.game-grid{align-items:stretch}
-.game-card{display:flex;flex-direction:column}
-.game-card-inner{flex:1 1 auto;display:flex;flex-direction:column}
-.game-card-body{flex:1 1 auto;display:flex;flex-direction:column}
-.game-card-meta{margin-top:auto}
-.game-card-cta{margin-top:auto}
+.game-grid{{align-items:stretch}}
+.game-card{{display:flex;flex-direction:column}}
+.game-card-inner{{flex:1 1 auto;display:flex;flex-direction:column}}
+.game-card-body{{flex:1 1 auto;display:flex;flex-direction:column}}
+.game-card-meta{{margin-top:auto}}
+.game-card-cta{{margin-top:auto}}
 </style>
 {jsonld_block}</head>
 <body>

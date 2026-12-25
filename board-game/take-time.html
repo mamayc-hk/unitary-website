@@ -36,7 +36,15 @@
         border-radius:10px; padding:14px 18px; margin:0 0 22px; }
     .ai-answer-label { font-size:.8rem; font-weight:700; color:#FF6B35; margin-bottom:6px; }
     .ai-answer p { font-size:.92rem; line-height:1.75; color:#374151; margin:0; }
-    </style>
+    
+/* 等高卡：全部 game-card 同高，CTA 釘底 */
+.game-grid{align-items:stretch}
+.game-card{display:flex;flex-direction:column}
+.game-card-inner{flex:1 1 auto;display:flex;flex-direction:column}
+.game-card-body{flex:1 1 auto;display:flex;flex-direction:column}
+.game-card-meta{margin-top:auto}
+.game-card-cta{margin-top:auto}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -142,7 +150,7 @@
                     <div class="game-hero-publisher">出版: Libellud (Dixit 同一間)<br>類別: 家庭, 合作, 解謎</div>
                 </div>
                 <div class="game-hero-img">
-                    <figure><img src="images/take-time-box.jpg?v=e2c657c" alt="掌握時刻 盒面" loading="lazy"></figure>
+                    <figure><img src="images/take-time-box.jpg?v=fdbd6f4" alt="掌握時刻 盒面" loading="lazy"></figure>
                 </div>
             </div>
 
