@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>掌握時刻 (Take Time) — 沉默出牌嘅合作默契 | UNITARY 開枱指南</title>
-    <meta name="description" content="合作解謎, 時鐘圖版, 共 40 關 10 章。限制討論後沉默出牌, 考驗默契。合作向, 輸咗都唔挫敗。">
+    <title>掌握時刻 (Take Time) 玩法教學・規則 — 沉默出牌嘅合作默契 | UNITARY 開枱指南</title>
+    <meta name="description" content="合作解謎, 時鐘圖版, 共 40 關 10 章。限制討論後沉默出牌, 考驗默契。合作向, 輸咗都唔挫敗。 玩法教學：人數、時間、規則步驟、常見問題一頁睇晒，睇完可以直接落單做收納。">
     <meta name="keywords" content="桌遊,教學,桌遊教學,掌握時刻,Take Time,board game,家庭,合作,解謎,香港桌遊,新手桌遊,新手">
     <link rel="canonical" href="https://unitaryhk.com/board-game/take-time.html">
-    <meta property="og:title" content="掌握時刻 (Take Time) — 沉默出牌嘅合作默契">
+    <meta property="og:title" content="掌握時刻 (Take Time) 玩法教學・規則 — 沉默出牌嘅合作默契">
     <meta property="og:description" content="合作解謎, 時鐘圖版, 共 40 關 10 章。限制討論後沉默出牌, 考驗默契。合作向, 輸咗都唔挫敗。">
     <meta property="og:type" content="article">
     <meta name="twitter:card" content="summary_large_image">
@@ -31,7 +31,94 @@
     .step-block .example-box { margin: 12px 0 0 !important; }
     @media (max-width: 900px) { .game-meta { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
     @media (max-width: 600px) { .game-meta { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+    /* v4.3: AI 摘要答案塊 */
+    .ai-answer { background:#F9FAFB; border:1px solid #E5E7EB; border-left:4px solid #FF6B35;
+        border-radius:10px; padding:14px 18px; margin:0 0 22px; }
+    .ai-answer-label { font-size:.8rem; font-weight:700; color:#FF6B35; margin-bottom:6px; }
+    .ai-answer p { font-size:.92rem; line-height:1.75; color:#374151; margin:0; }
     </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Game",
+      "name": "掌握時刻（Take Time）",
+      "alternateName": "Take Time",
+      "description": "合作解謎, 時鐘圖版, 共 40 關 10 章。限制討論後沉默出牌, 考驗默契。合作向, 輸咗都唔挫敗。",
+      "url": "https://unitaryhk.com/board-game/take-time.html",
+      "genre": [
+        "家庭",
+        "合作",
+        "解謎"
+      ],
+      "inLanguage": [
+        "繁中",
+        "簡中",
+        "ENG",
+        "FR"
+      ],
+      "numberOfPlayers": {
+        "@type": "QuantitativeValue",
+        "minValue": 2,
+        "maxValue": 4
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Libellud (Dixit 同一間)"
+      },
+      "sameAs": "https://boardgamegeek.com/boardgame/440540/take-time",
+      "timeRequired": "PT30M",
+      "typicalAgeRange": "10-"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "可以出牌時講嘢嗎?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "唔可以, 呢個係 Take Time 嘅核心。出牌階段要沉默, 靠默契同抽象語言溝通。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "開牌額度點用?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "每關有指定數量, 建議喺最關鍵 1-2 個區段用, 唔好慳住。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "點解我哋成日超過 24?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "因為大數字冇分配好。建議由細數字開始, 將大數字放最後一段, 留 buffer 俾中間段。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2 人可以玩嗎?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以但體驗弱, 合作默契感覺唔到。建議 3-4 人。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "合作輸咗會挫敗嗎?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "唔會, 因為可以 skip 關卡, 唔似其他合作桌遊一定要贏。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -55,7 +142,7 @@
                     <div class="game-hero-publisher">出版: Libellud (Dixit 同一間)<br>類別: 家庭, 合作, 解謎</div>
                 </div>
                 <div class="game-hero-img">
-                    <figure><img src="images/take-time-box.jpg?v=f7f639f" alt="掌握時刻 盒面" loading="lazy"></figure>
+                    <figure><img src="images/take-time-box.jpg?v=87a7c3b" alt="掌握時刻 盒面" loading="lazy"></figure>
                 </div>
             </div>
 
@@ -85,6 +172,13 @@
                     <div class="value">繁中/簡中/ENG/FR</div>
                 </div>
             </div>
+
+            <!-- v4.3: AI 摘要式答案塊（直接答「點玩」；資料來自 games.json ai_facts）-->
+            <div class="ai-answer">
+    <div class="ai-answer-label">⚡ 一句話答你：點玩？</div>
+    <p>先討論、再沉默出牌：每回合大家傾完計就閉嘴秘密出牌，靠默契砌啱時鐘圖版嘅數值。 2-4 人玩，一局 30-60 min，教學 15 分鐘。 語言：繁中/簡中/ENG/FR；年齡：10 歲以上。 卡牌：24 張牌（12 張月牌 Lunar ＋ 12 張日牌 Solar），每次派 12 張；卡牌尺寸：未核實。 需唔需要 App：內容冇提到 App；規則只用實體牌、實體時鐘圖版同實體標記。</p>
+</div>
+
 
             <!-- Story + Selling Point (Fix E) -->
             <div class="story-section">
@@ -201,8 +295,34 @@
 
             <h2>🛍️ 配件同擴充</h2>
             <div class="cross-sell">
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px"><a href="../post/carcassonne-frame.html" style="display:block;background:#fff;border:1px solid #eee;border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(0,0,0,.06)"><div style="font-size:1.4rem;line-height:1">🧩</div><div style="font-weight:700;margin:8px 0 4px;font-size:.95rem">卡卡頌卡磚保護框 V9（€2）</div><div style="font-size:.82rem;color:#777;line-height:1.45">示範作品：緊配合 + PETG、唔用磁石。完整尺寸表同 9 次迭代記錄</div><div style="margin-top:10px;font-size:.82rem;font-weight:600;color:#FF6B35">睇設計記錄 →</div></a><a href="https://cults3d.com/zh/y%C3%B2ngh%C3%B9/mamayc/s%C4%81nw%C3%A8i-m%C3%B3-x%C3%ADng" target="_blank" rel="noopener" style="display:block;background:#fff;border:1px solid #eee;border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(0,0,0,.06)"><div style="font-size:1.4rem;line-height:1">🖨️</div><div style="font-weight:700;margin:8px 0 4px;font-size:.95rem">UNITARY 配件總覽</div><div style="font-size:.82rem;color:#777;line-height:1.45">全部已上架 STL，自己印自己玩</div><div style="margin-top:10px;font-size:.82rem;font-weight:600;color:#FF6B35">Cults3D →</div></a><a href="https://instagram.com/unitary.hk" target="_blank" rel="noopener" style="display:block;background:#fff;border:1px solid #eee;border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(0,0,0,.06)"><div style="font-size:1.4rem;line-height:1">💬</div><div style="font-weight:700;margin:8px 0 4px;font-size:.95rem">想要「掌握時刻」配件？</div><div style="font-size:.82rem;color:#777;line-height:1.45">IG DM 話我知，多人問嘅我就開發</div><div style="margin-top:10px;font-size:.82rem;font-weight:600;color:#FF6B35">Instagram →</div></a><a href="../downloads/take-time-cheatsheet-4cards-a5.pdf" style="display:block;background:#fff;border:1px solid #eee;border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(0,0,0,.06)"><div style="font-size:1.4rem;line-height:1">📥</div><div style="font-weight:700;margin:8px 0 4px;font-size:.95rem">免費下載（PDF）</div><div style="font-size:.82rem;color:#777;line-height:1.45">速查卡 4 張（55×84mm）＋ 40 關進度追蹤表（A5）</div><div style="margin-top:10px;font-size:.82rem;font-weight:600;color:#FF6B35">下載 →</div></a></div><p style="font-size:.85rem;color:#888;margin-top:12px">📄 另一份：<a href="../downloads/take-time-progress-tracker-a5.pdf">40 關進度追蹤表（A4）</a></p><p style="font-size:.85rem;color:#888;margin-top:14px">📚 完整資料：<a href="https://boardgamegeek.com/boardgame/440540/take-time" target="_blank" rel="noopener">Take Time 喺 BoardGameGeek</a></p>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px"><a href="../post/carcassonne-frame.html" style="display:block;background:#fff;border:1px solid #eee;border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(0,0,0,.06)"><div style="font-size:1.4rem;line-height:1">🧩</div><div style="font-weight:700;margin:8px 0 4px;font-size:.95rem">卡卡頌卡磚保護框 V9（€2）</div><div style="font-size:.82rem;color:#777;line-height:1.45">示範作品：緊配合 + PETG、唔用磁石。完整尺寸表同 9 次迭代記錄</div><div style="margin-top:10px;font-size:.82rem;font-weight:600;color:#FF6B35">睇設計記錄 →</div></a><a href="../downloads/take-time-cheatsheet-4cards-a5.pdf" style="display:block;background:#fff;border:1px solid #eee;border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(0,0,0,.06)"><div style="font-size:1.4rem;line-height:1">📥</div><div style="font-weight:700;margin:8px 0 4px;font-size:.95rem">免費下載（PDF）</div><div style="font-size:.82rem;color:#777;line-height:1.45">速查卡 4 張（55×84mm）＋ 40 關進度追蹤表（A5）</div><div style="margin-top:10px;font-size:.82rem;font-weight:600;color:#FF6B35">下載 →</div></a></div><p style="font-size:.85rem;color:#888;margin-top:12px">📄 另一份：<a href="../downloads/take-time-progress-tracker-a5.pdf">40 關進度追蹤表（A4）</a></p><p style="font-size:.85rem;color:#888;margin-top:14px">📚 完整資料：<a href="https://boardgamegeek.com/boardgame/440540/take-time" target="_blank" rel="noopener">Take Time 喺 BoardGameGeek</a></p>
             </div>
+
+            <hr>
+
+            <h2>🖨️ 想做呢款嘅收納？</h2>
+            <div class="cross-sell" style="text-align:center">
+                <p style="font-size:.9rem;color:#4B5563;line-height:1.7;margin:0 0 14px">
+                    UNITARY 代打印：你講想要咩，我哋搵有商業授權嘅模型、用自己部打印機印實體，
+                    按切片後嘅實際重量報價（黑色 PETG 結構件 HK$1.2/g、白色 PLA 裝飾件 HK$1.0/g）。
+                    唔使自己有打印機，組裝測試過先交收。
+                </p>
+                <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+                    <a class="btn-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeg_CrMrBn3ACg5mzbz3QGrhzcXiAtE3PTzY473mUiozG0mOQ/viewform" target="_blank" rel="noopener">📝 填表落單（代打印）</a><a class="btn-cta btn-secondary" href="https://instagram.com/unitary.hk" target="_blank" rel="noopener">📷 IG DM 問價</a>
+                </div>
+                <p style="font-size:.82rem;color:#6B7280;margin:14px 0 0">
+                    想自己印？<a href="../products/">睇已上架 STL</a> ／
+                    <a href="../downloads/">免費資源</a>
+                </p>
+            </div>
+
+            <hr>
+
+            <hr>
+
+<h2>🧭 其他遊戲同內容</h2>
+<div style="font-size:.9rem;line-height:2.1"><a href="hitster.html">歌迷序會</a> · <a href="index.html">全部桌遊教學</a> · <a href="../print/">🖨️ 代打印服務同價目表</a> · <a href="../blog/">📖 部落格</a></div>
+
 
             <hr>
 

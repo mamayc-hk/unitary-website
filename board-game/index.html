@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>桌遊教學網誌 — 2 個熱門桌遊完整教學, 規則、戰術、和局處理一站通</title>
-    <meta name="description" content="為香港同台灣嘅桌遊新手同愛好者而設嘅教學網誌。2 個熱門桌遊完整教學, 規則、戰術、和局處理、常見問題一站通, 用篩選即時搵啱你人數 / 時間 / 類型 / 難度嘅桌遊。">
+    <title>代打印服務 ＋ 桌遊教學 — 2 個熱門桌遊完整教學, 規則、戰術、和局處理規則一站通 | UNITARY</title>
+    <meta name="description" content="UNITARY 代打印服務：香港本地 3D 打印，黑色 PETG HK$1.2/g、白色 PLA HK$1.0/g，按實際重量報價。加 2 個熱門桌遊完整教學 桌遊教學（規則、戰術、常見問題），睇完可以直接落單做收納。">
     <meta name="keywords" content="桌遊,教學,board game,香港桌遊,台灣桌遊,新手桌遊,繁體中文,歌迷序會,Hitster,掌握時刻,Take Time,UNITARY">
     <link rel="canonical" href="https://unitaryhk.com/board-game/">
     <meta property="og:title" content="桌遊教學網誌 — UNITARY">
@@ -24,6 +24,14 @@
         font-size:.88rem; font-weight:600; text-decoration:none; white-space:nowrap; }
     .cb-btn:hover { background:#E85A26; }
     .cb-btn.alt { background:#1F2937; }
+    /* v4.3: 遊戲卡結構（div 包住 inner link + 落單 CTA；filter 仍用 .game-card 嘅 data-*）*/
+    .game-grid .game-card { display:block; }
+    .game-card-inner { display:flex; align-items:stretch; color:inherit; text-decoration:none; }
+    .game-card-play { font-size:.82rem; color:#4B5563; line-height:1.55; margin:0 0 8px; }
+    .game-card-cta { display:block; text-align:center; background:#FF6B35; color:#fff;
+        padding:10px 14px; font-size:.85rem; font-weight:600; text-decoration:none;
+        border-top:1px solid #eee; }
+    .game-card-cta:hover { background:#E85A26; color:#fff; }
     </style>
 </head>
 <body>
@@ -34,11 +42,16 @@
 
 <div class="layout">
     <div class="main">
-        <!-- Hero 段 (對象 + 點幫到佢) -->
+        <!-- v4.3: 主頁 hero = 代打印服務（商業目標：教學 → 收納/代打印 CTA → 落單）-->
         <div class="hero">
-            <div class="hero-eyebrow">為香港同台灣桌遊新手同愛好者而設</div>
-            <h1>桌遊教學網誌</h1>
-            <p>想學桌遊但唔知點設置? 想搵啱你人數同時間嘅桌遊? 想知和局點處理? 呢度每個桌遊都有完整規則、戰術、常見問題, 用篩選即時搵啱你嘅桌遊, 學完即玩。</p>
+            <div class="hero-eyebrow">🖨️ UNITARY 代打印服務 ＋ 桌遊教學</div>
+            <h1>你出需求，我印實體</h1>
+            <p>我哋揀有商業授權嘅模型，用自己部打印機印出嚟，組裝測試過先交收。黑色 PETG 結構件 HK$1.2/g、白色 PLA 裝飾件 HK$1.0/g（按切片後實際重量報價，50g 例約 HK$60）。下面嘅桌遊教學係免費內容，睇完可以直接落單做收納。</p>
+            <p style="margin-top:10px">
+                <a class="cb-btn" href="../print/">📋 價目表 ＋ 服務流程</a>
+                <a class="cb-btn alt" href="../print/upload/">📝 落單表</a>
+                <a class="cb-btn alt" href="https://instagram.com/unitary.hk" target="_blank" rel="noopener">📷 IG DM 問價</a>
+            </p>
         </div>
 
         <!-- Filter system (核心功效, sticky top) -->
@@ -86,43 +99,48 @@
         <p class="game-list-intro">每個桌遊點圖 click 入完整教學。</p>
 
         <div class="game-grid" id="game-grid">
-        <a class="game-card" href="hitster.html" data-players="2-4 5+ 6+" data-time="30" data-diff="easy" data-type="party" data-cn="繁中">
-            <div class="game-card-box"><img src="images/hitster-box.png?v=f7f639f" alt="歌迷序會 盒面" loading="lazy"></div>
-            <div class="game-card-body">
-                <h3 class="game-card-name-zh">歌迷序會</h3>
-                <p class="game-card-name-en">Hitster</p>
-                <p class="game-card-tagline">聽歌估年代砌時間線</p>
-                <div class="game-card-meta">
-                    <span>👥 2-10人</span>
-                    <span>⏱️ 30 min</span>
-                    <span>📚 極簡單</span>
+        <div class="game-card" data-players="2-4 5+ 6+" data-time="30" data-diff="easy" data-type="party" data-cn="繁中">
+            <a class="game-card-inner" href="hitster.html">
+                <div class="game-card-box"><img src="images/hitster-box.png?v=87a7c3b" alt="歌迷序會 盒面" loading="lazy"></div>
+                <div class="game-card-body">
+                    <h3 class="game-card-name-zh">歌迷序會</h3>
+                    <p class="game-card-name-en">Hitster</p>
+                    <p class="game-card-play">播一首歌，你估佢係邊年出，插喺自己嘅年份時間線；估唔中可以跳過。</p>
+                    <div class="game-card-meta">
+                        <span>👥 2-10人</span>
+                        <span>⏱️ 30 min</span>
+                        <span>📚 極簡單</span>
+                    </div>
                 </div>
-            </div>
-        </a>
-        <a class="game-card" href="take-time.html" data-players="2-4" data-time="30" data-diff="easy" data-type="coop" data-cn="繁中 簡中">
-            <div class="game-card-box"><img src="images/take-time-box.jpg?v=f7f639f" alt="掌握時刻 盒面" loading="lazy"></div>
-            <div class="game-card-body">
-                <h3 class="game-card-name-zh">掌握時刻</h3>
-                <p class="game-card-name-en">Take Time</p>
-                <p class="game-card-tagline">沉默出牌嘅合作默契</p>
-                <div class="game-card-meta">
-                    <span>👥 2-4人</span>
-                    <span>⏱️ 30-60 min</span>
-                    <span>📚 簡單至中等</span>
+            </a>
+            <a class="game-card-cta" href="../print/upload/">🖨️ 想做呢款嘅收納？→ 落單</a>
+        </div>
+        <div class="game-card" data-players="2-4" data-time="30" data-diff="easy" data-type="coop" data-cn="繁中 簡中">
+            <a class="game-card-inner" href="take-time.html">
+                <div class="game-card-box"><img src="images/take-time-box.jpg?v=87a7c3b" alt="掌握時刻 盒面" loading="lazy"></div>
+                <div class="game-card-body">
+                    <h3 class="game-card-name-zh">掌握時刻</h3>
+                    <p class="game-card-name-en">Take Time</p>
+                    <p class="game-card-play">先討論、再沉默出牌：每回合大家傾完計就閉嘴秘密出牌，靠默契砌啱時鐘圖版嘅數值。</p>
+                    <div class="game-card-meta">
+                        <span>👥 2-4人</span>
+                        <span>⏱️ 30-60 min</span>
+                        <span>📚 簡單至中等</span>
+                    </div>
                 </div>
-            </div>
-        </a>
+            </a>
+            <a class="game-card-cta" href="../print/upload/">🖨️ 想做呢款嘅收納？→ 落單</a>
+        </div>
         </div>
 
-        <!-- v3.6.3: 收集需求 CTA -->
+        <!-- v4.3: 落單 CTA（統一：Google Form + IG DM 兩個入口）-->
         <div class="collect-band">
             <div class="cb-text">
-                <strong>🎯 想我整邊隻遊戲？</strong>
-                <span>想要某隻遊戲嘅速查表、或者覺得邊個位唔順？話我知 —— <strong>多人問嘅我就優先做</strong>。</span>
+                <strong>🖨️ 想印嘢？填表落單</strong>
+                <span>填表講需求 → 報價 → 付款 → 打印 → 組裝測試 → 交付。1–2 個工作天回覆報價。</span>
             </div>
             <div class="cb-actions">
-                <a class="cb-btn" href="https://instagram.com/unitary.hk" target="_blank" rel="noopener">📷 IG DM →</a>
-                <a class="cb-btn alt" href="https://docs.google.com/forms/d/e/1FAIpQLScUXfqxVUUgyAEiavnuscjyVoe_0a7xJ-uFxlLhs4vmG_cI4g/viewform" target="_blank" rel="noopener">📝 填表 →</a>
+                <a class="cb-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeg_CrMrBn3ACg5mzbz3QGrhzcXiAtE3PTzY473mUiozG0mOQ/viewform" target="_blank" rel="noopener">📝 填表落單</a><a class="cb-btn btn-secondary" href="https://instagram.com/unitary.hk" target="_blank" rel="noopener">📷 IG DM 問價</a>
             </div>
         </div>
 

@@ -657,19 +657,92 @@ def render_game_page(game, content_md):
 
     complete_badge = '✅ 完整教學' if is_complete else '⚠️ 內容待補'
 
+    # === v4.3: AI 摘要式答案塊（資料全部由 games.json → ai_facts 讀，唔會自己作）===
+    ai = game.get('ai_facts') or {}
+    _age = ai.get('age')
+    _cards = ai.get('cards')
+    _card_size = ai.get('card_size')
+    _app = ai.get('app')
+    _langs = '/'.join(langs) if langs else '未載明'
+    _best = ('，' + str(best_players) + ' 人最啱'
+             if best_players and str(best_players) != str(min_p) + '-' + str(max_p) else '')
+    _ai_sents = [ai.get('one_line_play') or summary]
+    _ai_sents.append(str(min_p) + '-' + str(max_p) + ' 人玩' + _best
+                     + '，一局 ' + str(play) + '，教學 ' + str(teach) + ' 分鐘。')
+    _ai_sents.append('語言：' + _langs + '；年齡：' + (_age or '官方資料冇標明') + '。')
+    _ai_sents.append('卡牌：' + (_cards or '來源內容冇載明')
+                     + '；卡牌尺寸：' + (_card_size or '未核實') + '。')
+    _ai_sents.append('需唔需要 App：' + (_app or '來源內容冇提及（未核實）') + '。')
+    ai_answer_html = (
+        '<div class="ai-answer">\n'
+        '    <div class="ai-answer-label">⚡ 一句話答你：點玩？</div>\n'
+        '    <p>' + escape_html(' '.join(s for s in _ai_sents if s)) + '</p>\n'
+        '</div>\n')
+
+    # === v4.3: JSON-LD（FAQPage + Game）—— FAQ 內容由頁面現有 FAQ 讀 ===
+    _faq_items = list(FAQ.get(gid, []))
+    if not _faq_items:
+        _m = re.search(r'##\s*爭議／常見問題處理(.*?)(?=\n##\s|\Z)', content_md, re.S)
+        if _m:
+            for _ln in _m.group(1).split('\n'):
+                _mm = re.match(r'\s*[-*]\s*\*\*(.+?)\*\*\s*(.*)$', _ln)
+                if _mm:
+                    _faq_items.append((_mm.group(1).strip(), _mm.group(2).strip()))
+    _faq_ld = [{'@type': 'Question', 'name': _q,
+                'acceptedAnswer': {'@type': 'Answer', 'text': _a}}
+               for _q, _a in _faq_items]
+    _game_ld = {
+        '@type': 'Game',
+        'name': name + '（' + name_en + '）',
+        'alternateName': name_en,
+        'description': summary,
+        'url': 'https://unitaryhk.com/board-game/' + gid + '.html',
+        'genre': cats,
+        'inLanguage': langs or ['zh-Hant'],
+        'numberOfPlayers': {'@type': 'QuantitativeValue',
+                            'minValue': min_p, 'maxValue': max_p},
+    }
+    if publisher:
+        _game_ld['publisher'] = {'@type': 'Organization', 'name': publisher}
+    if bgg:
+        _game_ld['sameAs'] = bgg
+    _pm = re.match(r'\s*(\d+)', str(play or ''))
+    if _pm:
+        _game_ld['timeRequired'] = 'PT' + _pm.group(1) + 'M'
+    _am = re.match(r'^(\d+)\s*歲以上$', _age or '')
+    if _am:
+        _game_ld['typicalAgeRange'] = _am.group(1) + '-'
+    _ld_graph = [_game_ld]
+    if _faq_ld:
+        _ld_graph.append({'@type': 'FAQPage', 'mainEntity': _faq_ld})
+    jsonld_block = ('<script type="application/ld+json">\n'
+                    + json.dumps({'@context': 'https://schema.org', '@graph': _ld_graph},
+                                 ensure_ascii=False, indent=2)
+                    + '\n</script>\n')
+
+    # === v4.3: 頁底「其他遊戲」內鏈（遊戲頁 + /print/ + /blog/；只連已上架頁）===
+    _others = [g2 for g2 in load_games() if g2['id'] != gid]
+    _other_links = ''.join('<a href="' + g2['id'] + '.html">' + escape_html(g2['name'])
+                           + '</a> · ' for g2 in _others)
+    other_games_html = (
+        '<hr>\n\n<h2>🧭 其他遊戲同內容</h2>\n'
+        '<div style="font-size:.9rem;line-height:2.1">'
+        + (_other_links or '')
+        + '<a href="index.html">全部桌遊教學</a> · '
+        + '<a href="../print/">🖨️ 代打印服務同價目表</a> · '
+        + '<a href="../blog/">📖 部落格</a></div>\n')
+
+    # === v4.3: 落單 CTA（統一兩個入口：Google Form + IG DM）===
+    order_cta_html = order_cta(load_print_service())
+
+    complete_badge = '✅ 完整教學' if is_complete else '⚠️ 內容待補'
+
     # === v3.5.0: UNITARY 配件模組（緊湊卡片式；2026-10-07 改版）===
     # 刪走 DOSHA／新手桌遊，保留 BGG。想加產品只需改 _shop_cards
     _shop_cards = [
         ('\U0001f9e9', '\u5361\u5361\u980c\u5361\u78da\u4fdd\u8b77\u6846 V9\uff08\u20ac2\uff09',
          '\u793a\u7bc4\u4f5c\u54c1\uff1a\u7dca\u914d\u5408 + PETG\u3001\u5514\u7528\u78c1\u77f3\u3002\u5b8c\u6574\u5c3a\u5bf8\u8868\u540c 9 \u6b21\u8fed\u4ee3\u8a18\u9304',
          '../post/carcassonne-frame.html', '\u7747\u8a2d\u8a08\u8a18\u9304 \u2192', False),
-        ('\U0001f5a8\ufe0f', 'UNITARY \u914d\u4ef6\u7e3d\u89bd',
-         '\u5168\u90e8\u5df2\u4e0a\u67b6 STL\uff0c\u81ea\u5df1\u5370\u81ea\u5df1\u73a9',
-         'https://cults3d.com/zh/y%C3%B2ngh%C3%B9/mamayc/s%C4%81nw%C3%A8i-m%C3%B3-x%C3%ADng',
-         'Cults3D \u2192', True),
-        ('\U0001f4ac', f'\u60f3\u8981\u300c{escape_html(name)}\u300d\u914d\u4ef6\uff1f',
-         'IG DM \u8a71\u6211\u77e5\uff0c\u591a\u4eba\u554f\u5605\u6211\u5c31\u958b\u767c',
-         'https://instagram.com/unitary.hk', 'Instagram \u2192', True),
     ]
     if FREEBIE_URL:
         _shop_cards.append(('\U0001f4e5', '\u514d\u8cbb\u4e0b\u8f09\uff08PDF\uff09',
@@ -719,11 +792,11 @@ def render_game_page(game, content_md):
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{escape_html(name)} ({escape_html(name_en)}) — {escape_html(tagline)} | UNITARY 開枱指南</title>
-    <meta name="description" content="{escape_html(summary)}">
+    <title>{escape_html(name)} ({escape_html(name_en)}) 玩法教學・規則 — {escape_html(tagline)} | UNITARY 開枱指南</title>
+    <meta name="description" content="{escape_html(summary)} 玩法教學：人數、時間、規則步驟、常見問題一頁睇晒，睇完可以直接落單做收納。">
     <meta name="keywords" content="桌遊,教學,桌遊教學,{escape_html(name)},{escape_html(name_en)},board game,{escape_html(",".join(cats))},香港桌遊,新手桌遊,新手">
     <link rel="canonical" href="https://unitaryhk.com/board-game/{gid}.html">
-    <meta property="og:title" content="{escape_html(name)} ({escape_html(name_en)}) — {escape_html(tagline)}">
+    <meta property="og:title" content="{escape_html(name)} ({escape_html(name_en)}) 玩法教學・規則 — {escape_html(tagline)}">
     <meta property="og:description" content="{escape_html(summary)}">
     <meta property="og:type" content="article">
     <meta name="twitter:card" content="summary_large_image">
@@ -747,8 +820,13 @@ def render_game_page(game, content_md):
     .step-block .example-box {{ margin: 12px 0 0 !important; }}
     @media (max-width: 900px) {{ .game-meta {{ grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }} }}
     @media (max-width: 600px) {{ .game-meta {{ grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }} }}
+    /* v4.3: AI 摘要答案塊 */
+    .ai-answer {{ background:#F9FAFB; border:1px solid #E5E7EB; border-left:4px solid #FF6B35;
+        border-radius:10px; padding:14px 18px; margin:0 0 22px; }}
+    .ai-answer-label {{ font-size:.8rem; font-weight:700; color:#FF6B35; margin-bottom:6px; }}
+    .ai-answer p {{ font-size:.92rem; line-height:1.75; color:#374151; margin:0; }}
     </style>
-</head>
+{jsonld_block}</head>
 <body>
 
 <div class="nav"><div class="nav-inner">
@@ -802,6 +880,9 @@ def render_game_page(game, content_md):
                 </div>
             </div>
 
+            <!-- v4.3: AI 摘要式答案塊（直接答「點玩」；資料來自 games.json ai_facts）-->
+            {ai_answer_html}
+
             <!-- Story + Selling Point (Fix E) -->
             <div class="story-section">
                 <div class="story-emoji">{sp['point_emoji']}</div>
@@ -831,6 +912,28 @@ def render_game_page(game, content_md):
             <div class="cross-sell">
                 {unitary_html}
             </div>
+
+            <hr>
+
+            <h2>🖨️ 想做呢款嘅收納？</h2>
+            <div class="cross-sell" style="text-align:center">
+                <p style="font-size:.9rem;color:#4B5563;line-height:1.7;margin:0 0 14px">
+                    UNITARY 代打印：你講想要咩，我哋搵有商業授權嘅模型、用自己部打印機印實體，
+                    按切片後嘅實際重量報價（黑色 PETG 結構件 HK$1.2/g、白色 PLA 裝飾件 HK$1.0/g）。
+                    唔使自己有打印機，組裝測試過先交收。
+                </p>
+                <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+                    {order_cta_html}
+                </div>
+                <p style="font-size:.82rem;color:#6B7280;margin:14px 0 0">
+                    想自己印？<a href="../products/">睇已上架 STL</a> ／
+                    <a href="../downloads/">免費資源</a>
+                </p>
+            </div>
+
+            <hr>
+
+            {other_games_html}
 
             <hr>
 
@@ -955,22 +1058,26 @@ def render_index_page():
             cn.append('eng')
         data_cn = ' '.join(cn) if cn else 'eng'
 
-        cards.append(f'''        <a class="game-card" href="{g['id']}.html" data-players="{data_players}" data-time="{data_time}" data-diff="{data_diff}" data-type="{data_type}" data-cn="{data_cn}">
-            <div class="game-card-box">{box_html}</div>
-            <div class="game-card-body">
-                <h3 class="game-card-name-zh">{escape_html(g['name'])}</h3>
-                <p class="game-card-name-en">{escape_html(g['name_en'])}</p>
-                <p class="game-card-tagline">{escape_html(g.get('tagline', ''))}</p>
-                <div class="game-card-meta">
-                    <span>👥 {g['min_players']}-{g['max_players']}人</span>
-                    <span>⏱️ {escape_html(g['play_time'])}</span>
-                    <span>📚 {escape_html(g['difficulty_label'])}</span>{pending}
+        _ai = g.get('ai_facts') or {}
+        _play_line = escape_html(_ai.get('one_line_play') or g.get('tagline', ''))
+        cards.append(f'''        <div class="game-card" data-players="{data_players}" data-time="{data_time}" data-diff="{data_diff}" data-type="{data_type}" data-cn="{data_cn}">
+            <a class="game-card-inner" href="{g['id']}.html">
+                <div class="game-card-box">{box_html}</div>
+                <div class="game-card-body">
+                    <h3 class="game-card-name-zh">{escape_html(g['name'])}</h3>
+                    <p class="game-card-name-en">{escape_html(g['name_en'])}</p>
+                    <p class="game-card-play">{_play_line}</p>
+                    <div class="game-card-meta">
+                        <span>👥 {g['min_players']}-{g['max_players']}人</span>
+                        <span>⏱️ {escape_html(g['play_time'])}</span>
+                        <span>📚 {escape_html(g['difficulty_label'])}</span>{pending}
+                    </div>
                 </div>
-            </div>
-        </a>''')
+            </a>
+            <a class="game-card-cta" href="../print/upload/">🖨️ 想做呢款嘅收納？→ 落單</a>
+        </div>''')
 
-    demand_btn = (f'<a class="cb-btn alt" href="{DEMAND_FORM_URL}" target="_blank" rel="noopener">📝 填表 →</a>'
-                  if DEMAND_FORM_URL else '')
+    order_cta_html = order_cta(cls='cb-btn', form_label='📝 填表落單')
     cards_html = '\n'.join(cards)
 
     # === Sidebar: 5 個 quick query (blog-style, 每個都係 blog 文章 link) ===
@@ -1071,8 +1178,8 @@ def render_index_page():
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>桌遊教學網誌 — {_tp}, {_legend}一站通</title>
-    <meta name="description" content="為香港同台灣嘅桌遊新手同愛好者而設嘅教學網誌。{_tp}, {_legend}、常見問題一站通, 用篩選即時搵啱你人數 / 時間 / 類型 / 難度嘅桌遊。">
+    <title>代打印服務 ＋ 桌遊教學 — {_tp}, {_legend}規則一站通 | UNITARY</title>
+    <meta name="description" content="UNITARY 代打印服務：香港本地 3D 打印，黑色 PETG HK$1.2/g、白色 PLA HK$1.0/g，按實際重量報價。加 {_tp} 桌遊教學（規則、戰術、常見問題），睇完可以直接落單做收納。">
     <meta name="keywords" content="桌遊,教學,board game,香港桌遊,台灣桌遊,新手桌遊,繁體中文,{_names},UNITARY">
     <link rel="canonical" href="https://unitaryhk.com/board-game/">
     <meta property="og:title" content="桌遊教學網誌 — UNITARY">
@@ -1092,6 +1199,14 @@ def render_index_page():
         font-size:.88rem; font-weight:600; text-decoration:none; white-space:nowrap; }}
     .cb-btn:hover {{ background:#E85A26; }}
     .cb-btn.alt {{ background:#1F2937; }}
+    /* v4.3: 遊戲卡結構（div 包住 inner link + 落單 CTA；filter 仍用 .game-card 嘅 data-*）*/
+    .game-grid .game-card {{ display:block; }}
+    .game-card-inner {{ display:flex; align-items:stretch; color:inherit; text-decoration:none; }}
+    .game-card-play {{ font-size:.82rem; color:#4B5563; line-height:1.55; margin:0 0 8px; }}
+    .game-card-cta {{ display:block; text-align:center; background:#FF6B35; color:#fff;
+        padding:10px 14px; font-size:.85rem; font-weight:600; text-decoration:none;
+        border-top:1px solid #eee; }}
+    .game-card-cta:hover {{ background:#E85A26; color:#fff; }}
     </style>
 </head>
 <body>
@@ -1102,11 +1217,16 @@ def render_index_page():
 
 <div class="layout">
     <div class="main">
-        <!-- Hero 段 (對象 + 點幫到佢) -->
+        <!-- v4.3: 主頁 hero = 代打印服務（商業目標：教學 → 收納/代打印 CTA → 落單）-->
         <div class="hero">
-            <div class="hero-eyebrow">為香港同台灣桌遊新手同愛好者而設</div>
-            <h1>桌遊教學網誌</h1>
-            <p>想學桌遊但唔知點設置? 想搵啱你人數同時間嘅桌遊? 想知和局點處理? 呢度每個桌遊都有完整規則、戰術、常見問題, 用篩選即時搵啱你嘅桌遊, 學完即玩。</p>
+            <div class="hero-eyebrow">🖨️ UNITARY 代打印服務 ＋ 桌遊教學</div>
+            <h1>你出需求，我印實體</h1>
+            <p>我哋揀有商業授權嘅模型，用自己部打印機印出嚟，組裝測試過先交收。黑色 PETG 結構件 HK$1.2/g、白色 PLA 裝飾件 HK$1.0/g（按切片後實際重量報價，50g 例約 HK$60）。下面嘅桌遊教學係免費內容，睇完可以直接落單做收納。</p>
+            <p style="margin-top:10px">
+                <a class="cb-btn" href="../print/">📋 價目表 ＋ 服務流程</a>
+                <a class="cb-btn alt" href="../print/upload/">📝 落單表</a>
+                <a class="cb-btn alt" href="https://instagram.com/unitary.hk" target="_blank" rel="noopener">📷 IG DM 問價</a>
+            </p>
         </div>
 
         <!-- Filter system (核心功效, sticky top) -->
@@ -1120,15 +1240,14 @@ def render_index_page():
 {cards_html}
         </div>
 
-        <!-- v3.6.3: 收集需求 CTA -->
+        <!-- v4.3: 落單 CTA（統一：Google Form + IG DM 兩個入口）-->
         <div class="collect-band">
             <div class="cb-text">
-                <strong>🎯 想我整邊隻遊戲？</strong>
-                <span>想要某隻遊戲嘅速查表、或者覺得邊個位唔順？話我知 —— <strong>多人問嘅我就優先做</strong>。</span>
+                <strong>🖨️ 想印嘢？填表落單</strong>
+                <span>填表講需求 → 報價 → 付款 → 打印 → 組裝測試 → 交付。1–2 個工作天回覆報價。</span>
             </div>
             <div class="cb-actions">
-                <a class="cb-btn" href="{IG_DM}" target="_blank" rel="noopener">📷 IG DM →</a>
-                {demand_btn}
+                {order_cta_html}
             </div>
         </div>
 
@@ -1424,7 +1543,6 @@ def render_downloads_page():
 <div class="blog-footer">
     <p>© 2026 UNITARY &nbsp;·&nbsp; Design once. Print &amp; play forever. &nbsp;·&nbsp;
     <a href="../board-game/">← 開枱指南</a> &nbsp;·&nbsp;
-    <a href="../organizer/">🗂️ 收納庫</a> &nbsp;·&nbsp;
     <a href="../print/">🖨️ 代打印服務</a> &nbsp;·&nbsp;
     <a href="../products/">🛒 產品</a> &nbsp;·&nbsp;
     <a href="../blog/">📖 部落格</a> &nbsp;·&nbsp;
@@ -1531,18 +1649,6 @@ PRODUCTS_CSS = """
 .pbtn { display:inline-block; background:#1F2937; color:#fff; padding:10px 20px; border-radius:8px;
   font-size:.88rem; font-weight:600; text-decoration:none; }
 .pbtn:hover { background:#374151; }
-/* ── v4.2: Photo Caddy 方案區塊（只限 Sushi Go／UNO 兩頁）── */
-.pc-box { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #9CA3AF;
-  border-radius:12px; padding:18px 20px; }
-.pc-box .pc-intro { font-size:.87rem; color:#4B5563; line-height:1.7; margin:0 0 12px; }
-.pc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:12px; }
-.pc-field { background:#FAFAFA; border:1px dashed #D1D5DB; border-radius:10px; padding:12px 14px; }
-.pc-field .k { font-size:.78rem; color:#9CA3AF; margin-bottom:4px; }
-.pc-field .v { font-size:.84rem; color:#B45309; font-weight:600; }
-.pc-field .h { font-size:.78rem; color:#9CA3AF; line-height:1.55; margin-top:4px; }
-.pc-note { font-size:.83rem; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A;
-  border-radius:8px; padding:10px 12px; line-height:1.65; margin:0 0 12px; }
-.pc-links { font-size:.85rem; line-height:1.9; }
 /* ── v4.1: /print/ 每克計價區塊 + 可商用模型目錄 ── */
 .pg-box { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #FF6B35;
   border-radius:12px; padding:18px 20px; margin-bottom:14px; }
@@ -1599,7 +1705,6 @@ P_NAV = ('<div class="nav"><div class="nav-inner">'
 # depth = 由網站根目錄起計嘅層數（/print/ = 1、/print/upload/ = 2）
 FOOT_LINKS = [
     ('board-game/', '← 開枱指南'),
-    ('organizer/', '🗂️ 收納庫'),
     ('print/', '🖨️ 代打印服務'),
     ('downloads/', '📥 免費資源'),
     ('blog/', '📖 部落格'),
@@ -1721,8 +1826,30 @@ def load_print_service():
     return json.loads((ROOT / 'print-service.json').read_text(encoding='utf-8'))
 
 
-def load_photo_caddy():
-    return json.loads((ROOT / 'photo-caddy.json').read_text(encoding='utf-8'))
+def print_order_form_url(ps=None):
+    """代打印落單表 URL（單一真相源 = print-service.json → upload.form.url）。
+    仍然係 HER_EDIT 佔位符 → None（頁面照現樣顯示灰色，唔會作連結）。"""
+    if ps is None:
+        ps = load_print_service()
+    u = ((ps.get('upload') or {}).get('form') or {}).get('url', '')
+    return None if _is_placeholder(u) else u
+
+
+def order_cta(ps=None, cls='btn-cta', form_label='📝 填表落單（代打印）',
+              dm_label='📷 IG DM 問價'):
+    """全站統一落單 CTA：只有兩個入口 —— Google Form ＋ IG DM。"""
+    if ps is None:
+        ps = load_print_service()
+    url = print_order_form_url(ps)
+    if url:
+        form_btn = ('<a class="' + cls + '" href="' + escape_html(url) + '"' + P_EXT + '>'
+                    + escape_html(form_label) + '</a>')
+    else:
+        form_btn = ('<span class="' + cls + ' off">' + escape_html(form_label)
+                    + '（連結待設定）</span>')
+    return (form_btn
+            + '<a class="' + cls + ' btn-secondary" href="https://instagram.com/unitary.hk"'
+              + P_EXT + '>' + escape_html(dm_label) + '</a>')
 
 
 def _is_placeholder(url):
@@ -2086,6 +2213,16 @@ def render_print_page(ps):
             '<div class="p-hero"><h1>' + escape_html(svc['h1']) + '</h1>\n'
             '<p>' + escape_html(svc['intro']) + '</p>\n'
             '<p class="quote">「' + escape_html(svc['tagline']) + '」</p></div>\n\n'
+            '<div class="band" style="text-align:left;margin:0 0 26px">'
+            '<h3>⚡ 一眼睇晒：價目 ＋ 流程 ＋ 落單</h3>'
+            '<p style="font-size:.9rem;line-height:1.75">' + render_rates_line(ps) + '</p>'
+            '<p style="font-size:.88rem;line-height:1.75">落單流程 '
+            + ' → '.join(escape_html(s['title']) for s in ps['order_flow'])
+            + '（1–2 個工作天回覆報價）。</p>'
+            '<div class="row">'
+            + _form_cta(ps, form['label'], form['pending_label'], form['pending_note'])
+            + '<a class="pbtn" href="upload/">📋 落單流程</a>'
+            + '<a class="pbtn" href="' + IG_DM + '"' + P_EXT + '>📷 IG DM 問價</a></div></div>\n\n'
             '<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 18px;'
             'margin-bottom:24px;font-size:.87rem;color:#4B5563;line-height:1.7">'
             '<ul style="margin:0 0 10px;padding-left:18px">' + pos + '</ul>'
@@ -2192,43 +2329,145 @@ def build_print_service():
     print(f"  ✓ print/upload/index.html ({len(uh)} chars)")
 
 
-def render_photo_caddy_section(game_id):
-    """v4.2: 只喺「明確適用」嘅細盒遊戲專頁加一節「💡 唔想打印？用 Photo Caddy 方案」。
-    研究結論：24 款入面只有 Sushi Go 同 UNO 明確適用（15 款大盒完全唔啱），
-    其餘 22 款唔加 —— 喺 22 頁放同一段 placeholder 會稀釋 SEO，仲會引走「唔想打印」嘅流量。
-    資料未核實 → 只顯示 placeholder 結構 ＋「⚠️ 資料核實中」。"""
-    pc = load_photo_caddy()
-    if game_id not in (pc.get('only_for') or []):
-        return ''          # 唔適用嘅遊戲：一個字都唔加
-    per = (pc.get('per_game') or {}).get(game_id, {})
-    verified = (per.get('status') == 'verified')
-    fields = ''
-    for f in pc['fields']:
-        val = per.get(f['key'])
-        # 冇 per_game 資料（或者 status 唔係 verified）→ 一律顯示 placeholder
-        if val and verified:
-            v = '<div class="v" style="color:#166534">' + escape_html(val) + '</div>'
-        else:
-            v = '<div class="v">待核實</div>'
-        fields += ('<div class="pc-field"><div class="k">' + escape_html(f['label']) + '</div>'
-                   + v + '<div class="h">' + escape_html(f['hint']) + '</div></div>')
-    if verified:
-        note = ('<div class="pc-note">📐 <strong>買之前記得量</strong> —— '
-                + escape_html(pc['verified_note']) + '</div>')
-    else:
-        note = ('<div class="pc-note">⚠️ <strong>資料核實中</strong> —— '
-                + escape_html(pc['footer_note']) + '</div>')
-    return ('<h2 class="p-h2">💡 唔想打印？用 Photo Caddy 方案</h2>\n'
-            '<div class="pc-box">\n'
-            '<p class="pc-intro">' + escape_html(pc['intro']) + '</p>\n'
-            '<div class="pc-grid">' + fields + '</div>\n'
-            + note + '\n'
-            '<div class="pc-links">'
-            '<a href="../post/photo-caddy-storage-guide.html" style="color:#FF6B35;font-weight:600">📖 完整教學：邊個盒、幾多個、幾錢、香港邊度買</a> &nbsp;·&nbsp; '
-            '<a href="../print/" style="color:#FF6B35;font-weight:600">🖨️ 睇代打印服務</a> &nbsp;·&nbsp; '
-            '<a href="../print/upload/" style="color:#FF6B35;font-weight:600">📋 落單</a> &nbsp;·&nbsp; '
-            '<a href="../products/" style="color:#FF6B35;font-weight:600">🛒 產品</a>'
-            '</div></div>\n\n')
+
+
+
+
+# ===== v4.3: /blog/ 匯集頁 + 文章底部落單 CTA（資料源 = board-game/blog-posts.json）=====
+# 文章本身係手寫 HTML（/post/<slug>.html），generator 只負責：① 生成匯集頁（連結用 ../post/，
+# 修正舊版 blog/<slug>.html 死鏈）② 每次 build 重寫文章底部嘅 CTA marker block。
+POST_CTA_START = '<!-- UNITARY:POST-CTA:START -->'
+POST_CTA_END = '<!-- UNITARY:POST-CTA:END -->'
+
+
+def load_blog_posts():
+    p = ROOT / 'blog-posts.json'
+    if not p.exists():
+        return []
+    return json.loads(p.read_text(encoding='utf-8')).get('posts', [])
+
+
+def render_post_cta_block(post):
+    """單篇文章底部：落單 CTA ＋ 相關遊戲頁內鏈（只連已上架遊戲頁）。"""
+    ps = load_print_service()
+    cta = order_cta(ps, cls='btn-cta', form_label='📝 填表落單（代打印）',
+                    dm_label='📷 IG DM 問價')
+    pub = {g['id']: g for g in load_games()}
+    games = []
+    for gid in post.get('related_games', []):
+        g = pub.get(gid)
+        if g:
+            games.append('<a href="../board-game/' + g['id'] + '.html">'
+                         + escape_html(g['name']) + '</a>')
+    rel_html = ' · '.join(games) if games else '<a href="../board-game/">全部桌遊教學</a>'
+    return (
+        POST_CTA_START + '\n'
+        '<div class="post-cta" style="margin:26px 0 6px;padding:16px 18px;'
+        'background:#FFF8F3;border:1px solid #FFE0CC;border-radius:10px;text-align:center">\n'
+        '  <p style="font-size:.88rem;color:#4B5563;margin:0 0 12px;line-height:1.7">'
+        '想用 3D 打印做呢類收納？UNITARY 代打印：你講想要咩，我哋搵有商業授權嘅模型印實體，'
+        '按切片後嘅實際重量報價（黑色 PETG HK$1.2/g、白色 PLA HK$1.0/g）。</p>\n'
+        '  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'
+        + cta + '</div>\n'
+        '  <p style="font-size:.83rem;color:#6B7280;margin:12px 0 0">'
+        '相關桌遊教學：' + rel_html + ' · '
+        '<a href="../print/">🖨️ 代打印服務</a> · '
+        '<a href="../downloads/">📥 免費資源</a></p>\n'
+        '</div>\n' + POST_CTA_END)
+
+
+def apply_post_cta_block(html, post):
+    """有 marker 就重寫 marker 之間嘅內容；冇就喺 blog-footer 前插入。"""
+    block = render_post_cta_block(post)
+    if POST_CTA_START in html:
+        pre, rest = html.split(POST_CTA_START, 1)
+        _, post_ = rest.split(POST_CTA_END, 1)
+        return pre + block + post_
+    if '<div class="blog-footer">' in html:
+        return html.replace('<div class="blog-footer">',
+                            block + '\n<div class="blog-footer">', 1)
+    return html + '\n' + block + '\n'
+
+
+def build_blog_index():
+    """v4.3: 生成 /blog/index.html（舊版係手寫，9 條文章連結全部指去 /blog/<slug>.html 死鏈）。"""
+    posts = load_blog_posts()
+    if not posts:
+        return
+    cats = []
+    for p in posts:
+        if p['category'] not in cats:
+            cats.append(p['category'])
+    sections = ''
+    for c in cats:
+        items = ''.join(
+            '<li class="post"><a class="ttl" href="../post/' + p['slug'] + '.html">'
+            + escape_html(p['title']) + '</a><span class="meta">' + escape_html(p['date'])
+            + ' · ' + escape_html(c) + '</span><p class="desc">'
+            + escape_html(p['desc']) + '</p></li>'
+            for p in posts if p['category'] == c)
+        sections += '<h2>' + escape_html(c) + '</h2><ul>' + items + '</ul>'
+    body = (
+        '<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+        '<title>部落格 — UNITARY 桌遊網誌</title>\n'
+        '<meta name="description" content="UNITARY 桌遊網誌：3D 打印桌遊收納設計記錄、'
+        '實測尺寸、打印設置、開枱指南同桌遊介紹。香港原創桌遊收納設計。">\n'
+        '<link rel="stylesheet" href="../blog.css">\n'
+        '<style>\n'
+        'body{font-family:"PingFang HK","Noto Sans CJK HK",sans-serif;margin:0;background:#faf9f7;color:#1a1a1a}\n'
+        '.wrap{max-width:760px;margin:0 auto;padding:32px 20px 60px}\n'
+        'h1{font-size:26px;margin:0 0 6px}\n'
+        '.sub{color:#666;font-size:14px;margin-bottom:28px}\n'
+        'h2{font-size:15px;letter-spacing:.5px;border-left:3px solid #1a1a1a;padding-left:9px;margin:34px 0 14px}\n'
+        'ul{list-style:none;padding:0;margin:0}\n'
+        'li.post{border-bottom:1px solid #e3e1dd;padding:16px 0}\n'
+        'a.ttl{font-size:17px;font-weight:700;text-decoration:none;color:#1a1a1a}\n'
+        'a.ttl:hover{text-decoration:underline}\n'
+        '.meta{display:block;font-size:12px;color:#9a958e;margin:3px 0 6px}\n'
+        '.desc{font-size:14px;color:#555;margin:0;line-height:1.6}\n'
+        '.cta{margin-top:36px;padding:16px 18px;background:#fff;border:1px solid #e3e1dd;'
+        'border-radius:8px;font-size:14px;line-height:1.9}\n'
+        '.cta a{color:#1a1a1a}\n'
+        '</style></head><body><div class="wrap">\n'
+        '<h1>UNITARY 部落格</h1>\n'
+        '<p class="sub">3D 打印桌遊收納嘅設計記錄、實測數據同開枱指南 —— '
+        '香港原創，同一個設計師自己整、自己印、自己賣。</p>\n'
+        + sections + '\n'
+        '<div class="cta">\n'
+        '<strong>想印嘢？</strong> 代打印服務：你講想要咩，我哋搵有商業授權嘅模型印實體，'
+        '按切片後實際重量報價。<br>\n'
+        '🎲 <a href="../board-game/">桌遊教學</a> · '
+        '🖨️ <a href="../print/">代打印服務同價目表</a> · '
+        '📝 <a href="../print/upload/">落單表</a> · '
+        '🛒 <a href="../products/">產品頁</a> · '
+        '📥 <a href="../downloads/">免費資源</a>\n'
+        '</div>\n'
+        '<p style="margin-top:26px;font-size:13px;color:#9a958e">'
+        '<a href="../sitemap.xml">Sitemap</a> · '
+        '<a href="../index.html">首頁</a> · CC BY 4.0</p>\n'
+        '</div></body></html>\n')
+    blog_dir = ROOT.parent / 'blog'
+    blog_dir.mkdir(exist_ok=True)
+    (blog_dir / 'index.html').write_text(body, encoding='utf-8')
+    print('  ✓ blog/index.html (' + str(len(body)) + ' chars, ' + str(len(posts)) + ' 篇)')
+
+
+def build_post_ctas():
+    """v4.3: 每篇文章底部寫入落單 CTA ＋ 相關遊戲頁內鏈（marker block，可重跑）。"""
+    posts = load_blog_posts()
+    post_dir = ROOT.parent / 'post'
+    n = 0
+    for p in posts:
+        f = post_dir / (p['slug'] + '.html')
+        if not f.exists():
+            continue
+        html = f.read_text(encoding='utf-8')
+        new = apply_post_cta_block(html, p)
+        if new != html:
+            f.write_text(new, encoding='utf-8')
+        n += 1
+    print('  ✓ post/: ' + str(n) + ' 篇 CTA 區塊')
 
 
 def main():
@@ -2283,11 +2522,14 @@ def main():
     n_dl = sum(len(g.get('downloads', [])) for g in games)
     print(f"  ✓ downloads/index.html ({len(dl_html)} chars, {n_dl} 個下載項)")
 
-    # v3.8.0: /organizer/ 收納庫
-    build_organizers()
+    # v4.3: /organizer/ 收納庫已刪 —— 24 頁設計構想會稀釋 SEO；收納需求一律經 /print/
 
     # v4.0: /print/ 代打印服務 + /print/upload/ 落單頁
     build_print_service()
+
+    # v4.3: /blog/ 匯集頁（修死鏈）＋ 文章底部落單 CTA
+    build_blog_index()
+    build_post_ctas()
 
     # === 5 個 blog 文章 (sidebar 5 query 嘅 link 目標) ===
     QUICK_QUERY = [
@@ -2348,341 +2590,7 @@ def main():
 
 
 
-# ===== v3.8.0: /organizer/ 桌遊收納庫（每款遊戲一頁 + 索引）=====
-ORG_STATUS_COLOR = {"已上架": ("#DCFCE7", "#166534"), "已打印": ("#DCFCE7", "#166534"),
-                    "設計中": ("#FEF3C7", "#92400E"), "已量度": ("#DBEAFE", "#1E40AF"),
-                    "待量度": ("#E5E7EB", "#4B5563"), "候選": ("#E5E7EB", "#4B5563"),
-                    "暫停": ("#FEE2E2", "#991B1B")}
 
-# stage → CTA（所有單都經 Google Form；未上架嘅就走去 IG DM 登記需求）
-# 注意：未實測嘅設計唔可以出現「買／落單」字眼，只做意向登記
-ORG_CTA = {
-    "已上架": ("🖨️ 買／下載 STL（€2）→", "https://cults3d.com/zh/3d-m%C3%B3x%C3%ADng/b%C7%90s%C3%A0i/carcassonne-tile-frame-3d-printed-card-tile-holder"),
-    "已打印": ("🖨️ 買／下載 →", "https://cults3d.com/zh/y%C3%B2ngh%C3%B9/UNITARY"),
-    "設計中": ("🧩 查詢意向・設計方案（未實測）→", "https://docs.google.com/forms/d/e/1FAIpQLScUXfqxVUUgyAEiavnuscjyVoe_0a7xJ-uFxlLhs4vmG_cI4g/viewform"),
-    "已量度": ("📝 落單查詢 →", "https://docs.google.com/forms/d/e/1FAIpQLScUXfqxVUUgyAEiavnuscjyVoe_0a7xJ-uFxlLhs4vmG_cI4g/viewform"),
-    "待量度": ("📐 查詢意向・量度實測後通知你 →", "https://instagram.com/unitary.hk"),
-    "候選": ("🗳️ 你最想要邊隻？話我知 →", "https://instagram.com/unitary.hk"),
-    "暫停": ("🗳️ 你最想要邊隻？話我知 →", "https://instagram.com/unitary.hk"),
-}
-
-# ===== v3.9.0: 未實測設計降級標示 =====
-# 背景：全機搵唔到任何 3D 模型檔（STL/3MF/OBJ/F3D/STEP = 0），
-# 來源筆記嘅「3D 打印／收納備註」全部寫住「未經核對，實盒量度為準」。
-# 所以未實測嘅設計唔可以寫成似「已可生產嘅產品」。
-# stage → (標題, 說明, 底色, 邊框色, 標題色, 內文色)
-ORG_NOTICE = {
-    "待量度": ("⚠️ 設計構想・未實測",
-               "未量度・未建模・未打印測試，<b>不能直接落單生產</b>。頁面內嘅盒尺寸、卡牌尺寸、公差全部係"
-               "<b>筆記估算・未實測</b>，唔係出貨規格；落設計前一定會先量實你手上嗰盒。有興趣可以先登記意向。",
-               "#FEF2F2", "#FECACA", "#991B1B", "#7F1D1D"),
-    "設計中": ("🧩 設計方案已出・曾印過測試件・<b>但模型檔已不在機上、不可重現</b>・尺寸未實測",
-               "仲未有 3D 模型檔同測試件，<b>不能直接落單生產</b>；尺寸未實測，頁面內嘅數字係"
-               "<b>筆記估算・未實測</b>。只收意向登記，實測同打印測試之後先會報價同上架。",
-               "#FFFBEB", "#FDE68A", "#92400E", "#78350F"),
-    "已上架": ("✅ 已上架・有實測打印記錄",
-               "呢款已經有實際打印測試記錄（設計迭代 + 實測測試），可以放心買／下載。",
-               "#F0FDF4", "#BBF7D0", "#166534", "#14532D"),
-    "已打印": ("✅ 已打印・有實測打印記錄",
-               "呢款已經有實際打印測試記錄，可以放心買／下載。",
-               "#F0FDF4", "#BBF7D0", "#166534", "#14532D"),
-    "暫停": ("⏸ 暫停開發・未實測",
-             "原筆記寫明收納需求極低，暫時唔排產能。頁面內容屬設計構想，未量度・未建模・未打印測試。",
-             "#F9FAFB", "#E5E7EB", "#4B5563", "#374151"),
-}
-
-# 未實測設計嘅「設計取向」區塊（唔會再聲稱已做到一體成型／零螺絲零膠水／公差數值）
-ORG_STORY_UNBUILT = (
-    '<div><h4>🧩 一體成型（方向）</h4><p>設計方向係盡量一件過，印完拎出嚟就即用，唔使砌。未建模、未打印測試。</p></div>\n'
-    '<div><h4>🎲 可拆托盤（方向）</h4><p>設計方向係整盤拎出嚟即刻上枱玩，放返入原盒唔會散。未實測。</p></div>\n'
-    '<div><h4>📐 卡套適配（方向）</h4><p>卡格位要按實卡套厚度計，預留幾多要量咗先知。未實測。</p></div>\n'
-    '<div><h4>📏 直立擺放（方向）</h4><p>設計成可以直立擺喺書架，唔會倒唔會散。未實測。</p></div>\n'
-    '<div><h4>🎯 公差（未實測）</h4><p>公差要等第一次打印測試出嚟先定，呢個階段唔會預先寫一個數。</p></div>\n'
-    '<div><h4>🇭🇰 香港製造</h4><p>本地設計同生產。</p></div>\n')
-ORG_FORM = "https://docs.google.com/forms/d/e/1FAIpQLScUXfqxVUUgyAEiavnuscjyVoe_0a7xJ-uFxlLhs4vmG_cI4g/viewform"
-
-# v4.0: /organizer/ 索引頁階段篩選（按 data-stage 顯示／隱藏 row）
-ORG_FILTER_JS = '''
-<script>
-(function () {
-  var btns = document.querySelectorAll('.org-filter');
-  var table = document.getElementById('org-table');
-  var empty = document.getElementById('org-empty');
-  if (!btns.length || !table) { return; }
-  var rows = table.querySelectorAll('tbody tr, tr[data-stage]');
-  btns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var stage = btn.getAttribute('data-stage');
-      var shown = 0;
-      rows.forEach(function (tr) {
-        var hit = (stage === '全部') || (tr.getAttribute('data-stage') === stage);
-        tr.style.display = hit ? '' : 'none';
-        if (hit) { shown++; }
-      });
-      if (empty) { empty.style.display = shown ? 'none' : 'block'; }
-      btns.forEach(function (b) {
-        var on = (b === btn);
-        b.style.background = on ? '#FF6B35' : '#fff';
-        b.style.color = on ? '#fff' : '#4B5563';
-        b.style.borderColor = on ? '#FF6B35' : '#E5E7EB';
-      });
-    });
-  });
-})();
-</script>
-'''
-
-
-def load_organizers():
-    p = ROOT / 'organizers.json'
-    if not p.exists():
-        return []
-    return json.loads(p.read_text(encoding='utf-8'))
-
-
-def _org_row(g):
-    wf = g.get('workflow', {})
-    stage = wf.get('stage', '候選')
-    bg, fg = ORG_STATUS_COLOR.get(stage, ("#E5E7EB", "#4B5563"))
-    pri = {"高": "🔥", "中": "・", "低": "⚪"}.get(wf.get('priority', '中'), "・")
-    if wf.get('box_measured') and wf.get('box_mm'):
-        box = escape_html(wf['box_mm']) + ' <span style="color:#166534;font-size:.72rem">已量</span>'
-    elif g['box']:
-        box = escape_html(g['box'][:44]) + ' <span style="color:#B45309">（未核對）</span>'
-    else:
-        box = '<span style="color:#9CA3AF">未確認</span>'
-    pain = escape_html(g['pain'][:82]) if g['pain'] else "—"
-    return ('<tr data-stage="' + escape_html(stage) + '"><td>' + pri + ' <a href="' + g['id'] + '.html" style="color:#FF6B35;font-weight:600">'
-            + escape_html(g['zh'].strip('"\u201c\u201d')) + '</a><br><span style="font-size:.75rem;color:#9CA3AF">'
-            + escape_html(g['en']) + '</span></td>'
-            + '<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:.72rem;background:'
-            + bg + ';color:' + fg + '">' + escape_html(stage) + '</span></td>'
-            + '<td style="font-size:.8rem">' + box + '</td>'
-            + '<td style="font-size:.8rem">' + pain + '</td></tr>')
-
-
-def render_library_page(orgs):
-    rows = ''.join(_org_row(g) for g in orgs)
-    def _cnt(s): return sum(1 for g in orgs if g.get('workflow', {}).get('stage') == s)
-    n_done = _cnt('已上架') + _cnt('已打印')
-    n_dev = _cnt('設計中')
-    n_wait = _cnt('待量度')
-    n_unverified = len(orgs) - n_done
-    stagebar = ''.join(
-        '<span style="display:inline-block;padding:4px 10px;border-radius:10px;font-size:.74rem;margin-right:6px;background:'
-        + ORG_STATUS_COLOR.get(s, ("#E5E7EB", "#4B5563"))[0] + ';color:'
-        + ORG_STATUS_COLOR.get(s, ("#E5E7EB", "#4B5563"))[1] + '">' + escape_html(s) + ' ' + str(_cnt(s)) + '</span>'
-        for s in ['已上架', '已打印', '設計中', '已量度', '待量度', '候選', '暫停'] if _cnt(s))
-    body = ('<div class="p-wrap">\n'
-            '<div class="p-hero"><h1>🗂️ 桌遊收納庫</h1>\n'
-            '<p>' + str(len(orgs)) + ' 款常見桌遊嘅收納痛點、內容物清單同 3D 打印設計方向，逐款一頁。</p>\n'
-            '<p style="margin:10px 0 4px">' + stagebar + '</p>\n'
-            '<p style="font-size:.82rem;color:#6B7280">每款有獨立階段：待量度 = 下一步要量實盒尺寸；設計中 = 設計方案已出、未建模未打印測試；已上架 = 有實測打印記錄，買得到。</p>\n'
-            '<p class="quote">收納不是為了藏起来，而是為了更快拿出來玩。</p></div>\n\n'
-            '<div style="background:#FEF2F2;border:1px solid #FECACA;border-left:4px solid #FECACA;'
-            'border-radius:12px;padding:16px 20px;margin:0 0 24px">'
-            '<div style="font-size:1rem;font-weight:700;color:#991B1B;margin-bottom:6px">⚠️ 睇落載列嘅尺寸之前，請留意</div>'
-            '<div style="font-size:.86rem;color:#7F1D1D;line-height:1.7">'
-            + str(n_unverified) + ' 款屬<b>設計構想・未實測</b>：未量度、未建模、未打印測試，<b>不能直接落單生產</b>。'
-            '每頁出現嘅盒尺寸、卡牌尺寸、公差都係<b>筆記估算・未實測</b>，唔係出貨規格。'
-            '只有標示「已上架・有實測打印記錄」嗰啲係經過實際打印測試，可以直接買／下載。</div></div>\n\n'
-            '<h2 class="p-h2">全部遊戲</h2>\n'
-            '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px">'
-            '<span style="font-size:.82rem;color:#6B7280;margin-right:4px">篩選：</span>'
-            '<button type="button" class="org-filter" data-stage="全部" '
-            'style="border:1px solid #FF6B35;background:#FF6B35;color:#fff;border-radius:8px;'
-            'padding:5px 13px;font-size:.82rem;cursor:pointer;font-family:inherit">全部</button>'
-            + ''.join(
-                '<button type="button" class="org-filter" data-stage="' + escape_html(s) + '" '
-                'style="border:1px solid #E5E7EB;background:#fff;color:#4B5563;border-radius:8px;'
-                'padding:5px 13px;font-size:.82rem;cursor:pointer;font-family:inherit">' + escape_html(s)
-                + ' ' + str(_cnt(s)) + '</button>'
-                for s in ['已上架', '已打印', '設計中', '已量度', '待量度', '候選', '暫停'] if _cnt(s))
-            + '</div>\n'
-            '<table id="org-table" style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #E5E7EB;'
-            'border-radius:12px;overflow:hidden;font-size:.85rem">'
-            '<tr style="background:#F9FAFB"><th style="text-align:left;padding:10px 12px;border-bottom:1px solid #E5E7EB">遊戲</th>'
-            '<th style="text-align:left;padding:10px 12px;border-bottom:1px solid #E5E7EB">階段</th>'
-            '<th style="text-align:left;padding:10px 12px;border-bottom:1px solid #E5E7EB">盒尺寸</th>'
-            '<th style="text-align:left;padding:10px 12px;border-bottom:1px solid #E5E7EB">收納痛點</th></tr>'
-            + rows + '</table>\n'
-            '<p id="org-empty" style="display:none;font-size:.85rem;color:#6B7280;padding:10px 0">'
-            '呢個階段暫時冇對應遊戲。</p>\n\n'
-            '<div class="pc-box" style="margin:24px 0">\n'
-            '<p class="pc-intro">💡 <strong>唔想打印？</strong> Sushi Go 同 UNO 兩款專頁底部有「💡 唔想打印？用 Photo Caddy 方案」一節 —— '
-            '4×6 相片收納盒（16 格）即刻用得，唔使等打印；其餘大盒遊戲用唔着，就唔喺每頁重複寫。'
-            '<a href="../post/photo-caddy-storage-guide.html" style="color:#FF6B35;font-weight:600">📖 完整教學</a> &nbsp;·&nbsp; <a href="../print/" style="color:#FF6B35;font-weight:600">🖨️ 或者睇代打印服務</a>。</p>\n'
-            '<div class="pc-note">📐 <strong>型號同尺寸已核實</strong> —— 4×6 標準型（IRIS USA Photo Keeper 16-Case）內格約 170 × 121 × 30 mm，'
-            '但唔同牌子嘅內盒尺寸唔一樣，買之前記得自己量。</div>\n</div>\n\n'
-            '<div class="band"><h3>🗳️ 你最想要邊隻？</h3>\n'
-            '<p>每款都做齊「量度 → 設計 → 打印測試」先出貨，唔會未量就畫、唔會未印就賣。'
-            '話我知你最想要邊隻，我優先整。</p>\n'
-            '<div class="row"><a href="https://instagram.com/unitary.hk" target="_blank" rel="noopener">📷 IG DM</a>'
-            '<a class="alt" href="../products/">🛒 產品</a></div></div>\n\n'
-            '<h2 class="p-h2">設計取向</h2>\n<div class="story">\n'
-            '<div><h4>🧩 一體成型（方向）</h4><p>設計方向係盡量一件過，印完拎出嚟就即用，唔使砌。未建模、未打印測試。</p></div>\n'
-            '<div><h4>🎲 可拆托盤（方向）</h4><p>設計方向係整盤拎出嚟即刻上枱玩，放返入原盒唔會散。未實測。</p></div>\n'
-            '<div><h4>📐 卡套適配（方向）</h4><p>卡格位要按實卡套厚度計，預留幾多要量咗先知。未實測。</p></div>\n'
-            '<div><h4>📏 直立擺放（方向）</h4><p>設計成可以直立擺喺書架，唔會倒唔會散。未實測。</p></div>\n'
-            '<div><h4>🎯 公差（未實測）</h4><p>公差要等第一次打印測試出嚟先定，呢個階段唔會預先寫一個數。</p></div>\n'
-            '<div><h4>🇭🇰 香港製造</h4><p>本地設計同生產。</p></div>\n'
-            '</div>\n</div>\n' + ORG_FILTER_JS)
-    return _p_head('桌遊收納庫 — ' + str(len(orgs)) + ' 款遊戲收納方案 | UNITARY',
-                   'UNITARY 桌遊收納庫：' + str(len(orgs)) + ' 款常見桌遊嘅收納痛點、內容物清單、盒尺寸同 3D 打印設計方向。除已上架外，其餘屬設計構想，未實測、不能直接落單生產。',
-                   'https://unitaryhk.com/organizer/') + body + P_FOOT
-
-
-def render_organizer_page(g, orgs):
-    bg, fg = ORG_STATUS_COLOR.get(g.get('workflow', {}).get('stage', '候選'), ("#E5E7EB", "#4B5563"))
-    wf = g.get('workflow', {})
-    stage = wf.get('stage', '候選')
-    # 只有「已上架／已打印」先有實測打印記錄；其餘一律當未實測
-    verified = stage in ('已上架', '已打印')
-    n_title, n_body, n_bg, n_bd, n_fg, n_fg2 = ORG_NOTICE.get(
-        stage, ORG_NOTICE['待量度'])
-
-    def sec(title, val, warn=False, tag=''):
-        if not val:
-            return ''
-        s = ('<h2 class="p-h2">' + title + '</h2>\n'
-             '<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 18px;'
-             'font-size:.88rem;line-height:1.7;color:#374151">' + escape_html(val))
-        if tag:
-            s += ('<div style="margin-top:8px;font-size:.8rem;color:#B45309">'
-                  + tag + '</div>')
-        if warn:
-            s += ('<div style="margin-top:8px;font-size:.8rem;color:#B45309">'
-                  '⚠️ 呢個數字係網上資料／未經核對，落設計前一定用量實盒量一次。</div>')
-        return s + '</div>\n\n'
-
-    meta_rows = []
-    if g['publisher']:
-        meta_rows.append(('出版商', g['publisher']))
-    if g['year']:
-        meta_rows.append(('出版年份', g['year']))
-    if g['players']:
-        meta_rows.append(('人數', g['players'] + ' 人'))
-    if g['playtime']:
-        meta_rows.append(('時長', g['playtime'] + ' 分鐘'))
-    mhtml = ''.join('<tr><td style="padding:6px 12px 6px 0;color:#9CA3AF;font-size:.82rem;white-space:nowrap">'
-                    + k + '</td><td style="padding:6px 0;font-size:.85rem;color:#374151">' + escape_html(v) + '</td></tr>'
-                    for k, v in meta_rows)
-    others = [o for o in orgs if o['id'] != g['id']][:8]
-    rel = ''.join('<a href="' + o['id'] + '.html" style="color:#FF6B35;font-weight:600;font-size:.85rem">'
-                  + escape_html(o['zh']) + '</a> ' for o in others)
-    ext = ''
-    sl = ''
-    if g.get('slug_cta'):
-        sl = ' · <a href="' + g['slug_cta'][1] + '" style="color:#FF6B35;font-weight:600;font-size:.85rem">' + escape_html(g['slug_cta'][0]) + '</a>'
-    sbg, sfg = ORG_STATUS_COLOR.get(stage, ("#E5E7EB", "#4B5563"))
-    cta_label, cta_url = ORG_CTA.get(stage, ORG_CTA['候選'])
-    # 盒內尺寸：只有 box_measured 先當實測，否則明確標示「筆記估算・未實測」
-    if wf.get('box_measured') and wf.get('box_mm'):
-        dim = escape_html(wf['box_mm'])
-        dimnote = '<span style="color:#166534">✓ 已實測</span>'
-    else:
-        dim = escape_html(g['box']) if g['box'] else '未確認'
-        dimnote = ('<span style="color:#B45309">📐 筆記估算・未實測（落設計前一定要量實盒）</span>')
-    # 卡牌尺寸：冇實測過就唔好當成事實；有數先加標示，冇數就淨係講未確認
-    cards_raw = wf.get('cards_mm') or g['cards'] or ''
-    if wf.get('cards_mm') and verified:
-        cards_val = escape_html(wf['cards_mm']) + ' <span style="color:#166534">✓ 已實測</span>'
-    elif cards_raw:
-        cards_val = escape_html(cards_raw) + ' <span style="color:#B45309">📐 筆記估算・未實測</span>'
-    else:
-        cards_val = '<span style="color:#9CA3AF">未確認</span>'
-    price_val = escape_html(wf.get('price', '') or '未定（未上架）')
-    wfrows = ''.join(
-        '<tr><td style="padding:5px 14px 5px 0;color:#9CA3AF;font-size:.8rem;white-space:nowrap">'
-        + k + '</td><td style="padding:5px 0;font-size:.85rem;color:#374151">' + v + '</td></tr>'
-        for k, v in [
-            ('目前階段', '<b>' + escape_html(stage) + '</b>'),
-            ('盒內尺寸', dim + ' ' + dimnote),
-            ('卡牌尺寸', cards_val),
-            ('價格', price_val),
-            ('更新', escape_html(wf.get('updated', ''))),
-        ])
-    log = ''
-    if wf.get('log'):
-        items = ''.join('<li>' + escape_html(x) + '</li>' for x in wf['log'][-5:])
-        log = ('<h2 class="p-h2">進度紀錄</h2>\n<div style="background:#fff;border:1px solid #E5E7EB;'
-               'border-radius:12px;padding:12px 18px;font-size:.82rem;color:#4B5563;line-height:1.8">'
-               '<ul style="margin:0;padding-left:18px">' + items + '</ul></div>\n\n')
-    notice = ('<div style="background:' + n_bg + ';border:1px solid ' + n_bd + ';border-left:4px solid ' + n_bd + ';'
-              'border-radius:12px;padding:16px 20px;margin:0 0 20px">'
-              '<div style="font-size:1.02rem;font-weight:700;color:' + n_fg + ';margin-bottom:6px">'
-              + escape_html(n_title) + '</div>'
-              '<div style="font-size:.86rem;color:' + n_fg2 + ';line-height:1.7">' + n_body + '</div></div>\n')
-    band_txt = {'已上架': '已上架：有實測打印記錄，直接下載或者我幫你印。',
-                '已打印': '已打印：有實測打印記錄，實體做好晒，等組裝測試。',
-                '設計中': '設計中：設計方案已出、日誌記錄曾印過測試件，但模型檔已不在機上、無法重現，尺寸亦未實測 —— 唔可以直接落單生產，可以先登記意向。',
-                '已量度': '已量度：尺寸確認咗，等排產能。',
-                '待量度': '待量度：未量度、未建模、未打印測試，唔可以直接落單生產；下一步係量實你手上嗰盒嘅內尺寸。',
-                '暫停': '暫停：原筆記寫明收納需求極低，唔排產能。'}.get(stage, '候選：排隊中。')
-    if verified:
-        story = ('<div><h4>🧩 一體成型</h4><p>盡量一件過，印完拎出嚟就即用，唔使砌。</p></div>\n'
-                 '<div><h4>🎲 可拆托盤</h4><p>攞出嚟即刻上枱玩，放返入原盒唔會散。</p></div>\n'
-                 '<div><h4>📐 卡套適配</h4><p>卡格按實測卡套厚度做，預留 10–20mm。</p></div>\n'
-                 '<div><h4>📏 直立擺放</h4><p>設計成可以直立擺喺書架，唔會倒唔會散。</p></div>\n'
-                 '<div><h4>🎯 公差準確</h4><p>PETG 打印，公差預留 ±0.2–0.3mm，唔係估個大概。</p></div>\n'
-                 '<div><h4>🇭🇰 香港製造</h4><p>本地設計同生產，有實測打印記錄。</p></div>\n')
-    else:
-        story = ORG_STORY_UNBUILT
-    body = ('<div class="p-wrap">\n'
-            '<div class="p-hero"><h1>🗂️ ' + escape_html(g['zh'].strip('"')) + ' 收納方案</h1>\n'
-            '<p>' + escape_html(g['pain'][:120]) + '</p>\n'
-            '<p><span style="display:inline-block;padding:3px 12px;border-radius:10px;font-size:.78rem;background:'
-            + sbg + ';color:' + sfg + '">' + escape_html(stage) + '</span></p>\n'
-            '<p class="quote">' + escape_html(g['en']) + ' · 3D 打印收納內膽 · '
-            + ('一體成型零螺絲' if verified else '設計方向') + '</p></div>\n\n'
-            + notice
-            + '<table style="width:100%;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:8px 16px;margin-bottom:14px">'
-            + wfrows + '</table>\n'
-            '<table style="width:100%;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:8px 16px;margin-bottom:14px">'
-            + mhtml + '</table>\n'
-            '<p><span style="display:inline-block;padding:3px 10px;border-radius:10px;font-size:.75rem;background:'
-            + bg + ';color:' + fg + '">' + escape_html(stage) + '</span>'
-            + ('<span style="font-size:.8rem;color:#6B7280;margin-left:10px">優先度：'
-               + escape_html(wf.get('priority', '中')) + '</span>' if wf.get('priority') else '')
-            + '</p>\n\n'
-            + log
-            + sec('收納痛點（點解需要 3D 打印）', g['pain'])
-            + sec('3D 打印設計方向', g['design'],
-                  tag='' if verified else '📐 設計方向・未實測：呢段描述嘅做法未建模、未打印測試，唔係已定案嘅規格。')
-            + sec('盒內尺寸', g['box'], warn=not g['box_verified'],
-                  tag='' if verified else '📐 筆記估算・未實測：以下盒尺寸未量過實盒，落設計前一定會先量實你手上嗰盒。')
-            + sec('內容物清單', g['contents'])
-            + sec('卡牌尺寸', g['cards'], warn=True,
-                  tag='' if verified else '📐 筆記估算・未實測：以下卡牌尺寸未經核對，用卡套前一定要先量實卡。')
-            + sec('公差注意', g['tolerance'],
-                  tag='' if verified else '📐 筆記估算・未實測：以下公差數字係筆記估算，未經打印測試驗證。')
-            + sec('桌遊店／試玩用途', g['shop'])
-            + render_photo_caddy_section(g['id'])
-            + '<div class="band"><h3>想要呢款？</h3>\n'
-            '<p>' + band_txt + '</p>\n'
-            '<div class="row"><a href="' + cta_url + '" class="btn-cta"' + ext + '>' + escape_html(cta_label) + '</a>'
-            + sl + '</div></div>\n\n'
-            '<h2 class="p-h2">其他遊戲</h2>\n<div style="font-size:.85rem;line-height:2">' + rel + '</div>\n'
-            '<h2 class="p-h2">設計取向</h2>\n<div class="story">\n'
-            + story +
-            '</div>\n</div>')
-    return _p_head(escape_html(g['zh']) + ' 桌遊收納 — 痛點同設計方向 | UNITARY',
-                   escape_html(g['zh']) + '（' + escape_html(g['en']) + '）桌遊收納：收納痛點、內容物清單、盒尺寸同 3D 打印設計方向。'
-                   + ('香港原創，一體成型、零螺絲零膠水。' if verified
-                      else '本頁係設計構想，未量度、未建模、未打印測試，不能直接落單生產。'),
-                   'https://unitaryhk.com/organizer/' + g['id'] + '.html') + body + P_FOOT
-
-
-def build_organizers():
-    orgs = load_organizers()
-    if not orgs:
-        return
-    od = ROOT.parent / 'organizer'
-    od.mkdir(exist_ok=True)
-    for g in orgs:
-        (od / (g['id'] + '.html')).write_text(render_organizer_page(g, orgs), encoding='utf-8')
-    (od / 'index.html').write_text(render_library_page(orgs), encoding='utf-8')
-    print(f"  ✓ organizer/: {len(orgs)} 款專頁 + index.html")
 
 if __name__ == '__main__':
     main()

@@ -1,0 +1,79 @@
+{
+  "_comment": "9 篇 blog 文章嘅單一資料源。build_pages.py 由呢度生成 /blog/ 匯集頁（連結 ../post/<slug>.html，修正舊版死鏈），並喺每篇底部寫入落單 CTA block。related_games 只可以填已上架（published: true）嘅遊戲 id。",
+  "posts": [
+    {
+      "slug": "carcassonne-frame",
+      "title": "卡卡頌卡磚保護框 V9：9 次迭代完整設計記錄（附 STL）",
+      "date": "2026-07-14",
+      "category": "設計記錄",
+      "desc": "卡卡頌（Carcassonne）卡磚保護框 V9 完整設計記錄：45mm tile 緊配合尺寸表、v1 到 v9 九次迭代過程、PETG 打印設定、實測結果。附 Cults3D STL 下載。",
+      "related_games": []
+    },
+    {
+      "slug": "splendor-box-v1",
+      "title": "桌遊收納第一彈：Splendor 收納盒（松木 ＋ 3D 打印，附全部實測尺寸）",
+      "date": "2026-10-12",
+      "category": "設計記錄",
+      "desc": "Splendor（璀璨寶石）收納盒 V1 實測記錄：全部組件尺寸、松木板 ＋ 3D 打印混合結構、分 3 件打印嘅重量同時間、書脊標籤窗設計。香港原創桌遊收納。",
+      "related_games": []
+    },
+    {
+      "slug": "splendor-organizer-design",
+      "title": "Splendor 收納盒設計日記 — 一體成型 3D 打印方案",
+      "date": "2026-07-25",
+      "category": "設計記錄",
+      "desc": "Splendor 寶石商人收納盒 V3 設計過程全記錄。由問題發現、設計迭代、到打印測試。香港原創 3D 打印桌遊收納。",
+      "related_games": []
+    },
+    {
+      "slug": "photo-caddy-storage-guide",
+      "title": "Photo Caddy 現成盒方案 — 4×6 相片盒點樣做桌遊收納（型號、尺寸、價錢、香港邊度買）",
+      "date": "2026-12-25",
+      "category": "比較與指南",
+      "desc": "唔想等打印？用 4×6 吋相片收納盒（桌遊圈叫「Photo Caddy」）一個外箱放 16 款細盒遊戲。本文寫清型號、內格尺寸、價錢、香港購買渠道，以及 Printables 嗰批 CC BY-NC insert 點解唔可以印住賣。",
+      "related_games": []
+    },
+    {
+      "slug": "board-game-organizer-comparison",
+      "title": "3D 打印桌遊收納 — 同傳統方案嘅終極比較",
+      "date": "2026-07-25",
+      "category": "比較與指南",
+      "desc": "木質、記憶棉、亞加力定 3D 打印？四大桌遊收納方案價錢、耐用度、方便程度全面比較。香港 3D 打印收納品牌 UNITARY 分析。",
+      "related_games": []
+    },
+    {
+      "slug": "start-3d-printing",
+      "title": "新手 3D 打印入門 — 桌遊玩家專用懶人包",
+      "date": "2026-07-25",
+      "category": "比較與指南",
+      "desc": "想自己印桌遊收納？呢篇係最精簡嘅 3D 打印入門指南。由揀機、揀料、到打印設定，30 分鐘由零到印到第一件收納。",
+      "related_games": []
+    },
+    {
+      "slug": "flip7",
+      "title": "七翻天 Flip 7 — 簡單刺激嘅 Press Your Luck 卡牌遊戲",
+      "date": "2026-07-16",
+      "category": "桌遊介紹",
+      "desc": "Flip 7（七翻天）係一款簡單刺激嘅 Press Your Luck 卡牌遊戲。目標 200 分，抽牌停手之間做決定。",
+      "related_games": []
+    },
+    {
+      "slug": "take-time",
+      "title": "Take Time（掌握時刻）— 沉默中考驗默契嘅合作遊戲",
+      "date": "2026-07-13",
+      "category": "桌遊介紹",
+      "desc": "Take Time 合作遊戲介紹。規則簡單，討論完之後出牌唔可以講嘢，要靠默契。",
+      "related_games": [
+        "take-time"
+      ]
+    },
+    {
+      "slug": "unitary-launch",
+      "title": "UNITARY 正式開張 — 因愛好而生的桌遊網誌",
+      "date": "2026-07-14",
+      "category": "公告",
+      "desc": "UNITARY 正式開張。一個香港桌遊玩家嘅 3D 打印 project。",
+      "related_games": []
+    }
+  ]
+}
