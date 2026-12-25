@@ -1,7 +1,6 @@
 {
   "_comment": "代打印服務嘅單一真相源（single source of truth）。build_pages.py 由呢度讀晒所有定價、規則同文案。⚠️ 標 HER_EDIT_ 嘅位係 Herry 之後自己填，唔好喺呢度作資料。",
   "_version": "2026-12-25",
-
   "service": {
     "name": "UNITARY 代打印服務",
     "h1": "🖨️ 代打印服務",
@@ -14,7 +13,6 @@
     ],
     "scope_note": "呢個係「代打印」服務：你提供 STL，我負責印。UNITARY 自己嘅收納盒同訂製棋子仍然係另一條線，見 <a href=\"../products/\">產品頁</a>。"
   },
-
   "service_tiers": [
     {
       "id": "small",
@@ -53,9 +51,7 @@
       "note": "體積大或者要分幾日先印得晒，我睇完切片先報價，唔會夾硬收個標準價。"
     }
   ],
-
   "tier_note": "分級同時睇打印重量同機時，兩樣都計 —— 淨係睇重量會低估大而薄嘅件（例如 120g 但要印 8 小時），淨係睇時間會低估重而密嘅件（例如 250g 但只需 3 小時）。報價會寫明當時用咗邊一級。",
-
   "addons": [
     {
       "id": "finishing",
@@ -93,7 +89,6 @@
       "note": "同一個 STL 印多過一件，第 2 件起每件減 30%，慳返啲 filament 同機時。"
     }
   ],
-
   "materials": [
     {
       "id": "petg",
@@ -112,9 +107,7 @@
       "caveat": "⚠️ PLA 唔受力、唔耐熱 —— 唔好用嚟做要承重嘅結構位，唔好放喺車入面或者太陽曬到嘅地方。"
     }
   ],
-
   "materials_note": "簡單講：黑色 PETG 係「做嘢用」，白色 PLA 係「睇嘢用」。落單時講明每件要做咩用途，我會同你確認邊件用邊個料。",
-
   "order_flow": [
     {
       "n": "1",
@@ -147,31 +140,33 @@
       "desc": "到店自取，或者本地送貨（送貨費另計，報價時講明）。"
     }
   ],
-
   "payment": {
     "methods": [
       {
         "id": "fps",
         "icon": "⚡",
         "name": "FPS（轉數快）",
-        "desc": "香港手機銀行轉賬，最快即日到帳。"
+        "desc": "香港手機銀行轉賬，最快即日到帳。付款時輸入 FPS ID 104292321（收款人：mayungchiu），並喺備註填你嘅落單名。",
+        "public": {
+          "fps_id": "104292321",
+          "payee_name": "mayungchiu",
+          "bank": "WeLab Bank",
+          "note": "只需 FPS ID，唔使（亦唔會）公開完整帳號。"
+        }
       },
       {
         "id": "payme",
         "icon": "📱",
         "name": "PayMe",
-        "desc": "FPS 嘅另一個入口，一樣係轉數。"
+        "desc": "想用 PayMe？報價 email 會附一條指定金額、限時有效嘅收款碼，掃一下即付。",
+        "public": {
+          "code": null,
+          "code_note": "收款碼為動態限時碼，只喺報價 email 內提供，唔會公開喺網站。"
+        }
       }
     ],
-    "note": "只接受已核實嘅戶口。收款碼同帳戶資料唔會公開喺網站上 —— 喺確認報價嗰陣傳畀你。",
-    "placeholder": {
-      "fps_identifier": "HER_EDIT_FPS_IDENTIFIER",
-      "payme_code": "HER_EDIT_PAYME_CODE",
-      "qr_note": "QR 圖待上載"
-    },
-    "placeholder_label": "收款資料待填"
+    "note": "公開收款方式：FPS（轉數快）ID 104292321。PayMe 收款碼屬動態限時碼，只喺報價 email 內提供（金額已寫死、收款後即失效）。完整銀行帳號唔會公開喺網站上。"
   },
-
   "disclaimers": [
     {
       "id": "ip",
@@ -192,7 +187,6 @@
       "body": "遊戲原廠模型、或者只限個人使用（Non-Commercial）嘅模型，我唔會接。請用你自己嘅原創檔案，或者有商業授權嘅模型。"
     }
   ],
-
   "faq": [
     {
       "q": "需唔需要 STL？",
@@ -223,7 +217,6 @@
       "a": "印壞咗係我嘅問題，會重印，唔另收費。公差唔啱或者同落單要求唔一樣，會同你傾清楚係咪返工、換料定退款 —— 未傾掂之前唔會當作完成。"
     }
   ],
-
   "upload": {
     "h1": "🖨️ 落單",
     "tagline": "填表交 STL，我 1–2 個工作天內回覆報價。",
@@ -270,7 +263,6 @@
       "pending_note": "⚠️ 落單表連結仲未設定 —— 呢個位等 Herry 填入新 Google Form 之後就會自動生效。"
     }
   },
-
   "seo": {
     "print_title": "代打印服務 — 3D 打印代印價目表同流程 | UNITARY",
     "print_desc": "UNITARY 代打印服務：你交 STL，我用黑色 PETG 或白色 PLA 印出嚟，組裝測試過先交收。細件 HK$60、標準件 HK$120、大件 HK$200，超重另報價。香港本地打印，1–2 個工作天報價。",
