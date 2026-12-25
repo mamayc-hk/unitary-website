@@ -1958,6 +1958,18 @@ def render_pricing_block(ps):
     if ps.get('size_disclaimer'):
         size_html = ('<div class="pg-note">📐 <strong>尺寸說明</strong> —— '
                      + md_inline(ps['size_disclaimer']) + '</div>')
+    # 2026-12-25: 顏色定價規則（單一真相源 = per_gram.color_rule）—— 黑／白 = 標準價，其他色加價 %
+    color_html = ''
+    cr = pg.get('color_rule') or {}
+    if cr.get('standard_colors') and cr.get('other_color_surcharge_pct'):
+        std = '／'.join(cr['standard_colors'])
+        _cr_line = (cr.get('display_line')
+                    or ('⬛⬜ ' + std + ' = 標準價；其他色 +'
+                        + str(cr['other_color_surcharge_pct']) + '%'))
+        color_html = ('<p class="pg-color-rule" style="font-size:.9rem;font-weight:600;'
+                      'color:#111827;background:#F3F4F6;border-radius:8px;'
+                      'padding:8px 14px;margin:10px 0 0;line-height:1.6">'
+                      + escape_html(_cr_line) + '</p>\n')
     scope_html = ''
     scope_items = ''.join('<li>' + md_inline(x) + '</li>' for x in (ps.get('service_scope') or []))
     if scope_items:
@@ -1967,6 +1979,7 @@ def render_pricing_block(ps):
             + head +
             '<div class="pg-box">\n'
             '<div class="pg-rates">' + rates + '</div>\n'
+            + color_html +
             '<div class="pg-cols">\n'
             '<div class="pg-list"><h4>✓ 價錢已包括</h4><ul>' + inc + '</ul></div>\n'
             '<div class="pg-list excl"><h4>✗ 未包括（另外計）</h4><ul>' + exc + '</ul></div>\n'

@@ -318,6 +318,12 @@
     ],
     "minimum_spend": 30,
     "minimum_spend_note": "內部規則：落單最低 HK$30（覆蓋切片、包裝同第一次溝通等固定成本）。⚠️ 呢個係報價時用嘅內部門檻，唔喺網站公開顯示。",
+    "color_rule": {
+      "standard_colors": ["黑", "白"],
+      "other_color_surcharge_pct": 10,
+      "display_line": "⬛ 黑／⬜ 白 = 標準價；其他色 +10%",
+      "note": "2026-12-25 Herry 拍板：黑色 PETG／白色 PLA 維持標準每克價；客人指定其他顏色，每克價加 10%（PETG HK$0.66/g、PLA HK$0.55/g）。報價同網站價目區塊都按呢條規則。"
+    },
     "examples": [
       {
         "weight": "50 g",
