@@ -735,11 +735,10 @@ def render_game_page(game, content_md):
 
     # === v4.3: 落單 CTA（統一兩個入口：Google Form + IG DM）===
     order_cta_html = order_cta(load_print_service())
-    # 每克價摘要（單一真相源 = print-service.json per_gram）—— 遊戲頁底代打印段落用
-    _pg_svc = load_print_service().get('per_gram') or {}
-    _rates_txt = ('黑色 PETG 結構件 HK$%s/g、白色 PLA 裝飾件 HK$%s/g'
-                  % ('%g' % float(_pg_svc.get('petg') or 0.6),
-                     '%g' % float(_pg_svc.get('pla') or 0.5)))
+    # 成品價說明（單一真相源 = print-service.json）—— 遊戲頁底代打印段落用
+    _ps_svc = load_print_service()
+    _rates_txt = (pricing_customer_line(_ps_svc) + escape_html(pricing_color_line(_ps_svc))
+                  + '按成品計價，視乎用料重量。')
 
     complete_badge = '✅ 完整教學' if is_complete else '⚠️ 內容待補'
 
@@ -933,7 +932,7 @@ def render_game_page(game, content_md):
             <div class="cross-sell" style="text-align:center">
                 <p style="font-size:.9rem;color:#4B5563;line-height:1.7;margin:0 0 14px">
                     UNITARY 代打印：你講想要咩，我哋搵有商業授權嘅模型、用自己部打印機印實體，
-                    按切片後嘅實際重量報價（{_rates_txt}）。
+                    價錢按成品計（視乎用料重量，已包材料、包裝同商用授權）。
                     唔使自己有打印機，組裝測試過先交收。
                 </p>
                 <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
@@ -1013,12 +1012,10 @@ def render_index_page():
         x for g in sorted_games for x in ([g['name']] + ([g['name_en']] if g.get('name_en') else []))
     )
     _legend = '合作遊戲' if all(g.get('category') and '合作' in g['category'] for g in sorted_games) else '規則、戰術、和局處理'
-    # 每克價摘要（單一真相源 = print-service.json per_gram）—— 主頁 hero／meta 用
-    _pg_svc = load_print_service().get('per_gram') or {}
-    _rates_short = ('黑色 PETG HK$%s/g、白色 PLA HK$%s/g'
-                    % ('%g' % float(_pg_svc.get('petg') or 0.6),
-                       '%g' % float(_pg_svc.get('pla') or 0.5)))
-    _rates_50g = 'HK$%d' % round(50 * float(_pg_svc.get('petg') or 0.6))
+    # 成品價說明（單一真相源 = print-service.json）—— 主頁 hero／meta 用
+    _ps_home = load_print_service()
+    _rates_short = pricing_customer_line(_ps_home)
+    _color_short = pricing_color_line(_ps_home)
     _tp = (str(_n) + ' 個熱門桌遊完整教學') if _n > 1 else (sorted_games[0]['name'] + ' 完整教學')
 
     cards = []
@@ -1199,7 +1196,7 @@ def render_index_page():
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>代打印服務 ＋ 桌遊教學 — {_tp}, {_legend}規則一站通 | UNITARY</title>
-    <meta name="description" content="UNITARY 代打印服務：香港本地 3D 打印，{_rates_short}，按實際重量報價。加 {_tp} 桌遊教學（規則、戰術、常見問題），睇完可以直接落單做收納。">
+    <meta name="description" content="UNITARY 代打印服務：香港本地 3D 打印，價錢按成品計（已包材料、包裝同商用授權）。加 {_tp} 桌遊教學（規則、戰術、常見問題），睇完可以直接落單做收納。">
     <meta name="keywords" content="桌遊,教學,board game,香港桌遊,台灣桌遊,新手桌遊,繁體中文,{_names},UNITARY">
     <link rel="canonical" href="https://unitaryhk.com/board-game/">
     <meta property="og:title" content="桌遊教學網誌 — UNITARY">
@@ -1248,7 +1245,7 @@ def render_index_page():
         <div class="hero">
             <div class="hero-eyebrow">🖨️ UNITARY 代打印服務 ＋ 桌遊教學</div>
             <h1>你出需求，我印實體</h1>
-            <p>我哋揀有商業授權嘅模型，用自己部打印機印出嚟，組裝測試過先交收。黑色 PETG 結構件與白色 PLA 裝飾件每克價見價目表（{_rates_short}，按切片後實際重量報價，50g 例約 {_rates_50g}）。下面嘅桌遊教學係免費內容，睇完可以直接落單做收納。</p>
+            <p>我哋揀有商業授權嘅模型，用自己部打印機印出嚟，組裝測試過先交收。價錢按成品計（視乎用料重量）：已包材料、包裝，同該款模型嘅商用授權。{_color_short}下面嘅桌遊教學係免費內容，睇完可以直接落單做收納。</p>
             <p style="margin-top:10px">
                 <a class="cb-btn" href="../print/">📋 價目表 ＋ 服務流程</a>
                 <a class="cb-btn alt" href="../print/upload/">📝 落單表</a>
@@ -1675,7 +1672,7 @@ PRODUCTS_CSS = """
 .pbtn { display:inline-block; background:#1F2937; color:#fff; padding:10px 20px; border-radius:8px;
   font-size:.88rem; font-weight:600; text-decoration:none; }
 .pbtn:hover { background:#374151; }
-/* ── v4.1: /print/ 每克計價區塊 + 可商用模型目錄 ── */
+/* ── v4.1: /print/ 成品價計價區塊 + 可商用模型目錄 ── */
 .pg-box { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #FF6B35;
   border-radius:12px; padding:18px 20px; margin-bottom:14px; }
 .pg-rates { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:14px; }
@@ -1797,8 +1794,8 @@ def render_products_page():
             '<p>' + escape_html(d['intro']) + '</p>\n'
             '<p class="quote">「' + escape_html(d['tagline']) + '」</p></div>\n\n'
             '<div class="band" style="text-align:left"><h3>🖨️ 想印嘢？直接用代打印服務</h3>\n'
-            '<p>你交 STL，我用黑色 PETG 或者白色 PLA 印出嚟，組裝測試過先交收。'
-            '細件 HK$60、標準件 HK$120、大件 HK$200 —— '
+            '<p>你交 STL，我用 PETG 或者 PLA 印出嚟，組裝測試過先交收。'
+            '價錢按成品計（視乎用料重量，已包材料、包裝同商用授權）—— '
             '<a href="../print/" style="color:#FF6B35;font-weight:600">睇完整價目表同流程 →</a></p></div>\n\n'
             '<h2 class="p-h2">三種買法</h2>\n<div class="tiers">' + tiers + '</div>\n\n'
             '<h2 class="p-h2">產品</h2>\n<div class="items">' + items + '</div>\n\n'
@@ -1818,7 +1815,7 @@ def render_products_page():
             '⚠️ 上面呢啲係設計方向。除咗標示「已上架・有實測打印記錄」嗰啲，其餘未量度、未建模、未打印測試，'
             '<b>不能直接落單生產</b>，亦都未有一個實體定價。</p>\n</div>')
     return _p_head('產品 — 桌遊收納系統 | UNITARY',
-                   'UNITARY 桌遊收納系統：STL 檔案、訂製個人特色棋子，同代打印服務（你交 STL、我印實體，細件 HK$60 起）。'
+                   'UNITARY 桌遊收納系統：STL 檔案、訂製個人特色棋子，同代打印服務（你交 STL、我印實體，價錢按成品計，視乎用料重量）。'
                    '24 款收納設計屬設計構想・未實測、尚未可落單。所有落單經 Google Form。',
                    'https://unitaryhk.com/products/') + body + P_FOOT
 
@@ -1851,6 +1848,30 @@ def render_custom_page():
 # ═══════════════════════════════════════════════════════════════
 def load_print_service():
     return json.loads((ROOT / 'print-service.json').read_text(encoding='utf-8'))
+
+
+def _unit_rate(ps):
+    """內部每克價（PETG = PLA 同價）—— 淨係用嚟計每款成品售價，唔好 render 上網。"""
+    pg = ps.get('per_gram') or {}
+    return float(pg.get('petg') if pg.get('petg') is not None
+                 else (pg.get('pla') if pg.get('pla') is not None else 0.6))
+
+
+def finished_price(ps, grams):
+    """成品售價 = grams_estimate × 內部每克價，四捨五入到整數 HK$。"""
+    return int(float(grams) * _unit_rate(ps) + 0.5)
+
+
+def pricing_customer_line(ps):
+    """顧客視角一句計價說明（單一真相源 = print-service.json → pricing_customer.line）。"""
+    return ((ps.get('pricing_customer') or {}).get('line')
+            or '價錢按成品計：已包材料、包裝，同該款模型嘅商用授權。')
+
+
+def pricing_color_line(ps):
+    """顏色規則一行（單一真相源 = per_gram.color_rule.display_line）。"""
+    cr = (ps.get('per_gram') or {}).get('color_rule') or {}
+    return cr.get('display_line') or ''
 
 
 def print_order_form_url(ps=None):
@@ -1924,43 +1945,15 @@ def load_print_catalog():
 
 
 def render_pricing_block(ps):
-    """v4.1: 💰 點計價（按重量）—— 每克價、包含／唔包含、重量例子、尺寸聲明、服務範圍。
-    ⚠️ per_gram.minimum_spend 係內部報價門檻（Herry 決定唔公開），呢度唔 render。"""
-    pg = ps.get('per_gram') or {}
-    rates = ''
-    for key, label, role, icon in (('petg', '黑色 PETG', '結構件（預設）', '⬛'),
-                                   ('pla', '白色 PLA', '裝飾件／分隔牌', '⬜')):
-        rate = pg.get(key)
-        if rate is None:
-            continue
-        rates += ('<div class="pg-rate">'
-                  '<div class="k">' + icon + ' ' + escape_html(label) + '</div>'
-                  '<div class="v">HK$' + ('%.1f' % float(rate)) + '<span class="u">/g</span></div>'
-                  '<div class="h">' + escape_html(role) + '</div></div>')
-    inc = ''.join('<li>' + md_inline(x) + '</li>' for x in (pg.get('includes') or []))
-    exc = ''.join('<li>' + md_inline(x) + '</li>' for x in (pg.get('excludes') or []))
-    rows = ''
-    for e in (pg.get('examples') or []):
-        rows += ('<tr><td>' + escape_html(str(e.get('weight', ''))) + '</td>'
-                 '<td class="num">' + escape_html(str(e.get('petg', ''))) + '</td>'
-                 '<td class="num">' + escape_html(str(e.get('pla', ''))) + '</td></tr>')
-    table = ''
-    if rows:
-        table = ('<div class="pg-ex"><h4>重量例子（按每克價計出嚟，唔係固定分級）</h4>'
-                 '<table class="pg-table"><thead><tr><th>打印重量</th><th>黑色 PETG</th>'
-                 '<th>白色 PLA</th></tr></thead><tbody>' + rows + '</tbody></table></div>')
-    head = ''
-    if ps.get('pricing_model'):
-        head = ('<p style="font-size:.85rem;color:#6B7280;line-height:1.7;margin:0 0 12px">'
-                + md_inline(ps['pricing_model']) + '：報價 = 每克價 × 切片後嘅實際重量，'
-                '再加埋加購項目。</p>')
+    """成品價模式：唔 show 每克價、唔 show 重量例子表 —— 一句顧客視角說明＋顏色規則＋尺寸聲明＋服務範圍。
+    ⚠️ per_gram（每克價、minimum_spend 等）係內部計價規則，一律唔 render。"""
     size_html = ''
     if ps.get('size_disclaimer'):
         size_html = ('<div class="pg-note">📐 <strong>尺寸說明</strong> —— '
                      + md_inline(ps['size_disclaimer']) + '</div>')
-    # 2026-12-25: 顏色定價規則（單一真相源 = per_gram.color_rule）—— 黑／白 = 標準價，其他色加價 %
+    # 顏色定價規則（單一真相源 = per_gram.color_rule）—— 黑／白 = 標準價，其他色加價 %
     color_html = ''
-    cr = pg.get('color_rule') or {}
+    cr = (ps.get('per_gram') or {}).get('color_rule') or {}
     if cr.get('standard_colors') and cr.get('other_color_surcharge_pct'):
         std = '／'.join(cr['standard_colors'])
         _cr_line = (cr.get('display_line')
@@ -1975,16 +1968,14 @@ def render_pricing_block(ps):
     if scope_items:
         scope_html = ('<div class="pg-scope"><h4>🧭 服務範圍</h4><ul>'
                       + scope_items + '</ul></div>')
-    return ('<h2 class="p-h2" id="pricing">💰 價目：點計價（按重量）</h2>\n'
-            + head +
+    return ('<h2 class="p-h2" id="pricing">💰 價目（按成品計）</h2>\n'
             '<div class="pg-box">\n'
-            '<div class="pg-rates">' + rates + '</div>\n'
+            '<p style="font-size:.98rem;font-weight:600;color:#111827;line-height:1.8;margin:0">'
+            + escape_html(pricing_customer_line(ps)) + '</p>\n'
             + color_html +
-            '<div class="pg-cols">\n'
-            '<div class="pg-list"><h4>✓ 價錢已包括</h4><ul>' + inc + '</ul></div>\n'
-            '<div class="pg-list excl"><h4>✗ 未包括（另外計）</h4><ul>' + exc + '</ul></div>\n'
-            '</div>\n'
-            + table + '</div>\n\n'
+            '<p style="font-size:.85rem;color:#6B7280;line-height:1.7;margin:10px 0 0">'
+            '落單後我哋切片核實用料重量先報實價；加購項目（加快、打磨上色、多件折扣等）另外計。</p>\n'
+            '</div>\n\n'
             + size_html + '\n'
             + scope_html + '\n')
 
@@ -1997,8 +1988,6 @@ def render_print_catalog_block(ps):
     cat = load_print_catalog()
     labels = cat.get('license_kind_labels') or {}
     cat_names = cat.get('category_labels') or {}
-    pg = ps.get('per_gram') or {}
-    _petg_rate = float(pg.get('petg') or 0.6)
     items = cat.get('items') or []
     originals = cat.get('original_items') or []
 
@@ -2008,12 +1997,6 @@ def render_print_catalog_block(ps):
     furl = print_order_form_url(ps)
     prefill_key = form_cfg.get('prefill_entry') or ''
     order_btn_label = form_cfg.get('order_btn_label') or '落單印呢款 →'
-
-    def rate(key, label):
-        v = pg.get(key)
-        if v is None:
-            return None
-        return label + ' ≈ HK$' + ('%.1f' % float(v)) + '/g'
 
     def cell(it, key, label, cls='v'):
         val = it.get(key)
@@ -2042,7 +2025,7 @@ def render_print_catalog_block(ps):
         grams = ''
         price = ''
         if verified and it.get('grams_flag'):
-            # 克重待複核：唔顯示數字報價，避免誤導（有推算範圍就照列出，標明未實測）
+            # 克重未實測：照樣出成品售價（Herry 2026-12-25 拍板每款卡直接顯示售價），但標明係估算
             flag_txt = str(it.get('grams_flag') or '')
             if flag_txt.startswith('待複核'):
                 flag_txt = flag_txt[len('待複核'):]
@@ -2059,14 +2042,11 @@ def render_print_catalog_block(ps):
             g = int(it['grams_estimate'])
             grams = ('<div class="f">估算重量（未實測）</div><div class="v">'
                      + str(g) + ' g</div>')
-            bits = []
-            for key, label in (('petg', '黑色 PETG'), ('pla', '白色 PLA')):
-                v = pg.get(key)
-                if v is not None:
-                    bits.append(label + ' ≈ HK$' + ('%.0f' % (float(v) * g)))
-            if bits:
-                price = ('<div class="f">打印材料費（按每克價計，估算）</div><div class="v ok">'
-                         + escape_html(' · '.join(bits)) + '</div>')
+        # 成品售價（單一真相源：售價 = grams_estimate × 內部每克價，四捨五入）—— 每款卡直接顯示一個價
+        if verified and it.get('grams_estimate'):
+            price = ('<div class="f">售價（按成品計，估算）</div>'
+                     '<div class="v ok" style="font-weight:700">≈ HK$'
+                     + str(finished_price(ps, int(it['grams_estimate']))) + '</div>')
         if verified and it.get('grams_note'):
             grams += ('<div class="f">克重備註</div><div class="v">'
                       + escape_html(it['grams_note']) + '</div>')
@@ -2156,32 +2136,26 @@ def render_print_catalog_block(ps):
                       '<td>' + escape_html(str(it.get('name') or '')) + '</td>'
                       '<td class="num">⬇ ' + format(it['downloads'], ',') + '</td>'
                       '<td class="num">' + (str(g_) + ' g' if g_ else '—') + '</td>'
-                      '<td class="num">' + (('≈ HK$' + ('%.0f' % (float(g_) * _petg_rate)))
+                      '<td class="num">' + (('≈ HK$' + str(finished_price(ps, g_)))
                                             if g_ else '—') + '</td></tr>')
     rank_html = ''
     if rank_rows:
         rank_html = ('<div class="pg-ex"><h4>🔥 下載數 Top 10（玩家需求訊號，按下載數排名）</h4>'
                      '<table class="pg-table"><thead><tr><th>#</th><th>模型</th>'
-                     '<th>下載數</th><th>估算重量</th><th>材料費（PETG）</th></tr></thead>'
+                     '<th>下載數</th><th>估算重量</th><th>售價（估算）</th></tr></thead>'
                      '<tbody>' + rank_rows + '</tbody></table></div>')
 
     # 🔥 首批 4 款（細盒 ×2 · 中盒 ×1 · 大盒 ×1）—— 三重證據揀出（需求／痛點／可商用授權）
     fb_items = [it for it in items if it.get('first_batch') and it.get('status') == 'verified']
     fb_html = ''
     if fb_items:
-        petg_rate = float(pg.get('petg') or 1.2)
         fb_rows = ''
         for it in fb_items:
-            if it.get('grams_flag') and it.get('grams_range'):
-                # 克重待複核：用推算範圍出價格區間
-                try:
-                    lo, hi = [float(x.strip()) for x in str(it['grams_range']).split('–')]
-                    price_txt = ('≈ HK$%.0f–%.0f' % (lo * petg_rate, hi * petg_rate)
-                                 + '（推算 ' + str(it['grams_range']) + ' g，待複核）')
-                except ValueError:
-                    price_txt = '待複核（切片後報價）'
-            elif it.get('grams_estimate'):
-                price_txt = '≈ HK$%.0f' % (float(it['grams_estimate']) * petg_rate)
+            # 售價 = grams_estimate × 內部每克價（四捨五入）；有推算範圍就照列出標明未實測
+            if it.get('grams_estimate'):
+                price_txt = ('≈ HK$' + str(finished_price(ps, int(it['grams_estimate'])))
+                             + (('（推算 ' + str(it['grams_range']) + ' g，未實測）')
+                                if it.get('grams_range') else ''))
             else:
                 price_txt = '切片後報價'
             dl_txt = (format(it['downloads'], ',') if isinstance(it.get('downloads'), int) else '—')
@@ -2196,7 +2170,7 @@ def render_print_catalog_block(ps):
                    ' —— 按「邊個遊戲最需要收納」用三重證據揀出：'
                    'Printables 下載數（需求）＋ Reddit/BGG 痛點原文（痛點）＋ 可商用授權</h4>'
                    '<table class="pg-table"><thead><tr><th>模型</th><th>盒類別（正版盒尺寸）</th>'
-                   '<th>下載數</th><th>售價（PETG，估算）</th><th>點解佢最需要收納</th></tr></thead>'
+                   '<th>下載數</th><th>售價（估算）</th><th>點解佢最需要收納</th></tr></thead>'
                    '<tbody>' + fb_rows + '</tbody></table></div>')
 
 
@@ -2291,32 +2265,18 @@ def render_print_page(ps):
 
     pos = ''.join('<li>' + escape_html(x) + '</li>' for x in svc['positioning'])
 
-    # JSON-LD：Service + Offer（每克價 + 重量例子，唔再當 60/120/200 係固定分級）
-    pg = ps.get('per_gram') or {}
-    cur = pg.get('currency') or seo['currency']
-    ex_desc = '；'.join(
-        '{w}：{p}（PETG）／{l}（PLA）'.format(w=e.get('weight', ''), p=e.get('petg', ''),
-                                              l=e.get('pla', ''))
-        for e in (pg.get('examples') or []))
+    # JSON-LD：Service + Offer —— 成品價模式：每款一個總價（price + priceCurrency），
+    # 唔再用 UnitPriceSpecification（GRM）。售價 = grams_estimate × 內部每克價（唔公開拆解）。
+    cur = seo['currency']
     offers = []
-    for key, label, role in (('petg', '黑色 PETG', '結構件'),
-                             ('pla', '白色 PLA', '裝飾件／分隔牌')):
-        rate = pg.get(key)
-        if rate is None:
+    for it in (load_print_catalog().get('items') or []):
+        if it.get('status') != 'verified' or not it.get('grams_estimate'):
             continue
         offers.append({
             '@type': 'Offer',
-            'name': label + ' 代打印（按重量計，每克）',
-            'description': role + '，HK$' + ('%.1f' % float(rate))
-                           + '/g（已包括材料、包裝同該款 STL 授權成本）。'
-                           + ('重量例子：' + ex_desc + '。' if ex_desc else ''),
-            'priceSpecification': {
-                '@type': 'UnitPriceSpecification',
-                'price': '%.1f' % float(rate),
-                'priceCurrency': cur,
-                'unitCode': 'GRM',
-                'unitText': '每克',
-            },
+            'name': str(it.get('name') or '') + ' 代打印（成品售價，估算）',
+            'price': str(finished_price(ps, int(it['grams_estimate']))),
+            'priceCurrency': cur,
             'availability': 'https://schema.org/InStock',
             'url': seo['print_canonical'],
         })
@@ -2360,7 +2320,7 @@ def render_print_page(ps):
             + render_print_catalog_block(ps) +
             '<h2 class="p-h2" id="faq">常見問題</h2>\n' + faq + '\n\n'
             '<div class="band" id="order"><h3>準備好就落單</h3>\n'
-            '<p>講明想印咩類型同用途，我哋切片睇實際重量，1–2 個工作天內回覆報價。</p>\n'
+            '<p>講明想印咩類型同用途，價錢按成品計（視乎用料重量），1–2 個工作天內回覆報價。</p>\n'
             '<div class="row">'
             + _form_cta(ps, form['label'], form['pending_label'], form['pending_note'])
             + '<a class="pbtn" href="upload/">📋 睇落單流程</a></div>\n\n'
@@ -2376,17 +2336,13 @@ def render_print_page(ps):
 
 
 def render_rates_line(ps):
-    """v4.3: 一行嘅每克價摘要（落單頁用）—— 數字直接由 print-service.json 讀，唔會走樣。"""
-    pg = ps.get('per_gram') or {}
-    bits = []
-    for key, label in (('petg', '黑色 PETG'), ('pla', '白色 PLA')):
-        rate = pg.get(key)
-        if rate is not None:
-            bits.append(label + ' HK$' + ('%.1f' % float(rate)) + '/g')
-    if not bits:
-        return ''
-    return ('按重量計價：' + '、'.join(bits)
-            + '（已包括材料、包裝同該款 STL 授權成本），唔收起機費、唔收機時費。')
+    """成品價一行摘要（落單頁用）—— 唔 show 每克價，講法單一真相源 = print-service.json。"""
+    out = pricing_customer_line(ps)
+    color_line = pricing_color_line(ps)
+    if color_line:
+        out += escape_html(color_line)
+    out += '唔收起機費、唔收機時費。'
+    return out
 
 
 def render_print_upload_page(ps):
@@ -2428,7 +2384,7 @@ def render_print_upload_page(ps):
             + escape_html(up['payment_summary']) + '</p>\n'
             + _payment_placeholder(ps) + '</div>\n\n'
             '<div class="band"><h3>填表落單</h3>\n'
-            '<p>講明想印咩類型同用途（唔使上載檔案），我哋切片睇實際重量，1–2 個工作天內回覆報價。</p>\n'
+            '<p>講明想印咩類型同用途（唔使上載檔案），價錢按成品計（視乎用料重量），1–2 個工作天內回覆報價。</p>\n'
             '<div class="row">'
             + _form_cta(ps, form['label'], form['pending_label'], form['pending_note'])
             + '<a class="pbtn" href="../">← 睇價目表</a></div></div>\n'
@@ -2472,10 +2428,8 @@ def render_post_cta_block(post):
     """單篇文章底部：落單 CTA ＋ 相關遊戲頁內鏈（只連已上架遊戲頁）。"""
     ps = load_print_service()
     cta = order_cta(ps, cls='btn-cta', form_label='📝 填表落單（代打印）')
-    _pg_svc = (ps.get('per_gram') or {}) if isinstance(ps, dict) else {}
-    _rates_txt = ('黑色 PETG HK$%s/g、白色 PLA HK$%s/g'
-                  % ('%g' % float(_pg_svc.get('petg') or 0.6),
-                     '%g' % float(_pg_svc.get('pla') or 0.5)))
+    _rates_txt = (pricing_customer_line(ps) + escape_html(pricing_color_line(ps))
+                  + '按成品計價，視乎用料重量。')
     pub = {g['id']: g for g in load_games()}
     games = []
     for gid in post.get('related_games', []):
@@ -2490,7 +2444,7 @@ def render_post_cta_block(post):
         'background:#FFF8F3;border:1px solid #FFE0CC;border-radius:10px;text-align:center">\n'
         '  <p style="font-size:.88rem;color:#4B5563;margin:0 0 12px;line-height:1.7">'
         '想用 3D 打印做呢類收納？UNITARY 代打印：你講想要咩，我哋搵有商業授權嘅模型印實體，'
-        '按切片後嘅實際重量報價（' + _rates_txt + '）。</p>\n'
+        '價錢按成品計（視乎用料重量，已包材料、包裝同商用授權）。</p>\n'
         '  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'
         + cta + '</div>\n'
         '  <p style="font-size:.83rem;color:#6B7280;margin:12px 0 0">'
@@ -2560,7 +2514,7 @@ def build_blog_index():
         + sections + '\n'
         '<div class="cta">\n'
         '<strong>想印嘢？</strong> 代打印服務：你講想要咩，我哋搵有商業授權嘅模型印實體，'
-        '按切片後實際重量報價。<br>\n'
+        '價錢按成品計（視乎用料重量，已包材料、包裝同商用授權）。<br>\n'
         '🎲 <a href="../board-game/">桌遊教學</a> · '
         '🖨️ <a href="../print/">代打印服務同價目表</a> · '
         '📝 <a href="../print/upload/">落單表</a> · '
