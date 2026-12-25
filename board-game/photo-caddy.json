@@ -1,0 +1,35 @@
+{
+  "_comment": "Photo Caddy（現成盒方案）資料來源。⚠️ 型號／數量／適用位置／購買連結全部仲未核實，所以 default 全部係 null → 頁面只會顯示 placeholder 結構同「⚠️ 資料核實中」。⚠️ 唔好喺呢度作型號、數量或者價錢，等核實咗先填 per_game。",
+  "_status": "pending_verification",
+  "_verified_on": null,
+
+  "intro": "如果你唔想印，或者淨係想要個即刻拎住就用嘅方案 —— 現成嘅 Photo Caddy 盒款都做到，唔使等打印。",
+  "footer_note": "呢一節嘅資料仲未核實（型號、數量、適用位置、購買連結都仲係空白）。核實咗之後會更新。呢個方案唔涉及 3D 打印。",
+
+  "fields": [
+    {
+      "key": "model",
+      "label": "適用型號",
+      "hint": "邊一款 Photo Caddy 夾到呢個遊戲？"
+    },
+    {
+      "key": "quantity",
+      "label": "需要幾多個",
+      "hint": "按玩家人數定，通常每個玩家一個。"
+    },
+    {
+      "key": "fit",
+      "label": "邊啲位啱",
+      "hint": "例如：卡牌、籌碼、計分板 —— 寫低啲位夾唔夾得。"
+    },
+    {
+      "key": "link",
+      "label": "購買連結",
+      "hint": "香港買得到嘅渠道。"
+    }
+  ],
+
+  "per_game": {},
+
+  "_per_game_note": "per_game 結構（每款遊戲一份，覆蓋 default）：{\"resistance-avalon\": {\"model\": ..., \"quantity\": ..., \"fit\": ..., \"link\": ..., \"status\": \"verified\"}}。status 唔係 verified 嘅話，頁面照樣只顯示 placeholder。"
+}

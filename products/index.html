@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>產品 — 桌遊收納系統 | UNITARY</title>
-<meta name="description" content="UNITARY 桌遊收納系統：STL 檔案、香港本地 3D 打印實體、訂製個人特色棋子。一體成型、零螺絲、可拆托盤、卡套適配。所有落單經 Google Form。">
+<meta name="description" content="UNITARY 桌遊收納系統：STL 檔案、訂製個人特色棋子，同代打印服務（你交 STL、我印實體，細件 HK$60 起）。24 款收納設計屬設計構想・未實測、尚未可落單。所有落單經 Google Form。">
 <link rel="canonical" href="https://unitaryhk.com/products/">
 <link rel="stylesheet" href="../blog.css">
 <style>
@@ -60,16 +60,70 @@
 .faq p { margin:0; font-size:.85rem; color:#6B7280; line-height:1.55; }
 .need { background:#FAFAFA; border:1px solid #EEE; border-radius:10px; padding:16px 20px; }
 .need li { font-size:.86rem; color:#4B5563; margin-bottom:5px; }
+/* ── v4.0: /print/ 代打印服務頁 ── */
+.tier-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+.tier-row .tier .spec { font-size:.8rem; color:#6B7280; line-height:1.6; margin:2px 0 6px; }
+.tier-row .tier .price { font-size:1.35rem; }
+.addons { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+.addon { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #FF6B35;
+  border-radius:10px; padding:14px 16px; }
+.addon h4 { margin:0 0 4px; font-size:.95rem; color:#1F2937; }
+.addon .price { font-size:.9rem; font-weight:700; color:#FF6B35; margin:0 0 5px; }
+.addon p { margin:0; font-size:.83rem; color:#6B7280; line-height:1.6; }
+.mat { background:#fff; border:1px solid #E5E7EB; border-radius:12px; padding:18px; }
+.mat .swatch { display:inline-block; width:22px; height:22px; border-radius:5px;
+  border:1px solid #D1D5DB; vertical-align:-4px; margin-right:6px; }
+.mat h3 { margin:0 0 2px; font-size:1.02rem; color:#1F2937; }
+.mat .role { font-size:.8rem; color:#B45309; font-weight:600; margin-bottom:8px; }
+.mat p { font-size:.86rem; color:#6B7280; line-height:1.65; margin:0 0 8px; }
+.mat .warn { font-size:.8rem; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A;
+  border-radius:8px; padding:8px 10px; line-height:1.6; }
+.discl { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #991B1B;
+  border-radius:12px; padding:16px 20px; margin-bottom:12px; }
+.discl h3 { margin:0 0 6px; font-size:.98rem; color:#1F2937; }
+.discl p { margin:0; font-size:.87rem; color:#4B5563; line-height:1.7; }
+.paybox { background:#F9FAFB; border:1px dashed #D1D5DB; border-radius:12px; padding:18px 20px; }
+.paybox .pending { font-size:.85rem; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A;
+  border-radius:8px; padding:10px 12px; line-height:1.65; margin-top:12px; }
+.paybox .pending code { background:#fff; border:1px solid #E5E7EB; border-radius:4px;
+  padding:1px 5px; font-size:.8rem; color:#6B7280; }
+.pay-methods { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;
+  margin-bottom:14px; }
+.pay-method { background:#fff; border:1px solid #E5E7EB; border-radius:10px; padding:14px 16px; }
+.pay-method h4 { margin:0 0 4px; font-size:.92rem; color:#1F2937; }
+.pay-method p { margin:0; font-size:.82rem; color:#6B7280; line-height:1.6; }
+.pcta { display:inline-block; background:#FF6B35; color:#fff; padding:12px 24px; border-radius:8px;
+  font-size:.95rem; font-weight:600; text-decoration:none; }
+.pcta:hover { background:#E85A26; }
+.pcta.off { background:#9CA3AF; cursor:not-allowed; }
+.pbtn { display:inline-block; background:#1F2937; color:#fff; padding:10px 20px; border-radius:8px;
+  font-size:.88rem; font-weight:600; text-decoration:none; }
+.pbtn:hover { background:#374151; }
+/* ── v4.0: Photo Caddy 方案區塊（24 款收納專頁）── */
+.pc-box { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #9CA3AF;
+  border-radius:12px; padding:18px 20px; }
+.pc-box .pc-intro { font-size:.87rem; color:#4B5563; line-height:1.7; margin:0 0 12px; }
+.pc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:12px; }
+.pc-field { background:#FAFAFA; border:1px dashed #D1D5DB; border-radius:10px; padding:12px 14px; }
+.pc-field .k { font-size:.78rem; color:#9CA3AF; margin-bottom:4px; }
+.pc-field .v { font-size:.84rem; color:#B45309; font-weight:600; }
+.pc-field .h { font-size:.78rem; color:#9CA3AF; line-height:1.55; margin-top:4px; }
+.pc-note { font-size:.83rem; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A;
+  border-radius:8px; padding:10px 12px; line-height:1.65; margin:0 0 12px; }
+.pc-links { font-size:.85rem; line-height:1.9; }
 </style>
 </head>
 <body>
 <div class="nav"><div class="nav-inner"><a href="../board-game/"><img src="../logo.png" alt="UNITARY"></a></div></div><div class="p-wrap">
 <div class="p-hero"><h1>🛒 UNITARY 產品</h1>
-<p>UNITARY 做桌遊收納系統：由免費教學、免費速查表，到 STL 檔案、香港本地打印實體，同訂製個人特色棋子。所有落單經 Google Form。</p>
+<p>UNITARY 做桌遊收納系統：免費教學、免費速查表、STL 檔案、訂製個人特色棋子。代打印服務（你交 STL、我印實體）見 /print/。所有落單經 Google Form。</p>
 <p class="quote">「收納不是為了藏起来，而是為了更快拿出来玩。」</p></div>
 
+<div class="band" style="text-align:left"><h3>🖨️ 想印嘢？直接用代打印服務</h3>
+<p>你交 STL，我用黑色 PETG 或者白色 PLA 印出嚟，組裝測試過先交收。細件 HK$60、標準件 HK$120、大件 HK$200 —— <a href="../print/" style="color:#FF6B35;font-weight:600">睇完整價目表同流程 →</a></p></div>
+
 <h2 class="p-h2">三種買法</h2>
-<div class="tiers"><div class="tier"><div class="ic">🧩</div><h3>STL 檔案</h3><div class="tag">自己印，最平</div><div class="price">€3–8</div><div class="desc">下載即印，冇運費、冇等待。適合已經有 3D 打印機嘅玩家。附實測尺寸、切片參數同組裝說明。</div><ul><li>即買即印，全球可用</li><li>零螺絲零膠水，零件最少</li><li>可選卡套適配版（預留 10–20mm）</li><li>檔案永久保存，印幾多次都得</li></ul><a class="p-btn" href="https://cults3d.com/zh/y%C3%B2ngh%C3%B9/UNITARY" target="_blank" rel="noopener">去 Cults3D 睇模型 →</a></div><div class="tier"><div class="ic">🖨️</div><h3>3D 打印實體</h3><div class="tag">免打印機</div><div class="price">HKD 180–280</div><div class="desc">香港本地打印，出貨前測試組裝。適合冇打印機、或者唔想自己調機嘅玩家。</div><ul><li>一體成型，零螺絲零膠水</li><li>可拆托盤：拎出嚟即刻玩，放返入盒唔會散</li><li>可直立擺放，書架唔會倒</li><li>卡套適配（預留 10–20mm）</li><li>出貨前測試組裝，香港本地製造</li></ul><a class="p-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScUXfqxVUUgyAEiavnuscjyVoe_0a7xJ-uFxlLhs4vmG_cI4g/viewform" target="_blank" rel="noopener">📝 填表落單 →</a></div><div class="tier hi"><div class="ic">✏️</div><h3>訂製棋子</h3><div class="tag">同你手上嗰盒一樣</div><div class="price">逐個報價</div><div class="desc">按你嘅角色／人物造型客製：影相、建模、3D 打印，一體成型零螺絲。可以係桌遊入面嘅你、你自己嘅原創角色，或者任何你想起嘅公仔。</div><ul><li>按你手上嗰盒嘅實際內尺寸做</li><li>零螺絲零膠水，零件最少</li><li>公差按實測卡套厚度調</li><li>一體成型，可以直立擺放</li><li>香港製造，本地交收</li></ul><a class="p-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScUXfqxVUUgyAEiavnuscjyVoe_0a7xJ-uFxlLhs4vmG_cI4g/viewform" target="_blank" rel="noopener">📝 填表話我知 →</a></div></div>
+<div class="tiers"><div class="tier"><div class="ic">🧩</div><h3>STL 檔案</h3><div class="tag">自己印，最平</div><div class="price">€3–8</div><div class="desc">下載即印，冇運費、冇等待。適合已經有 3D 打印機嘅玩家。附實測尺寸、切片參數同組裝說明。</div><ul><li>即買即印，全球可用</li><li>零螺絲零膠水，零件最少</li><li>可選卡套適配版（預留 10–20mm）</li><li>檔案永久保存，印幾多次都得</li><li>⚠️ 目前只有卡卡頌卡磚保護框一款已上架；其餘 24 款收納設計屬設計構想・未實測，尚未可落單</li></ul><a class="p-btn" href="https://cults3d.com/zh/y%C3%B2ngh%C3%B9/UNITARY" target="_blank" rel="noopener">去 Cults3D 睇模型 →</a></div><div class="tier"><div class="ic">🖨️</div><h3>3D 打印實體</h3><div class="tag">設計構想・尚未可落單</div><div class="price">按實盒報價・尚未可落單</div><div class="desc">24 款桌遊收納盒目前係設計構想：未量實盒、未建模、未打印測試，唔可以直接落單生產。等實測同打印測試完成之後會改為逐款報價。</div><ul><li>設計方向係一體成型、零螺絲零膠水（未實測）</li><li>可拆托盤、卡套適配、直立擺放（未實測）</li><li>公差要等第一次打印測試出嚟先定，呢個階段唔會預先寫一個數</li><li>如果你而家就想要實體 —— 走代打印服務，你自己交 STL 我幫你印</li></ul><a class="p-btn" href="../print/">🖨️ 睇代打印服務 →</a></div><div class="tier hi"><div class="ic">✏️</div><h3>訂製棋子</h3><div class="tag">同你手上嗰盒一樣</div><div class="price">逐個報價</div><div class="desc">按你嘅角色／人物造型客製：影相、建模、3D 打印，一體成型零螺絲。可以係桌遊入面嘅你、你自己嘅原創角色，或者任何你想起嘅公仔。</div><ul><li>按你手上嗰盒嘅實際內尺寸做</li><li>零螺絲零膠水，零件最少</li><li>公差按實測卡套厚度調</li><li>一體成型，可以直立擺放</li><li>香港製造，本地交收</li></ul><a class="p-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScUXfqxVUUgyAEiavnuscjyVoe_0a7xJ-uFxlLhs4vmG_cI4g/viewform" target="_blank" rel="noopener">📝 填表話我知 →</a></div></div>
 
 <h2 class="p-h2">產品</h2>
 <div class="items"><div class="item"><h3>卡卡頌 卡磚保護框 V9</h3><div class="meta"><span class="badge">已上架</span>STL ｜ €2</div><p>45 × 45mm 卡磚保護框，PETG 打印，夾合式設計（唔用磁石），已經過 9 次迭代。</p><a href="../post/carcassonne-frame.html">睇設計記錄 →</a></div><div class="item"><h3>Splendor 收納盒 V3</h3><div class="meta"><span class="badge dev">設計中 · 未實測</span>STL ｜ 定價待定</div><p>籌碼坑位 + 卡槽分三級 + 貴族板凹槽 — 設計方案已出，但未建模、未打印測試、尺寸未實測，所以未有附實測尺寸同切片數據，亦未落過單。定價待定。</p><a href="../post/splendor-organizer-design.html">睇設計日記 →</a></div></div>
@@ -78,13 +132,14 @@
 <p>話我知係邊隻遊戲，我幫你設計 —— 按你嗰盒嘅實際尺寸做，一體成型、零螺絲零膠水，唔使扔原盒。</p>
 <div class="row"><a href="custom.html">睇訂製流程 →</a><a class="alt" href="https://instagram.com/unitary.hk" target="_blank" rel="noopener">📷 IG DM</a><a class="alt" href="https://docs.google.com/forms/d/e/1FAIpQLScUXfqxVUUgyAEiavnuscjyVoe_0a7xJ-uFxlLhs4vmG_cI4g/viewform" target="_blank" rel="noopener">📝 填表查詢</a></div></div>
 
-<h2 class="p-h2">為咩用 UNITARY</h2>
+<h2 class="p-h2">設計取向</h2>
 <div class="story">
-<div><h4>🧩 一體成型</h4><p>盡量一件過，零螺絲零膠水。印完拎出嚟就即用，唔使砌。</p></div>
-<div><h4>🎲 可拆托盤</h4><p>攞出嚟即刻上枱玩，玩完放返入原盒唔會散。枱面唔阻，收納唔佔位。</p></div>
-<div><h4>📐 卡套適配</h4><p>卡格按實測卡套厚度做，預留 10–20mm，你用幾層卡套都得。</p></div>
-<div><h4>📏 直立擺放</h4><p>設計成可以直立擺喺書架，唔會倒唔會散。</p></div>
-<div><h4>🎯 公差準確</h4><p>PETG 打印，公差預留 ±0.2–0.3mm，唔係估個大概。</p></div>
-<div><h4>🇭🇰 香港製造</h4><p>本地設計同生產，唔需要等海外寄運，出貨前測試組裝。</p></div>
+<div><h4>🧩 一體成型（方向）</h4><p>設計方向係盡量一件過，印完拎出嚟就即用，唔使砌。未建模、未打印測試。</p></div>
+<div><h4>🎲 可拆托盤（方向）</h4><p>設計方向係整盤拎出嚟即刻上枱玩，放返入原盒唔會散。未實測。</p></div>
+<div><h4>📐 卡套適配（方向）</h4><p>卡格位要按實卡套厚度計，預留幾多要量咗先知。未實測。</p></div>
+<div><h4>📏 直立擺放（方向）</h4><p>設計成可以直立擺喺書架，唔會倒唔會散。未實測。</p></div>
+<div><h4>🎯 公差（未實測）</h4><p>公差要等第一次打印測試出嚟先定，呢個階段唔會預先寫一個數。</p></div>
+<div><h4>🇭🇰 香港製造</h4><p>本地設計同生產。</p></div>
 </div>
-</div><div class="blog-footer"><p>© 2026 UNITARY &nbsp;·&nbsp; <a href="../board-game/">← 開枱指南</a> &nbsp;·&nbsp; <a href="../organizer/">🗂️ 收納庫</a> &nbsp;·&nbsp; <a href="../downloads/">📥 免費資源</a> &nbsp;·&nbsp; <a href="../blog/">📖 部落格</a> &nbsp;·&nbsp; <a href="../products/">🛒 產品</a> &nbsp;·&nbsp; <a href="https://instagram.com/unitary.hk">Instagram</a> &nbsp;·&nbsp; <a href="../sitemap.xml">Sitemap</a></p></div></body></html>
+<p style="font-size:.83rem;color:#6B7280;line-height:1.7;margin-top:12px">⚠️ 上面呢啲係設計方向。除咗標示「已上架・有實測打印記錄」嗰啲，其餘未量度、未建模、未打印測試，<b>不能直接落單生產</b>，亦都未有一個實體定價。</p>
+</div><div class="blog-footer"><p>© 2026 UNITARY &nbsp;·&nbsp; <a href="../board-game/">← 開枱指南</a> &nbsp;·&nbsp; <a href="../organizer/">🗂️ 收納庫</a> &nbsp;·&nbsp; <a href="../print/">🖨️ 代打印服務</a> &nbsp;·&nbsp; <a href="../downloads/">📥 免費資源</a> &nbsp;·&nbsp; <a href="../blog/">📖 部落格</a> &nbsp;·&nbsp; <a href="../products/">🛒 產品</a> &nbsp;·&nbsp; <a href="https://instagram.com/unitary.hk">Instagram</a> &nbsp;·&nbsp; <a href="../sitemap.xml">Sitemap</a></p></div></body></html>

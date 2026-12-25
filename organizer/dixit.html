@@ -60,6 +60,57 @@
 .faq p { margin:0; font-size:.85rem; color:#6B7280; line-height:1.55; }
 .need { background:#FAFAFA; border:1px solid #EEE; border-radius:10px; padding:16px 20px; }
 .need li { font-size:.86rem; color:#4B5563; margin-bottom:5px; }
+/* ── v4.0: /print/ 代打印服務頁 ── */
+.tier-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+.tier-row .tier .spec { font-size:.8rem; color:#6B7280; line-height:1.6; margin:2px 0 6px; }
+.tier-row .tier .price { font-size:1.35rem; }
+.addons { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+.addon { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #FF6B35;
+  border-radius:10px; padding:14px 16px; }
+.addon h4 { margin:0 0 4px; font-size:.95rem; color:#1F2937; }
+.addon .price { font-size:.9rem; font-weight:700; color:#FF6B35; margin:0 0 5px; }
+.addon p { margin:0; font-size:.83rem; color:#6B7280; line-height:1.6; }
+.mat { background:#fff; border:1px solid #E5E7EB; border-radius:12px; padding:18px; }
+.mat .swatch { display:inline-block; width:22px; height:22px; border-radius:5px;
+  border:1px solid #D1D5DB; vertical-align:-4px; margin-right:6px; }
+.mat h3 { margin:0 0 2px; font-size:1.02rem; color:#1F2937; }
+.mat .role { font-size:.8rem; color:#B45309; font-weight:600; margin-bottom:8px; }
+.mat p { font-size:.86rem; color:#6B7280; line-height:1.65; margin:0 0 8px; }
+.mat .warn { font-size:.8rem; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A;
+  border-radius:8px; padding:8px 10px; line-height:1.6; }
+.discl { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #991B1B;
+  border-radius:12px; padding:16px 20px; margin-bottom:12px; }
+.discl h3 { margin:0 0 6px; font-size:.98rem; color:#1F2937; }
+.discl p { margin:0; font-size:.87rem; color:#4B5563; line-height:1.7; }
+.paybox { background:#F9FAFB; border:1px dashed #D1D5DB; border-radius:12px; padding:18px 20px; }
+.paybox .pending { font-size:.85rem; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A;
+  border-radius:8px; padding:10px 12px; line-height:1.65; margin-top:12px; }
+.paybox .pending code { background:#fff; border:1px solid #E5E7EB; border-radius:4px;
+  padding:1px 5px; font-size:.8rem; color:#6B7280; }
+.pay-methods { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;
+  margin-bottom:14px; }
+.pay-method { background:#fff; border:1px solid #E5E7EB; border-radius:10px; padding:14px 16px; }
+.pay-method h4 { margin:0 0 4px; font-size:.92rem; color:#1F2937; }
+.pay-method p { margin:0; font-size:.82rem; color:#6B7280; line-height:1.6; }
+.pcta { display:inline-block; background:#FF6B35; color:#fff; padding:12px 24px; border-radius:8px;
+  font-size:.95rem; font-weight:600; text-decoration:none; }
+.pcta:hover { background:#E85A26; }
+.pcta.off { background:#9CA3AF; cursor:not-allowed; }
+.pbtn { display:inline-block; background:#1F2937; color:#fff; padding:10px 20px; border-radius:8px;
+  font-size:.88rem; font-weight:600; text-decoration:none; }
+.pbtn:hover { background:#374151; }
+/* ── v4.0: Photo Caddy 方案區塊（24 款收納專頁）── */
+.pc-box { background:#fff; border:1px solid #E5E7EB; border-left:4px solid #9CA3AF;
+  border-radius:12px; padding:18px 20px; }
+.pc-box .pc-intro { font-size:.87rem; color:#4B5563; line-height:1.7; margin:0 0 12px; }
+.pc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:12px; }
+.pc-field { background:#FAFAFA; border:1px dashed #D1D5DB; border-radius:10px; padding:12px 14px; }
+.pc-field .k { font-size:.78rem; color:#9CA3AF; margin-bottom:4px; }
+.pc-field .v { font-size:.84rem; color:#B45309; font-weight:600; }
+.pc-field .h { font-size:.78rem; color:#9CA3AF; line-height:1.55; margin-top:4px; }
+.pc-note { font-size:.83rem; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A;
+  border-radius:8px; padding:10px 12px; line-height:1.65; margin:0 0 12px; }
+.pc-links { font-size:.85rem; line-height:1.9; }
 </style>
 </head>
 <body>
@@ -89,6 +140,13 @@
 <h2 class="p-h2">桌遊店／試玩用途</h2>
 <div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 18px;font-size:.88rem;line-height:1.7;color:#374151">試玩枱常開，建議印一個開放式卡盤，客人自己抽卡唔會整亂牌庫。</div>
 
+<h2 class="p-h2">💡 唔想打印？用 Photo Caddy 方案</h2>
+<div class="pc-box">
+<p class="pc-intro">如果你唔想印，或者淨係想要個即刻拎住就用嘅方案 —— 現成嘅 Photo Caddy 盒款都做到，唔使等打印。</p>
+<div class="pc-grid"><div class="pc-field"><div class="k">適用型號</div><div class="v">待核實</div><div class="h">邊一款 Photo Caddy 夾到呢個遊戲？</div></div><div class="pc-field"><div class="k">需要幾多個</div><div class="v">待核實</div><div class="h">按玩家人數定，通常每個玩家一個。</div></div><div class="pc-field"><div class="k">邊啲位啱</div><div class="v">待核實</div><div class="h">例如：卡牌、籌碼、計分板 —— 寫低啲位夾唔夾得。</div></div><div class="pc-field"><div class="k">購買連結</div><div class="v">待核實</div><div class="h">香港買得到嘅渠道。</div></div></div>
+<div class="pc-note">⚠️ <strong>資料核實中</strong> —— 呢一節嘅資料仲未核實（型號、數量、適用位置、購買連結都仲係空白）。核實咗之後會更新。呢個方案唔涉及 3D 打印。</div>
+<div class="pc-links"><a href="../print/" style="color:#FF6B35;font-weight:600">🖨️ 睇代打印服務</a> &nbsp;·&nbsp; <a href="../print/upload/" style="color:#FF6B35;font-weight:600">📋 落單</a> &nbsp;·&nbsp; <a href="../products/" style="color:#FF6B35;font-weight:600">🛒 產品</a></div></div>
+
 <div class="band"><h3>想要呢款？</h3>
 <p>待量度：未量度、未建模、未打印測試，唔可以直接落單生產；下一步係量實你手上嗰盒嘅內尺寸。</p>
 <div class="row"><a href="https://instagram.com/unitary.hk" class="btn-cta">📐 查詢意向・量度實測後通知你 →</a></div></div>
@@ -104,4 +162,4 @@
 <div><h4>🎯 公差（未實測）</h4><p>公差要等第一次打印測試出嚟先定，呢個階段唔會預先寫一個數。</p></div>
 <div><h4>🇭🇰 香港製造</h4><p>本地設計同生產。</p></div>
 </div>
-</div><div class="blog-footer"><p>© 2026 UNITARY &nbsp;·&nbsp; <a href="../board-game/">← 開枱指南</a> &nbsp;·&nbsp; <a href="../organizer/">🗂️ 收納庫</a> &nbsp;·&nbsp; <a href="../downloads/">📥 免費資源</a> &nbsp;·&nbsp; <a href="../blog/">📖 部落格</a> &nbsp;·&nbsp; <a href="../products/">🛒 產品</a> &nbsp;·&nbsp; <a href="https://instagram.com/unitary.hk">Instagram</a> &nbsp;·&nbsp; <a href="../sitemap.xml">Sitemap</a></p></div></body></html>
+</div><div class="blog-footer"><p>© 2026 UNITARY &nbsp;·&nbsp; <a href="../board-game/">← 開枱指南</a> &nbsp;·&nbsp; <a href="../organizer/">🗂️ 收納庫</a> &nbsp;·&nbsp; <a href="../print/">🖨️ 代打印服務</a> &nbsp;·&nbsp; <a href="../downloads/">📥 免費資源</a> &nbsp;·&nbsp; <a href="../blog/">📖 部落格</a> &nbsp;·&nbsp; <a href="../products/">🛒 產品</a> &nbsp;·&nbsp; <a href="https://instagram.com/unitary.hk">Instagram</a> &nbsp;·&nbsp; <a href="../sitemap.xml">Sitemap</a></p></div></body></html>
