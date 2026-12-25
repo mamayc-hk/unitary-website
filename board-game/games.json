@@ -265,7 +265,8 @@
         "cards": "24 張牌（12 張月牌 Lunar ＋ 12 張日牌 Solar），每次派 12 張",
         "card_size": null,
         "app": "內容冇提到 App；規則只用實體牌、實體時鐘圖版同實體標記"
-      }
+      },
+      "order": 2
     },
     {
       "id": "spots",
