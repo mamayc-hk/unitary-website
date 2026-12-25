@@ -1514,7 +1514,9 @@
       "box_size_short": "109×66×36mm",
       "box_size_mm": "外盒 109.2×66×35.6mm（Amazon.co.uk 官方 listing Product Dimensions 10.92×6.6×3.56cm）；內下盒 102.5×59.5mm（模型頁作者卡尺實測）",
       "box_size_source": "https://www.amazon.co.uk/Oink-Games-Scout/dp/B09Q99T87T；https://www.printables.com/model/220978（描述：Inside of lower box 102.5mm x 59.5mm）",
-      "first_batch_note": "「Oink 新出遊戲」位嘅替代款（誠實註明）：Oink 2025–2026 新作（ループする40／カブラン／ばれたま／マジカルインサイダー／Wriggle Roulette／Tropichaos）查過 Printables／Cults3D／MyMiniFactory 都未有人做 insert —— 冇模型就唔上架。可商用 insert 而有嘅 Oink 款入面，Scout 需求最高（2,862⬇，CC BY 可商用；Maskmen insert 係 CC BY-NC 不可商用已剔除）。"
+      "first_batch_note": "「Oink 新出遊戲」位嘅替代款（誠實註明）：Oink 2025–2026 新作（ループする40／カブラン／ばれたま／マジカルインサイダー／Wriggle Roulette／Tropichaos）查過 Printables／Cults3D／MyMiniFactory 都未有人做 insert —— 冇模型就唔上架。可商用 insert 而有嘅 Oink 款入面，Scout 需求最高（2,862⬇，CC BY 可商用；Maskmen insert 係 CC BY-NC 不可商用已剔除）。",
+      "price_override": 50,
+      "price_note": "Herry 拍板 HK$50（克重推算 50–90g 未實測；印後上磅再校正）"
     },
     {
       "id": "printables-805423",
@@ -1703,6 +1705,7 @@
       "model": "Cascadia Board Game Insert Remix",
       "note": "2026-12-25 Herry 揀選",
       "licence": "CC BY 4.0 (gexgecko)"
-    }
+    },
+    "scout_price": 50
   }
 }

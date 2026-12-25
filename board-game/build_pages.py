@@ -1857,7 +1857,10 @@ def _unit_rate(ps):
                  else (pg.get('pla') if pg.get('pla') is not None else 0.6))
 
 
-def finished_price(ps, grams):
+def finished_price(it):
+    _ov = it.get('price_override')
+    if _ov:
+        return int(round(float(_ov)))
     """成品售價 = grams_estimate × 內部每克價，四捨五入到整數 HK$。"""
     return int(float(grams) * _unit_rate(ps) + 0.5)
 
